@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เกมจำลองความฝันของฉัน</title>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ea;--card:#ffffff;--ink:#2b2b3a;--muted:#6f6c82;--line:#efe2cf;--pri:#ff7a59;--pri2:#ffa94d;--ok:#3bb273;--bad:#e5484d;--blue:#3fa7d6;--pur:#9b6bd6;--yel:#f4b63f;--soft:#fff1de}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1b22;--card:#27262f;--ink:#f3f0ea;--muted:#aaa6ba;--line:#3b3947;--soft:#302e39;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1b22;--card:#27262f;--ink:#f3f0ea;--muted:#aaa6ba;--line:#3b3947;--soft:#302e39;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif}
+h1,h2,h3,.mitr{font-family:Mitr,Sarabun,sans-serif;font-weight:500;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--soft);color:var(--ink);border:1px solid var(--line);transition:transform .08s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--pri);color:#fff;border-color:transparent;font-weight:700}
+button.sel{outline:3px solid var(--pri);outline-offset:1px}
+input,textarea,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:8px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.hidden{display:none!important}
+/* start */
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{font-size:30px}
+.step{margin-top:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.sw.sel{outline:3px solid var(--pri)}
+.preview{width:120px;height:120px;margin:0 auto}
+.hsg{grid-template-columns:repeat(6,1fr);gap:6px}
+.hs{padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.hs svg{width:44px;height:44px}
+@media (max-width:420px){.hsg{grid-template-columns:repeat(3,1fr)}}
+.wishgrp{margin-top:8px}
+.wishgrp .row button{font-size:14px}
+/* game */
+.top{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.av{width:72px;height:72px;line-height:0}
+.stageLbl{font-size:20px}
+.money{text-align:right}
+.money b{font-size:18px}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px;margin-top:10px}
+.bar{display:grid;grid-template-columns:105px 1fr 34px;gap:6px;align-items:center;font-size:14px}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px;margin-top:8px}
+.dream{background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14px}
+.tokens{font-size:22px;letter-spacing:2px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.acts button{text-align:left;min-height:54px}
+.acts button small{display:block;color:var(--muted);font-size:12px}
+.log{max-height:180px;overflow:auto;font-size:14px;margin:0;padding-left:18px}
+.log li{margin:2px 0}
+.up{color:var(--ok)} .down{color:var(--bad)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,16,30,.55);display:flex;align-items:center;justify-content:center;padding:12px;z-index:50}
+.modal .box{background:var(--card);border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:18px;border:1px solid var(--line)}
+.box h2{font-size:22px;margin-bottom:6px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left}
+.fb{margin-top:10px;padding:10px;border-radius:10px;background:var(--soft)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);margin-right:4px}
+/* minigames */
+.tbar{position:relative;height:46px;background:var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+.tzone{position:absolute;top:0;bottom:0;background:rgba(59,178,115,.55)}
+.tmark{position:absolute;top:-4px;bottom:-4px;width:6px;background:var(--pri);border-radius:3px}
+.timer{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0}
+.timer i{display:block;height:100%;background:var(--yel)}
+.whack{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.whack button{height:78px;font-size:40px;padding:0}
+.stpop{animation:stIn .5s cubic-bezier(.2,1.4,.4,1)}.stbadge{display:block;width:max-content;margin:0 auto 6px;padding:4px 12px;border-radius:99px;background:var(--sc);color:#fff;font-weight:700;font-size:14px}.stemo{font-size:72px;text-align:center;animation:stBounce 1.2s ease-in-out infinite}@keyframes stIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}@keyframes stBounce{50%{transform:translateY(-8px) rotate(-4deg)}}
+.sndBtn{position:fixed;right:12px;bottom:12px;z-index:60;width:48px;height:48px;border-radius:50%;font-size:22px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.scene{position:relative;height:130px;border-radius:14px;overflow:hidden;margin:-4px 0 10px}
+.scene .scbg{position:absolute;inset:0;width:100%;height:100%}
+.scav{position:absolute;left:12%;bottom:4px;width:86px;height:86px;line-height:0;animation:scIdle 2.4s ease-in-out infinite}
+.scprop{position:absolute;left:calc(12% + 74px);bottom:70px;font-size:30px;animation:scProp 1.6s ease-in-out infinite}
+.scprop.zz{left:calc(12% + 60px);bottom:84px;font-size:22px}
+.sc-good .scav{animation:scJump .7s ease-in-out infinite}
+.sc-bad .scav{animation:scShake .5s ease-in-out infinite}
+.sc-work .scav{animation:scWork .6s ease-in-out infinite}
+.sc-rest .scav{animation:scRest 3s ease-in-out infinite}
+.sc-talk .scav{animation:scTalk 1.4s ease-in-out infinite}
+@keyframes scIdle{50%{transform:translateY(-3px)}}
+@keyframes scJump{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px) scale(1.04)}}
+@keyframes scShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-3deg)}75%{transform:translateX(5px) rotate(3deg)}}
+@keyframes scWork{50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes scRest{50%{transform:translateY(2px) rotate(-6deg)}}
+@keyframes scTalk{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes scProp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.scav,.scprop{animation:none!important}}
+.big{font-size:44px;text-align:center}
+.ok{background:rgba(59,178,115,.25)!important}
+.no{background:rgba(229,72,77,.22)!important}
+/* summary */
+.life{max-width:440px;margin:0 auto;border:4px solid var(--yel);border-radius:22px;padding:18px;background:var(--card)}
+.life h2{text-align:center}
+.life .av{width:130px;height:130px;margin:0 auto}
+.stars{font-size:26px;text-align:center}
+.ms{font-size:14px;padding-left:18px}
+@media print{body *{visibility:hidden}.life,.life *{visibility:visible}.life{position:absolute;left:0;top:0}}
+</style>
+<div id="app" class="wrap"></div>
+<div id="modal" class="modal hidden"><div class="box" id="mbox"></div></div>
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const fmt=n=>Math.round(n).toLocaleString('th-TH');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= data ================= */
+const SUBJ={th:{n:'ภาษาไทย',e:'📖'},ma:{n:'คณิตศาสตร์',e:'➗'},sc:{n:'วิทย์ฯ และเทคโนโลยี',e:'🔬'},so:{n:'สังคมฯ ศาสนา วัฒนธรรม',e:'🏛️'},pe:{n:'สุขศึกษาและพลศึกษา',e:'⚽'},ar:{n:'ศิลปะ',e:'🎨'},wo:{n:'การงานอาชีพ',e:'🛠️'},fl:{n:'ภาษาต่างประเทศ',e:'🌏'}};
+const SK=Object.keys(SUBJ);
+const STAT={kn:['📚 ความรู้','#3fa7d6'],he:['❤️ สุขภาพ','#e5484d'],ha:['😊 ความสุข','#f4b63f'],re:['🤝 ความสัมพันธ์','#9b6bd6'],st:['😣 ความเครียด','#ff7a59']};
+const TONES=['','\u{1F3FB}','\u{1F3FC}','\u{1F3FD}','\u{1F3FE}','\u{1F3FF}'];
+const AV={m:['👶','👦','👨','👴'],f:['👶','👧','👩','👵'],x:['👶','🧒','🧑','🧓']};
+const FAM=[
+ {n:'ครอบครัวยากจน',e:'🛖',pocket:1500,start:100,uni:0,send:36000,inh:0,d:['อยู่บ้านเช่าห้องเดียวกับยาย พ่อแม่รับจ้างรายวัน','พ่อแม่เก็บของเก่าขาย รายได้ไม่แน่นอน','แม่เลี้ยงเดี่ยว รับจ้างล้างจานในร้านอาหาร']},
+ {n:'ครอบครัวรายได้น้อย',e:'🏠',pocket:2500,start:200,uni:0,send:24000,inh:0,d:['พ่อขับวินมอเตอร์ไซค์ แม่ขายกับข้าวในตลาด','อยู่กับยายเป็นหลัก เพราะพ่อแม่ไปทำงานต่างจังหวัด','แม่เลี้ยงเดี่ยว ทำงานโรงงานเป็นกะ']},
+ {n:'ครอบครัวรายได้ปานกลาง',e:'🏡',pocket:5000,start:1000,uni:1,send:0,inh:0,d:['พ่อเป็นช่างซ่อมรถ แม่เป็นพนักงานบริษัท','พ่อแม่เปิดร้านขายของชำในชุมชน','พ่อเป็นข้าราชการ แม่ปลูกผักขาย']},
+ {n:'ครอบครัวมีฐานะ',e:'🏘️',pocket:10000,start:5000,uni:1,send:0,inh:500000,d:['พ่อแม่เปิดร้านวัสดุก่อสร้างใหญ่ในชุมชน','พ่อเป็นหมอ แม่เป็นพนักงานธนาคาร','ครอบครัวมีสวนผลไม้หลายสิบไร่']},
+ {n:'ครอบครัวร่ำรวย',e:'🏰',pocket:20000,start:15000,uni:1,send:0,inh:2000000,d:['พ่อแม่เป็นเจ้าของโรงงานในจังหวัด','ครอบครัวทำธุรกิจโรงแรมหลายแห่ง','พ่อเป็นนักธุรกิจ แม่เป็นทันตแพทย์มีคลินิกของตัวเอง']}
+];
+const TRACKS={sci:{n:'สายวิทย์-คณิต',b:['sc','ma']},artlang:{n:'สายศิลป์-ภาษา',b:['th','fl']},artmath:{n:'สายศิลป์-คำนวณ',b:['ma','so']},sport:{n:'สายกีฬา',b:['pe','he']},voc:{n:'อาชีวะ (ปวช.)',b:['wo','ar']}};
+const LV=['ฝึกหัด','ประจำ','อาวุโส','หัวหน้า','ผู้เชี่ยวชาญ','ระดับประเทศ'];
+
+/* -------- quiz bank (ป.4–6) -------- */
+const Q={
+th:[["คำใดสะกดถูกต้อง",["กะเพรา","กระเพรา","กะเพา","กระเพา"]],["คำใดสะกดถูกต้อง",["อนุญาต","อนุญาติ","อนุยาต","อะนุญาต"]],["คำใดสะกดถูกต้อง",["สังเกต","สังเกตุ","สังเกด","สังเกท"]],["คำว่า 'ขยัน' ตรงข้ามกับคำใด",["เกียจคร้าน","ตั้งใจ","อดทน","ร่าเริง"]],["'น้ำขึ้นให้รีบตัก' หมายถึงอะไร",["มีโอกาสต้องรีบทำ","ต้องตักน้ำทุกวัน","อย่าเล่นน้ำ","ให้ประหยัดน้ำ"]],["คำใดเป็นคำนาม",["โรงเรียน","วิ่ง","สวย","อย่างรวดเร็ว"]],["คำราชาศัพท์ของ 'กิน' สำหรับพระมหากษัตริย์คือ",["เสวย","ฉัน","รับประทาน","ทาน"]]],
+ma:[["25 × 4 = ?",["100","90","125","80"]],["3/4 เท่ากับทศนิยมใด",["0.75","0.34","0.25","7.5"]],["ซื้อขนม 37 บาท จ่าย 100 บาท ได้เงินทอนเท่าไร",["63 บาท","73 บาท","67 บาท","53 บาท"]],["สี่เหลี่ยมจัตุรัสด้านละ 6 ซม. มีพื้นที่เท่าไร",["36 ตร.ซม.","24 ตร.ซม.","12 ตร.ซม.","30 ตร.ซม."]],["ลดราคา 20% จาก 500 บาท เหลือเท่าไร",["400 บาท","480 บาท","450 บาท","100 บาท"]],["144 ÷ 12 = ?",["12","14","11","13"]],["ห.ร.ม. ของ 12 และ 18 คือ",["6","3","2","36"]],["0.5 + 0.25 = ?",["0.75","0.30","7.5","0.525"]]],
+sc:[["พืชสร้างอาหารด้วยกระบวนการใด",["การสังเคราะห์ด้วยแสง","การหายใจ","การคายน้ำ","การย่อยอาหาร"]],["น้ำเดือดที่อุณหภูมิเท่าไร (ระดับน้ำทะเล)",["100 °C","50 °C","0 °C","200 °C"]],["อวัยวะใดสูบฉีดเลือด",["หัวใจ","ปอด","ตับ","ไต"]],["ดาวเคราะห์ที่ใกล้ดวงอาทิตย์ที่สุดคือ",["ดาวพุธ","ดาวศุกร์","โลก","ดาวอังคาร"]],["วัสดุใดนำไฟฟ้าได้ดี",["ทองแดง","ยาง","ไม้","พลาสติก"]],["น้ำแข็งละลายเป็นน้ำ เรียกว่า",["การหลอมเหลว","การระเหย","การควบแน่น","การแข็งตัว"]],["สัตว์ใดเป็นสัตว์เลี้ยงลูกด้วยนม",["ปลาวาฬ","ฉลาม","จระเข้","นกกระจอก"]]],
+so:[["เมืองหลวงของประเทศไทยคือ",["กรุงเทพมหานคร","เชียงใหม่","อยุธยา","ขอนแก่น"]],["วันสงกรานต์ตรงกับเดือนใด",["เมษายน","มกราคม","ตุลาคม","ธันวาคม"]],["ข้อใดเป็นหน้าที่ของพลเมืองดี",["ไปใช้สิทธิเลือกตั้ง","ทิ้งขยะลงถนน","ฝ่าไฟแดง","ลอกการบ้าน"]],["ประเทศใดไม่ได้เป็นสมาชิกอาเซียน",["ญี่ปุ่น","ลาว","เวียดนาม","มาเลเซีย"]],["หลักเศรษฐกิจพอเพียง 3 ห่วง คือ",["พอประมาณ มีเหตุผล มีภูมิคุ้มกัน","รวย เก่ง ดัง","กิน นอน เที่ยว","ซื้อ ขาย แลก"]],["ประเทศไทยปกครองด้วยระบอบใด",["ประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข","สมบูรณาญาสิทธิราชย์","สังคมนิยม","ไม่มีผู้ปกครอง"]],["ศีล 5 ข้อแรก คือ",["ไม่ฆ่าสัตว์","ไม่พูดปด","ไม่ดื่มสุรา","ไม่ลักทรัพย์"]]],
+pe:[["เด็กวัยประถมควรนอนวันละประมาณกี่ชั่วโมง",["9–12 ชั่วโมง","4–5 ชั่วโมง","6 ชั่วโมง","14–16 ชั่วโมง"]],["อาหารหลักของคนไทยมีกี่หมู่",["5 หมู่","3 หมู่","4 หมู่","6 หมู่"]],["ฟุตบอลลงสนามทีมละกี่คน",["11 คน","9 คน","7 คน","5 คน"]],["ก่อนออกกำลังกายควรทำอะไร",["อบอุ่นร่างกาย","กินให้อิ่มมาก ๆ","นอนพัก","ดื่มน้ำอัดลม"]],["เพื่อนเลือดกำเดาไหล ควรทำอย่างไร",["นั่งก้มหน้าเล็กน้อยแล้วบีบปีกจมูก","นอนหงายเงยหน้า","วิ่งไปมา","สั่งน้ำมูกแรง ๆ"]],["ข้อใดช่วยลดความเครียด",["ออกกำลังกายและนอนให้พอ","เล่นมือถือทั้งคืน","เก็บไว้คนเดียว","อดข้าว"]]],
+ar:[["แม่สีวัตถุธาตุ คือ",["แดง เหลือง น้ำเงิน","แดง เขียว น้ำเงิน","ดำ ขาว เทา","ส้ม ม่วง เขียว"]],["สีเหลืองผสมสีน้ำเงินได้สีอะไร",["เขียว","ส้ม","ม่วง","น้ำตาล"]],["ระนาด ฆ้องวง เป็นเครื่องดนตรีประเภทใด",["ตี","ดีด","สี","เป่า"]],["สีใดเป็นสีวรรณะร้อน",["แดง","ฟ้า","เขียว","น้ำเงิน"]],["โด เร มี ฟา ... ตัวถัดไปคือ",["ซอล","ลา","ที","โด"]],["ซอด้วง เป็นเครื่องดนตรีประเภทใด",["สี","ตี","เป่า","ดีด"]]],
+wo:[["ขยะใดนำไปรีไซเคิลได้",["ขวดพลาสติก","เศษอาหาร","ถ่านไฟฉาย","ทิชชูใช้แล้ว"]],["ปลูกผักต้องการอะไรมากที่สุด",["น้ำ แสงแดด และดินดี","ความมืด","น้ำอัดลม","เกลือ"]],["ก่อนทำอาหารควรทำอะไรเป็นอย่างแรก",["ล้างมือ","เปิดเตาแก๊ส","ชิมอาหาร","เสิร์ฟ"]],["การทำบัญชีรายรับรายจ่ายช่วยเรื่องใด",["รู้ว่าเงินไปไหน วางแผนออมได้","ทำให้รวยทันที","ใช้เงินได้ไม่จำกัด","ไม่ต้องทำงาน"]],["ถ่านไฟฉายใช้แล้วควรทิ้งที่ไหน",["ถังขยะอันตราย","ถังขยะเปียก","ถังรีไซเคิล","ที่ไหนก็ได้"]],["เครื่องมือใดใช้ขันน็อต",["ประแจ","ค้อน","เลื่อย","กรรไกร"]]],
+fl:[["'Thank you' แปลว่า",["ขอบคุณ","ขอโทษ","สวัสดี","ลาก่อน"]],["'Doctor' คืออาชีพใด",["หมอ","ครู","ตำรวจ","ชาวนา"]],["'How are you?' ควรตอบว่า",["I'm fine, thank you.","I'm 10 years old.","My name is Ton.","Goodbye."]],["'Library' คือสถานที่ใด",["ห้องสมุด","โรงอาหาร","สนามกีฬา","ห้องน้ำ"]],["คำใดเป็นชื่อสี",["blue","cat","run","book"]],["'Where is the toilet?' ถามเรื่องอะไร",["ห้องน้ำอยู่ที่ไหน","กี่โมงแล้ว","ชื่ออะไร","ราคาเท่าไร"]]],
+scout:[["ทิศตรงข้ามกับทิศเหนือคือ",["ทิศใต้","ทิศตะวันออก","ทิศตะวันตก","ทิศเหนือ"]],["ดวงอาทิตย์ขึ้นทางทิศใด",["ทิศตะวันออก","ทิศตะวันตก","ทิศเหนือ","ทิศใต้"]],["เงื่อนพิรอดใช้ทำอะไร",["ต่อเชือก 2 เส้นขนาดเท่ากัน","ผูกเรือ","ทำบันได","ผูกคอสัตว์"]],["เข็มทิศชี้ไปทางทิศใดเสมอ",["ทิศเหนือ","ทิศใต้","ทิศตะวันออก","ทิศตะวันตก"]],["ถ้าหลงทางในป่า ควรทำอย่างไรก่อน",["ตั้งสติ อยู่กับที่ และส่งสัญญาณขอความช่วยเหลือ","วิ่งไปเรื่อย ๆ","ร้องไห้","ปีนต้นไม้สูงที่สุด"]]]
+};
+/* -------- scenario banks for choice games: [question,[ [text,ok,feedback], ...]] -------- */
+const CH={
+doctor:[["คนไข้มีไข้ ไอ เจ็บคอ น้ำมูกไหลมา 2 วัน",[["ให้พักผ่อน ดื่มน้ำ ให้ยาลดไข้ นัดดูอาการ",1,"ถูกต้อง อาการแบบนี้มักเป็นไข้หวัด"],["ผ่าตัดทันที",0,"ยังไม่จำเป็นเลย เป็นไข้หวัดธรรมดา"],["ไม่ต้องรักษา ให้กลับบ้าน",0,"ควรให้คำแนะนำและดูแลตามอาการ"]]],
+ ["เด็กวิ่งล้ม แผลถลอกที่เข่า",[["ล้างแผลด้วยน้ำสะอาด ใส่ยา แล้วปิดแผล",1,"เยี่ยม แผลสะอาดจะหายเร็ว"],["เอาดินพอกแผล",0,"ดินมีเชื้อโรค ทำให้แผลติดเชื้อ"],["ปล่อยไว้ไม่ต้องทำอะไร",0,"ควรทำความสะอาดแผลก่อน"]]],
+ ["คุณลุงเจ็บหน้าอกรุนแรง เหงื่อออก หายใจไม่ทัน",[["ส่งตรวจหัวใจด่วน เป็นเหตุฉุกเฉิน",1,"ถูกต้อง อาจเป็นโรคหัวใจ ต้องรีบรักษา"],["ให้กลับไปนอนพักที่บ้าน",0,"อันตรายมาก อาการนี้ต้องรีบรักษา"],["ให้ยาแก้ไอ",0,"ไม่ตรงกับอาการ"]]],
+ ["คนไข้ท้องเสียหลังกินอาหารค้างคืน",[["ให้ดื่มน้ำเกลือแร่ทีละน้อย เฝ้าดูอาการขาดน้ำ",1,"ถูกต้อง ป้องกันร่างกายขาดน้ำ"],["ให้กินอาหารรสจัดเพิ่ม",0,"จะทำให้อาการแย่ลง"],["ให้งดน้ำ",0,"ยิ่งทำให้ขาดน้ำ"]]],
+ ["นักเรียนนอนไม่หลับ เครียดเรื่องสอบมาหลายสัปดาห์",[["รับฟัง แนะนำวิธีจัดการความเครียด และส่งต่อผู้เชี่ยวชาญถ้าจำเป็น",1,"ดีมาก สุขภาพใจสำคัญเท่าสุขภาพกาย"],["บอกว่าคิดมากไปเอง",0,"ความเครียดเป็นเรื่องจริง ควรรับฟัง"],["ให้ดื่มกาแฟเยอะ ๆ",0,"กาแฟทำให้นอนไม่หลับมากขึ้น"]]]],
+bully:[["เพื่อนกลุ่มหนึ่งล้อเลียนรูปร่างของ 'ฝน' จนร้องไห้",[["บอกเพื่อนให้หยุดอย่างสุภาพ แล้วไปอยู่ข้างฝน",1,"กล้าหาญมาก การยืนข้างเพื่อนช่วยได้จริง"],["ไปบอกครูให้ช่วย",1,"ถูกต้อง การบอกผู้ใหญ่ไม่ใช่การฟ้อง แต่คือการช่วยเพื่อน"],["หัวเราะตามเพื่อน",0,"การหัวเราะตามทำให้คนโดนแกล้งเจ็บมากขึ้น"],["ถ่ายคลิปลงโซเชียล",0,"เป็นการแกล้งซ้ำทางออนไลน์"]]],
+ ["มีคนตั้งกลุ่มแชตไว้นินทาเพื่อนในห้อง แล้วชวน {N} เข้ากลุ่ม",[["ไม่เข้ากลุ่ม และบอกครูหรือผู้ใหญ่ที่ไว้ใจ",1,"ถูกต้อง การกลั่นแกล้งออนไลน์ก็ทำร้ายจิตใจ"],["เข้าไปอ่านเฉย ๆ ไม่พิมพ์อะไร",0,"การอยู่ในกลุ่มก็เหมือนสนับสนุนทางอ้อม"],["เข้าไปช่วยนินทาด้วย",0,"ทำให้เพื่อนเสียใจมาก"]]],
+ ["เห็นรุ่นพี่ไถเงินน้อง ป.2 หลังโรงอาหาร",[["รีบไปบอกครูเวรทันที",1,"ถูกต้อง ปลอดภัยและได้ช่วยน้อง"],["เข้าไปต่อยรุ่นพี่",0,"อันตรายต่อตัวเอง ควรให้ผู้ใหญ่จัดการ"],["ทำเป็นไม่เห็น",0,"น้องจะโดนแบบนี้ต่อไป"]]]],
+science:[["โครงงาน: ต้นถั่วโตเร็วขึ้นไหมถ้าได้แดดมาก ขั้นแรกควรทำอะไร",[["ตั้งสมมติฐาน เช่น 'ถ้าได้แดดมาก ต้นถั่วจะสูงกว่า'",1,"ถูกต้อง เริ่มจากตั้งสมมติฐาน"],["สรุปผลเลย",0,"ยังไม่ได้ทดลองเลย"],["ซื้อต้นถั่วสูง ๆ มาโชว์",0,"แบบนี้ไม่ใช่การทดลอง"]]],
+ ["การทดลองที่ยุติธรรม ต้องทำอย่างไร",[["ให้น้ำ ดิน และพันธุ์ถั่วเท่ากัน ต่างกันแค่แสงแดด",1,"เยี่ยม เรียกว่าการควบคุมตัวแปร"],["รดน้ำต้นที่ชอบมากกว่า",0,"ทำให้ผลไม่ยุติธรรม"],["ใช้ดินคนละแบบ",0,"มีหลายอย่างต่างกัน จะไม่รู้ว่าอะไรเป็นสาเหตุ"]]],
+ ["ผลการทดลองไม่ตรงกับที่คาดไว้",[["บันทึกผลตามจริง แล้วหาเหตุผล",1,"นักวิทยาศาสตร์ที่ดีต้องซื่อสัตย์ต่อข้อมูล"],["แก้ตัวเลขให้ตรงกับที่คิด",0,"การแก้ข้อมูลคือการโกง"],["ทิ้งโครงงานไปเลย",0,"ผลที่ไม่ตรงก็เป็นการเรียนรู้"]]]],
+vote:[["เลือกนโยบายหาเสียงหัวหน้าห้อง",[["จะช่วยติวเพื่อนที่เรียนไม่ทัน และดูแลห้องให้สะอาด",1,"เพื่อน ๆ ชอบนโยบายที่ทำได้จริง"],["ถ้าเลือกเรา จะเลี้ยงขนมทุกคน",0,"นี่คือการซื้อเสียง ไม่ควรทำ"],["เลือกเราเถอะ เพราะเราเก่งที่สุด",0,"พูดแต่เรื่องตัวเอง เพื่อนไม่ประทับใจ"]]],
+ ["คู่แข่งพูดเรื่องไม่จริงเกี่ยวกับ {N}",[["อธิบายความจริงอย่างใจเย็น",1,"สุขุมแบบผู้นำ"],["พูดร้ายกลับให้แรงกว่า",0,"ทะเลาะกันไม่ได้ช่วยใคร"],["ร้องไห้แล้วถอนตัว",0,"ลองสู้อย่างสุภาพก่อน"]]],
+ ["เพื่อนในห้องเห็นต่างกันเรื่องไปทัศนศึกษา หัวหน้าห้องที่ดีควร",[["ฟังทุกฝ่าย แล้วให้ทุกคนโหวต",1,"ประชาธิปไตยในห้องเรียน!"],["เลือกเองตามใจ",0,"เพื่อนจะรู้สึกไม่ได้รับฟัง"],["ให้เพื่อนสนิทเลือก",0,"ไม่ยุติธรรมกับคนอื่น"]]]],
+mayor:[["ชาวบ้านบ่นเรื่องน้ำท่วมทุกปี นโยบายของคุณคือ",[["ขุดลอกคลอง ทำแผนรับมือร่วมกับชุมชน",1,"ชาวบ้านเห็นว่าทำได้จริง"],["แจกเงินให้บ้านที่เลือกฉัน",0,"นี่คือการซื้อเสียง ผิดกฎหมาย"],["บอกว่าเป็นเรื่องธรรมชาติ ทำอะไรไม่ได้",0,"ชาวบ้านผิดหวัง"]]],
+ ["มีคนเสนอเงินให้ แลกกับการเลือกบริษัทเขาสร้างถนน",[["ปฏิเสธ แล้วเปิดประมูลอย่างโปร่งใส",1,"ซื่อสัตย์ ชาวบ้านไว้ใจ"],["รับเงินไว้ก่อน",0,"นี่คือการคอร์รัปชัน"],["รับแล้วแบ่งให้ชาวบ้าน",0,"ก็ยังเป็นการทุจริต"]]],
+ ["งบประมาณเหลือ 1 ก้อน ควรใช้ทำอะไร",[["ศูนย์เด็กเล็กและห้องสมุดชุมชน",1,"ลงทุนกับอนาคตของเด็ก ๆ"],["ป้ายรูปตัวเองทั่วเมือง",0,"ไม่มีประโยชน์กับชาวบ้าน"],["งานเลี้ยงฉลองชัยชนะ",0,"ใช้เงินภาษีไม่คุ้มค่า"]]]],
+lawyer:[["ลูกความถูกกล่าวหาว่าขโมยจักรยาน หลักฐานใดช่วยได้",[["ภาพกล้องวงจรปิดที่เห็นเขาอยู่ที่อื่นตอนเกิดเหตุ",1,"หลักฐานชัดเจนที่สุด"],["ข่าวลือจากเพื่อนบ้าน",0,"ข่าวลือไม่ใช่หลักฐาน"],["บอกศาลว่าเขาเป็นคนดี",0,"ต้องมีหลักฐานประกอบ"]]],
+ ["ทนายความที่ดีต้อง",[["ซื่อสัตย์ต่อข้อเท็จจริงและกฎหมาย",1,"ถูกต้อง"],["โกหกเพื่อให้ชนะ",0,"ผิดจรรยาบรรณ"],["รับเฉพาะคดีของคนรวย",0,"ทุกคนมีสิทธิได้รับความยุติธรรม"]]],
+ ["ชาวบ้านถูกให้เซ็นสัญญาที่ไม่เป็นธรรม",[["อธิบายข้อสัญญาและสิทธิของเขาก่อนเซ็น",1,"ช่วยปกป้องสิทธิของประชาชน"],["บอกให้เซ็นไปก่อน",0,"อาจเสียเปรียบมาก"],["ไม่ยุ่งดีกว่า",0,"เขาต้องการความช่วยเหลือ"]]]],
+commdev:[["ชุมชนมีที่ว่าง 1 แปลง ควรทำอย่างไร",[["ถามความเห็นคนในชุมชนก่อนตัดสินใจ",1,"การมีส่วนร่วมคือหัวใจของการพัฒนา"],["สร้างตามที่ตัวเองชอบ",0,"อาจไม่ตรงกับความต้องการ"],["ปล่อยรกไว้",0,"เสียประโยชน์"]]],
+ ["ขยะล้นซอยทุกสัปดาห์",[["ตั้งจุดคัดแยกขยะ ชวนเยาวชนเป็นอาสาสมัคร",1,"ชุมชนสะอาดขึ้นและได้รายได้จากขยะรีไซเคิล"],["เผาขยะทิ้ง",0,"สร้างมลพิษ"],["บ่นอย่างเดียว",0,"ไม่แก้ปัญหา"]]],
+ ["ผู้สูงอายุหลายคนอยู่บ้านคนเดียวและเหงา",[["ตั้งชมรมผู้สูงอายุ ทำกิจกรรมร่วมกับเด็ก ๆ",1,"ทุกวัยได้ประโยชน์"],["ไม่ใช่เรื่องของเรา",0,"ชุมชนที่ดีต้องดูแลกัน"],["ให้ดูทีวีอยู่บ้าน",0,"ยังเหงาเหมือนเดิม"]]]],
+scientist:[["อยากรู้ว่าปุ๋ยแบบไหนดีที่สุด",[["แบ่งแปลงทดลอง เปรียบเทียบ ควบคุมตัวแปร",1,"วิธีการทางวิทยาศาสตร์!"],["ถามคนขายปุ๋ย",0,"อาจได้ข้อมูลไม่เป็นกลาง"],["เดาเอา",0,"ต้องพิสูจน์ด้วยการทดลอง"]]],
+ ["ผลทดลองครั้งแรกดีมาก",[["ทำซ้ำหลายครั้งเพื่อยืนยัน",1,"ถูกต้อง ผลต้องทำซ้ำได้"],["ประกาศว่าค้นพบทันที",0,"รีบเกินไป อาจเป็นความบังเอิญ"],["หยุดทดลอง",0,"ยังไม่แน่ใจพอ"]]],
+ ["สารเคมีหกในห้องแล็บ",[["แจ้งหัวหน้า และทำตามขั้นตอนความปลอดภัย",1,"ปลอดภัยไว้ก่อน"],["เอามือเช็ด",0,"อันตราย!"],["ปล่อยไว้",0,"คนอื่นอาจได้รับอันตราย"]]]],
+programmer:[["หุ่นยนต์ต้องไปประตูที่อยู่ทางขวา 2 ช่อง คำสั่งใดถูก",[["หันขวา → เดิน → เดิน",1,"หุ่นยนต์ถึงประตูแล้ว!"],["เดิน → หันซ้าย",0,"หุ่นยนต์ชนกำแพง"],["หันขวา → เดิน",0,"ยังขาดอีก 1 ช่อง"]]],
+ ["โปรแกรมเกิดบั๊ก ควรทำอะไรก่อน",[["อ่านข้อความแจ้งข้อผิดพลาด แล้วทดสอบทีละส่วน",1,"วิธีหาบั๊กแบบมืออาชีพ"],["ลบทิ้งเขียนใหม่ทั้งหมด",0,"เสียเวลามาก"],["ทุบคอม",0,"ไม่ช่วยอะไรเลย"]]],
+ ["อยากให้ตัวละครกระโดด 10 ครั้ง ควรใช้คำสั่งแบบใด",[["วนซ้ำ (loop) 10 รอบ",1,"สั้นและถูกต้อง"],["เงื่อนไข (if)",0,"if ใช้ตัดสินใจ ไม่ใช่ทำซ้ำ"],["พิมพ์คำสั่งกระโดดทีละบรรทัด",0,"ได้แต่ยาวเกินไป"]]]],
+writer:[["เรื่องสั้นควรเปิดเรื่องแบบไหนให้น่าอ่าน",[["เปิดด้วยเหตุการณ์ชวนสงสัย",1,"คนอ่านอยากอ่านต่อ!"],["บอกตอนจบก่อนเลย",0,"หมดสนุก"],["อธิบายสภาพอากาศ 3 หน้า",0,"น่าเบื่อไปหน่อย"]]],
+ ["เจอคำผิดหลายคำในต้นฉบับ",[["ตรวจทานก่อนส่งทุกครั้ง",1,"มืออาชีพ"],["ส่งไปก่อน",0,"คนอ่านจะสะดุด"],["โทษคอมพิวเตอร์",0,"ต้องรับผิดชอบงานตัวเอง"]]],
+ ["อยากใช้ภาพของคนอื่นในหนังสือ",[["ขออนุญาตเจ้าของและให้เครดิต",1,"เคารพลิขสิทธิ์"],["เอามาใช้เลย",0,"ละเมิดลิขสิทธิ์"],["ตัดชื่อเจ้าของออก",0,"ผิดยิ่งกว่าเดิม"]]]],
+creator:[["หัวข้อคลิปไหนมีประโยชน์และปลอดภัย",[["สอนทำอาหารง่าย ๆ ที่บ้าน",1,"ยอดวิวดีและมีประโยชน์"],["ท้าทายอันตรายเพื่อยอดวิว",0,"อาจบาดเจ็บ และเด็กอาจทำตาม"],["แกล้งคนแปลกหน้า",0,"ไม่เคารพผู้อื่น"]]],
+ ["มีคอมเมนต์แย่ ๆ ใต้คลิป",[["ไม่ตอบโต้ด้วยคำหยาบ บล็อกหรือรายงาน และคุยกับคนที่ไว้ใจ",1,"ดูแลใจตัวเองได้ดี"],["ด่ากลับ",0,"ยิ่งทะเลาะยิ่งเครียด"],["เลิกทำคลิปทันที",0,"อย่าให้คนส่วนน้อยทำลายความฝัน"]]],
+ ["ผู้สนับสนุนจ้างให้รีวิวสินค้าที่ไม่ดี",[["รีวิวตามจริง หรือปฏิเสธงาน",1,"ผู้ชมเชื่อใจ"],["ชมเกินจริง",0,"หลอกผู้ชม"],["รับเงินแต่ไม่ทำ",0,"ไม่รับผิดชอบ"]]]],
+coach:[["ทีมแพ้มา 3 นัดติด",[["ให้กำลังใจ วิเคราะห์จุดอ่อน แล้วฝึกเพิ่ม",1,"ทีมกลับมาฮึด"],["ตะโกนด่านักเตะ",0,"ทีมเสียกำลังใจ"],["ยอมแพ้",0,"ยังมีโอกาส"]]],
+ ["นักเตะเจ็บข้อเท้า แต่อยากลงเล่น",[["ให้พักและพบแพทย์",1,"สุขภาพมาก่อน"],["ให้ลงเล่นไปก่อน",0,"อาจบาดเจ็บหนักขึ้น"],["ด่าว่าอ่อนแอ",0,"ไม่ใช่โค้ชที่ดี"]]],
+ ["ก่อนแข่งนัดสำคัญ ควรทำอย่างไร",[["ซ้อมแผน พักผ่อนให้พอ กินอาหารดี",1,"พร้อมเต็มที่"],["ซ้อมหนักทั้งคืน",0,"นักเตะจะเหนื่อยล้า"],["ไม่ต้องเตรียมอะไร",0,"ประมาทไป"]]]],
+physio:[["ผู้ป่วยเพิ่งผ่าตัดเข่า",[["บริหารเบา ๆ ตามขั้นตอน ค่อย ๆ เพิ่ม",1,"ฟื้นตัวอย่างปลอดภัย"],["ให้วิ่งมาราธอนเลย",0,"อันตรายมาก"],["นอนเฉย ๆ ไม่ขยับเลย",0,"กล้ามเนื้อจะอ่อนแรง"]]],
+ ["คนปวดหลังจากนั่งเล่นมือถือนาน",[["ปรับท่านั่ง และลุกยืดเหยียดทุกชั่วโมง",1,"ถูกต้อง"],["นั่งนานขึ้นอีก",0,"ปวดหนักขึ้น"],["กินยาแก้ปวดทุกวัน",0,"ไม่แก้ที่สาเหตุ"]]],
+ ["นักกีฬาข้อเท้าแพลงใหม่ ๆ",[["ประคบเย็น พัก และยกขาสูง",1,"ลดบวมได้ดี"],["ประคบร้อนทันที",0,"จะบวมมากขึ้น"],["นวดแรง ๆ",0,"อาจบาดเจ็บเพิ่ม"]]]],
+fashion:[["ธีมงาน: ชุดไทยประยุกต์",[["ใช้ผ้าไทยตัดเย็บแบบทันสมัย",1,"กรรมการชอบมาก!"],["ชุดนักบินอวกาศ",0,"ไม่ตรงธีม"],["ชุดนอน",0,"ไม่ตรงธีม"]]],
+ ["ลูกค้าอยากดูสูงขึ้น",[["ชุดโทนสีเดียวกัน ลายแนวตั้ง",1,"ดูสูงเพรียวขึ้น"],["ลายขวางตัวใหญ่",0,"ทำให้ดูเตี้ยลง"],["เสื้อตัวใหญ่หลวม ๆ",0,"ไม่ช่วย"]]],
+ ["เหลือเศษผ้าเยอะหลังตัดชุด",[["นำมาทำกระเป๋าหรือของใช้ ลดขยะ",1,"แฟชั่นรักษ์โลก"],["ทิ้งทั้งหมด",0,"สิ้นเปลือง"],["เผาทิ้ง",0,"สร้างมลพิษ"]]]],
+architect:[["บ้านในเมืองร้อน ควรออกแบบอย่างไร",[["หลังคาสูง ชายคายื่น หน้าต่างรับลม",1,"บ้านเย็นสบาย ประหยัดไฟ"],["กระจกรอบด้าน ไม่มีชายคา",0,"ร้อนมาก"],["ไม่มีหน้าต่าง",0,"อึดอัด"]]],
+ ["งบลูกค้ามีจำกัด",[["เลือกวัสดุคุ้มค่า ออกแบบให้ใช้พื้นที่ได้หลายอย่าง",1,"ลูกค้าพอใจ"],["ใช้หินอ่อนทั้งหลัง",0,"เกินงบมาก"],["ไม่ต้องมีห้องน้ำ",0,"ใช้งานไม่ได้"]]],
+ ["บ้านมีผู้สูงอายุ",[["ทางลาด ราวจับในห้องน้ำ ห้องนอนชั้นล่าง",1,"ปลอดภัยสำหรับทุกวัย"],["บันไดชันหลายชั้น",0,"อันตรายต่อผู้สูงอายุ"],["พื้นลื่นมันวาว",0,"เสี่ยงหกล้ม"]]]],
+mechanic:[["มอเตอร์ไซค์สตาร์ทไม่ติด ไฟหน้าก็ไม่ติด",[["ตรวจแบตเตอรี่",1,"เจอแล้ว แบตหมด!"],["เปลี่ยนยาง",0,"ไม่เกี่ยวกัน"],["ทาสีใหม่",0,"ไม่เกี่ยวกัน"]]],
+ ["ปลั๊กไฟในบ้านมีกลิ่นไหม้",[["ตัดไฟก่อน แล้วตรวจซ่อม",1,"ปลอดภัยไว้ก่อน"],["จับด้วยมือเปล่าทันที",0,"อาจโดนไฟดูด"],["เสียบปลั๊กเพิ่ม",0,"อาจเกิดไฟไหม้"]]],
+ ["ยางรถแบน",[["หาจุดรั่ว แล้วปะยางหรือเปลี่ยนยาง",1,"ใช้งานได้แล้ว"],["ขับต่อไป",0,"ล้อจะเสียหาย"],["เติมน้ำในยาง",0,"ผิดวิธี"]]]],
+attendant:[["ผู้โดยสาร: 'Can I have some water, please?'",[["นำน้ำดื่มไปให้",1,"Thank you!"],["นำหมอนไปให้",0,"เขาขอน้ำ"],["นำอาหารไปให้",0,"เขาขอน้ำ"]]],
+ ["ผู้โดยสาร: 'I feel cold.'",[["นำผ้าห่มไปให้",1,"เขารู้สึกหนาว"],["นำน้ำแข็งไปให้",0,"ยิ่งหนาว"],["เปิดแอร์แรงขึ้น",0,"ยิ่งหนาว"]]],
+ ["ผู้โดยสาร: 'Where is seat 12A?'",[["พาไปที่นั่ง 12A",1,"บริการดีเยี่ยม"],["ชี้ไปที่ห้องน้ำ",0,"เขาถามหาที่นั่ง"],["บอกให้รอ",0,"ช่วยได้ทันที"]]],
+ ["ผู้โดยสาร: 'Excuse me, I need a pen.'",[["ยื่นปากกาให้",1,"เขาต้องการปากกา"],["ยื่นกระดาษทิชชู",0,"เขาขอปากกา"],["ยื่นเมนู",0,"เขาขอปากกา"]]]],
+diplomat:[["ประเทศเพื่อนบ้านไม่พอใจเรื่องการค้าผลไม้",[["ฟังเหตุผล แล้วหาข้อตกลงที่ทั้งสองฝ่ายได้ประโยชน์",1,"การเจรจาสำเร็จ!"],["ขู่ตัดความสัมพันธ์",0,"สถานการณ์แย่ลง"],["ไม่สนใจ",0,"ปัญหาไม่หายไป"]]],
+ ["ทูตต่างชาติมาเยือน",[["ต้อนรับอย่างสุภาพ แนะนำวัฒนธรรมไทย",1,"ประทับใจมาก"],["ไม่ทักทาย",0,"เสียมารยาท"],["พาไปเที่ยวห้าง",0,"ยังไม่เหมาะกับงานทางการ"]]],
+ ["เกิดภัยพิบัติในประเทศเพื่อนบ้าน",[["ประสานส่งความช่วยเหลือ",1,"ความเป็นเพื่อนที่ดี"],["เฉย ๆ",0,"เพื่อนบ้านผิดหวัง"],["หาประโยชน์จากเหตุการณ์",0,"ไม่มีมนุษยธรรม"]]]]
+};
+/* -------- sort banks -------- */
+const SORT={
+news:{bins:['ข่าวจริง ✅','ข่าวปลอม ❌'],items:[["กรมอุตุฯ เตือนพายุ จากเว็บไซต์ทางการ",0],["กินมะนาวโซดาหายจากมะเร็ง 100% แชร์ด่วน!",1],["โรงเรียนประกาศหยุดตามปฏิทินราชการ",0],["แจกเงินฟรี 5,000 บาท แค่กรอกเลขบัตรในลิงก์",1],["ภาพช้างบินได้ ถ่ายจริงที่เชียงใหม่",1],["กระทรวงสาธารณสุขแนะนำให้ล้างมือบ่อย ๆ",0]]},
+acct:{bins:['รายรับ 💵','รายจ่าย 🧾'],items:[["เงินเดือน",0],["ค่าไฟฟ้า",1],["ขายสินค้าได้",0],["ค่าเช่าร้าน",1],["ดอกเบี้ยเงินฝาก",0],["ซื้อวัตถุดิบ",1],["ค่าจ้างพนักงาน",1],["เงินรางวัล",0]]},
+meds:{bins:['ไข้/ปวด 🌡️','แพ้/คัน 🤧','แผล 🩹'],items:[["ยาพาราเซตามอล",0],["ยาแก้แพ้",1],["น้ำเกลือล้างแผล",2],["ยาใส่แผล",2],["คาลาไมน์ทาแก้คัน",1],["แผ่นเจลลดไข้",0]]},
+chef:{bins:['ส้มตำ','ต้มยำกุ้ง','ผัดกะเพรา'],items:[["มะละกอ",0],["ตะไคร้",1],["ใบกะเพรา",2],["ข่า",1],["ถั่วฝักยาว",0],["ใบมะกรูด",1],["ไข่ดาว",2],["กุ้ง",1]]},
+trash:{bins:['เปียก 🍌','รีไซเคิล ♻️','ทั่วไป 🗑️','อันตราย ☠️'],items:[["เปลือกกล้วย",0],["ขวดพลาสติก",1],["ถ่านไฟฉาย",3],["ซองขนมเปื้อน",2],["กระป๋องน้ำอัดลม",1],["เศษข้าว",0],["หลอดไฟ",3],["กล่องกระดาษ",1]]}
+};
+/* -------- careers -------- */
+const CAREERS=[
+ {id:'writer',n:'นักเขียน',e:'✍️',s:'th',m:55,edu:'any',sal:240000,g:{tpl:'choice',bank:'writer'}},
+ {id:'teacher',n:'ครู',e:'👩‍🏫',s:'th',m:50,edu:'uni',sal:300000,pub:1,g:{tpl:'quiz',pool:'mix'}},
+ {id:'journalist',n:'นักข่าว',e:'🎙️',s:'th',m:55,edu:'uni',sal:300000,g:{tpl:'sort',bank:'news'}},
+ {id:'creator',n:'ครีเอเตอร์',e:'📹',s:'th',m:45,s2:'ar',m2:35,edu:'any',sal:280000,g:{tpl:'choice',bank:'creator'}},
+ {id:'business',n:'นักธุรกิจ',e:'📈',s:'ma',m:50,edu:'any',sal:420000,g:{tpl:'shop'}},
+ {id:'accountant',n:'นักบัญชี',e:'🧮',s:'ma',m:55,edu:'voc',sal:300000,g:{tpl:'sort',bank:'acct'}},
+ {id:'engineer',n:'วิศวกร',e:'🏗️',s:'ma',m:60,s2:'sc',m2:50,edu:'uni',tr:['sci'],sal:480000,g:{tpl:'timing',label:'วางคานสะพาน!',icon:'🌉'}},
+ {id:'analyst',n:'นักวิเคราะห์ข้อมูล',e:'📊',s:'ma',m:60,edu:'uni',sal:450000,g:{tpl:'quiz',pool:'data'}},
+ {id:'doctor',n:'หมอ',e:'🩺',s:'sc',m:65,s2:'ma',m2:50,edu:'uni',tr:['sci'],sal:720000,pub:1,g:{tpl:'choice',bank:'doctor'}},
+ {id:'nurse',n:'พยาบาล/เภสัชกร',e:'💊',s:'sc',m:55,edu:'uni',tr:['sci'],sal:360000,pub:1,g:{tpl:'sort',bank:'meds'}},
+ {id:'scientist',n:'นักวิทยาศาสตร์',e:'🧪',s:'sc',m:60,edu:'uni',tr:['sci'],sal:400000,pub:1,g:{tpl:'choice',bank:'scientist'}},
+ {id:'programmer',n:'โปรแกรมเมอร์/นักสร้างเกม',e:'💻',s:'sc',m:50,s2:'ma',m2:45,edu:'voc',sal:480000,g:{tpl:'choice',bank:'programmer'}},
+ {id:'police',n:'ตำรวจ',e:'👮',s:'so',m:45,s2:'pe',m2:45,edu:'any',sal:300000,pub:1,g:{tpl:'whack',good:'🦹',bad:'🧑',label:'จับคนร้าย 🦹 อย่าจับประชาชน 🧑'},g2:{tpl:'choice',bank:'police'}},
+ {id:'lawyer',n:'ทนายความ/ผู้พิพากษา',e:'⚖️',s:'so',m:60,s2:'th',m2:45,edu:'uni',sal:480000,g:{tpl:'choice',bank:'lawyer'}},
+ {id:'commdev',n:'นักพัฒนาชุมชน',e:'🏘️',s:'so',m:50,edu:'uni',sal:280000,pub:1,g:{tpl:'choice',bank:'commdev'}},
+ {id:'footballer',n:'นักฟุตบอล',e:'⚽',s:'pe',m:65,edu:'any',hp:60,sal:600000,g:{tpl:'football'}},
+ {id:'coach',n:'โค้ช/เทรนเนอร์',e:'📣',s:'pe',m:55,edu:'any',sal:300000,g:{tpl:'choice',bank:'coach'}},
+ {id:'physio',n:'นักกายภาพบำบัด',e:'🦵',s:'pe',m:50,s2:'sc',m2:45,edu:'uni',sal:360000,pub:1,g:{tpl:'choice',bank:'physio'}},
+ {id:'firefighter',n:'นักดับเพลิง',e:'🚒',s:'pe',m:50,edu:'any',sal:280000,pub:1,g:{tpl:'whack',good:'🔥',bad:'🐱',label:'ดับไฟ 🔥 ระวังอย่าโดนแมว 🐱'}},
+ {id:'artist',n:'ศิลปิน/นักวาดภาพ',e:'🖼️',s:'ar',m:55,edu:'any',sal:240000,g:{tpl:'timing',label:'ระบาย!',icon:'🖌️'}},
+ {id:'musician',n:'นักดนตรี/นักร้อง',e:'🎤',s:'ar',m:55,edu:'any',sal:300000,g:{tpl:'timing',label:'กดโน้ต!',icon:'🎵',rounds:5}},
+ {id:'fashion',n:'นักออกแบบแฟชั่น',e:'👗',s:'ar',m:55,edu:'voc',sal:320000,g:{tpl:'choice',bank:'fashion'}},
+ {id:'architect',n:'สถาปนิก',e:'📐',s:'ar',m:50,s2:'ma',m2:50,edu:'uni',sal:480000,g:{tpl:'choice',bank:'architect'}},
+ {id:'farmer',n:'เกษตรกร/ทำฟาร์ม',e:'🧑‍🌾',s:'wo',m:0,edu:'any',sal:240000,chill:1,g:{tpl:'farm'}},
+ {id:'fisher',n:'ชาวประมง',e:'🎣',s:'wo',m:0,edu:'any',sal:230000,chill:1,g:{tpl:'timing',label:'ดึงเบ็ด!',icon:'🐟'}},
+ {id:'chef',n:'เชฟ/เปิดร้านอาหาร',e:'👨‍🍳',s:'wo',m:45,edu:'any',sal:320000,g:{tpl:'sort',bank:'chef'}},
+ {id:'mechanic',n:'ช่างยนต์/ช่างไฟฟ้า',e:'🔧',s:'wo',m:50,edu:'voc',sal:300000,g:{tpl:'choice',bank:'mechanic'}},
+ {id:'interpreter',n:'ล่าม/นักแปล',e:'🗣️',s:'fl',m:60,s2:'th',m2:45,edu:'uni',sal:400000,g:{tpl:'quiz',pool:'translate'}},
+ {id:'guide',n:'มัคคุเทศก์',e:'🗺️',s:'fl',m:50,s2:'so',m2:40,edu:'any',sal:280000,g:{tpl:'quiz',pool:'tour'}},
+ {id:'attendant',n:'พนักงานต้อนรับบนเครื่องบิน',e:'✈️',s:'fl',m:55,edu:'uni',hp:50,sal:420000,g:{tpl:'choice',bank:'attendant'}},
+ {id:'diplomat',n:'นักการทูต',e:'🌐',s:'fl',m:60,s2:'so',m2:55,edu:'uni',sal:520000,pub:1,g:{tpl:'choice',bank:'diplomat'}}
+];
+const MAYOR={id:'mayor',n:'นายกเทศมนตรี',e:'🏛️',s:'so',sal:500000,pub:1,g:{tpl:'budget'},g2:{tpl:'choice',bank:'commdev'}};
+
+/* ================= state ================= */
+let P=null;
+function newPlayer(){return{nick:'',g:'x',tone:0,dream:'',why:'',dreamCareer:'',goals:[],house:false,fam:null,fs:2,famStory:'',
+ age:3,phase:'child',grade:0,term:1,turn:0,track:null,edu:'none',higherLeft:0,career:null,lv:0,perf:0,
+ kn:10,he:70,ha:65,re:50,st:10,sk:{th:5,ma:5,sc:5,so:5,pe:5,ar:5,wo:5,fl:2},
+ wallet:0,save:0,bank:false,auto:10,debt:0,
+ rom:{s:0,who:'',cool:0,together:false},married:false,spouse:'',kids:0,mayor:false,mayorTried:false,
+ ms:[],seen:{},hs:0,ss:0,n:0,stHigh:0,deathAge:0,selfAware:0,log:[],tokens:3,acted:[],history:[]};}
+const N=()=>P?esc(P.nick):'';
+const PT=()=>P.g==='m'?'ครับ':P.g==='f'?'ค่ะ':'นะ';
+const T=s=>String(s).replace(/\{N\}/g,N()).replace(/\{P\}/g,PT());
+
+/* ================= effects ================= */
+function apply(e,quiet){ if(!e)return[];const ch=[];
+ for(const k of ['kn','he','ha','re','st']){ if(e[k]){ let v=e[k]; if(k==='kn'&&P.he<30&&v>0)v*=.6; const o=P[k]; P[k]=clamp(P[k]+v); const d=Math.round(P[k]-o); if(d)ch.push([STAT[k][0],d,k==='st']); } }
+ if(e.sk){for(const s in e.sk){let v=e.sk[s]; if(v>0&&P.track&&TRACKS[P.track].b.includes(s))v*=1.4; const o=P.sk[s]; P.sk[s]=clamp(P.sk[s]+v); const d=Math.round(P.sk[s]-o); if(d)ch.push([SUBJ[s].e+' '+SUBJ[s].n,d,false]);}}
+ if(e.mo){P.wallet+=e.mo; ch.push(['💰 เงิน',e.mo,false,true]);}
+ if(e.sv){P.save+=e.sv;}
+ if(e.ms)addMs(T(e.ms),e.imp);
+ if(e.fl)P.seen[e.fl]=1;
+ if(e.sa)P.selfAware+=e.sa;
+ if(e._p)P.perf=Math.max(0,P.perf+e._p);
+ return ch;}
+function chText(ch){return ch.map(([n,d,inv,money])=>{const good=inv?d<0:d>0;return `<span class="${good?'up':'down'}">${n} ${d>0?'+':''}${money?fmt(d)+' บาท':d}</span>`}).join(' · ');}
+function addMs(t,imp){P.ms.push({age:P.age,t,imp:!!imp});}
+function log(t){P.log.unshift(t);if(P.log.length>40)P.log.pop();}
+
+/* ================= labels ================= */
+function gradeLbl(g){ if(!g)return''; if(g<=6)return'ป.'+g; if(g<=9)return'ม.'+(g-6); return P.track==='voc'?'ปวช.'+(g-9):'ม.'+(g-6);}
+function subStage(){ if(P.phase==='child')return'child'; if(P.phase==='school'){return P.grade<=3?'p1':P.grade<=6?'p2':P.grade<=9?'m1':'m2';} return P.phase;}
+const STAGE_N={child:'👶 วัยเด็ก',p1:'🎒 วัยเรียน · ประถมต้น',p2:'🎒 วัยเรียน · ประถมปลาย',m1:'🎒 วัยเรียน · มัธยมต้น',m2:'🎒 วัยเรียน · มัธยมปลาย',higher:'🎓 วัยเรียน · อุดมศึกษา',work:'💼 วัยทำงาน',adult:'🏡 วัยผู้ใหญ่',retire:'🌅 วัยเกษียณ'};
+
+const HSTN=['สั้น','ผมตั้ง','บ็อบ','ยาว','หางม้า','เปียคู่'];
+const SHIRTC=['#ffb347','#e5484d','#ff7eb6','#9b6bd6','#3fa7d6','#2f4b8a','#3bb273','#f4c430'];
+const SKIN=['#fde0c8','#f3c9a3','#e3a979','#c68650','#94613a','#5e3b24'];
+const HAIRC=['#2a201d','#5b3a26','#8d5a2e','#c98b3c','#b84a3a'];
+const SUBJC={th:'#e5484d',ma:'#3fa7d6',sc:'#2bb3a3',so:'#c9822b',pe:'#3bb273',ar:'#9b6bd6',wo:'#d9822b',fl:'#4466cc'};
+function avatarSVG(o){o=o||{};const g=o.g||'x',age=o.age??10,ph=o.phase||'child';const sk=SKIN[o.tone||0];const old=age>=60;const baby=age<3;
+ const hc=old?'#d7d6de':HAIRC[o.hair||0];const dk='#2b2b3a';
+ const myc=SHIRTC[o.shirt??0];let bg='#ffe3c2',shirt=myc,extra='',badge='';
+ if(ph==='school'){bg='#d8ecff';shirt='#ffffff';extra=g==='f'?'<path d="M50 89 l10 5 l10 -5 l-3 9 l-7 -4 l-7 4z" fill="#24407a"/>':'<path d="M52 87 l8 9 l8 -9" fill="none" stroke="#c9d3e6" stroke-width="3"/><rect x="58" y="92" width="4" height="16" rx="2" fill="#24407a"/>';}
+ else if(ph==='higher'){bg='#e6e0ff';shirt='#ffffff';extra='<rect x="57" y="90" width="6" height="18" rx="2" fill="#5b4b9a"/>';}
+ else if(ph==='work'||ph==='adult'){const c=o.career?careerById(o.career):null;shirt=o.shirt!=null?myc:(c?SUBJC[c.s]:'#3fa7d6');bg='#fff0d6';extra='<path d="M50 88 l10 8 l10 -8" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>';if(c)badge=`<circle cx="96" cy="96" r="15" fill="#fff" stroke="${c?SUBJC[c.s]:shirt}" stroke-width="3"/><text x="96" y="102" text-anchor="middle" font-size="16">${c.e}</text>`;}
+ else if(ph==='retire'){bg='#efe6f7';shirt=myc;extra='<path d="M54 87 L60 110 L66 87" fill="#fff"/>';}
+ if(baby){bg='#ffe9f0';shirt='#ffd1dc';}
+ const hr=baby?30:26,hy=baby?60:56;
+ let back='',front='';const hs=o.hst??({m:0,f:3,x:2}[g]);
+ const bangs=`<path d="M33 54 Q33 27 60 26 Q87 27 87 54 Q80 41 66 38 Q58 46 44 42 Q37 46 33 54Z" fill="${hc}"/>`;
+ const clip=g==='f'?'<circle cx="82" cy="40" r="5" fill="#ff6b9a"/>':'';
+ if(baby){front=`<path d="M51 ${hy-hr+5} q3 -14 9 -3 q4 -12 9 1" fill="none" stroke="${hc}" stroke-width="4" stroke-linecap="round"/>`;}
+ else if(hs===0){front=old?`<path d="M33 54 Q31 34 42 32 Q50 40 60 34 Q70 40 78 32 Q89 34 87 54 Q84 44 76 42 Q60 46 44 42 Q36 44 33 54Z" fill="${hc}"/>`:`<path d="M33 54 Q31 26 60 25 Q89 26 87 54 Q84 40 70 37 Q62 44 48 39 Q38 43 33 54Z" fill="${hc}"/>`;}
+ else if(hs===1){front=`<path d="M33 54 Q31 32 39 30 L40 19 L49 27 L55 14 L62 26 L70 15 L74 28 L83 21 L84 33 Q89 40 87 54 Q82 42 70 39 Q60 44 48 40 Q38 43 33 54Z" fill="${hc}"/>`;}
+ else if(hs===2){back=`<path d="M32 54 Q31 25 60 24 Q89 25 88 54 L88 74 Q82 78 78 72 L42 72 Q38 78 32 74Z" fill="${hc}"/>`;front=`<path d="M33 52 Q34 27 60 26 Q86 27 87 52 Q74 38 60 40 Q46 38 33 52Z" fill="${hc}"/>`+clip;}
+ else if(hs===3){back=`<path d="M31 54 Q30 24 60 23 Q90 24 89 54 L91 92 Q84 99 76 94 L44 94 Q36 99 29 92Z" fill="${hc}"/>`;front=bangs+clip;}
+ else if(hs===4){back=`<path d="M84 38 Q108 44 100 82 Q96 72 88 64Z" fill="${hc}"/><circle cx="86" cy="40" r="4.5" fill="#ff6b9a"/>`;front=`<path d="M33 54 Q33 27 60 26 Q87 27 87 54 Q78 38 60 36 Q42 38 33 54Z" fill="${hc}"/>`;}
+ else{back=`<path d="M35 50 Q24 72 31 96 l7 -2 Q33 74 41 56Z" fill="${hc}"/><path d="M85 50 Q96 72 89 96 l-7 -2 Q87 74 79 56Z" fill="${hc}"/><circle cx="34" cy="92" r="4" fill="#ff6b9a"/><circle cx="86" cy="92" r="4" fill="#ff6b9a"/>`;front=bangs;}
+ const eyeY=hy+2;
+ const glasses=old?`<g fill="none" stroke="#6b5a4a" stroke-width="2"><circle cx="50" cy="${eyeY}" r="7"/><circle cx="70" cy="${eyeY}" r="7"/><path d="M57 ${eyeY} h6"/></g>`:'';
+ return `<svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="ตัวละคร"><defs><clipPath id="cc${o.id||''}"><circle cx="60" cy="60" r="58"/></clipPath></defs>
+ <circle cx="60" cy="60" r="58" fill="${bg}"/><g clip-path="url(#cc${o.id||''})">${back}
+ <path d="M18 122 Q18 90 60 87 Q102 90 102 122Z" fill="${shirt}" stroke="rgba(0,0,0,.08)"/>${extra}
+ <rect x="53" y="${hy+18}" width="14" height="12" rx="5" fill="${sk}"/>
+ <circle cx="${60-hr}" cy="${hy+3}" r="5" fill="${sk}"/><circle cx="${60+hr}" cy="${hy+3}" r="5" fill="${sk}"/>
+ <circle cx="60" cy="${hy}" r="${hr}" fill="${sk}"/>${front}
+ <ellipse cx="50" cy="${eyeY}" rx="3.2" ry="${baby?3:3.8}" fill="${dk}"/><ellipse cx="70" cy="${eyeY}" rx="3.2" ry="${baby?3:3.8}" fill="${dk}"/>
+ <circle cx="51.2" cy="${eyeY-1.4}" r="1.1" fill="#fff"/><circle cx="71.2" cy="${eyeY-1.4}" r="1.1" fill="#fff"/>
+ ${g==='f'&&!baby?`<path d="M46 ${eyeY-4} l-2 -2 M74 ${eyeY-4} l2 -2" stroke="${dk}" stroke-width="1.5" stroke-linecap="round"/>`:''}
+ <circle cx="44" cy="${hy+11}" r="4.5" fill="#ff7b7b" opacity=".35"/><circle cx="76" cy="${hy+11}" r="4.5" fill="#ff7b7b" opacity=".35"/>
+ <path d="M53 ${hy+12} Q60 ${hy+19} 67 ${hy+12}" fill="none" stroke="${dk}" stroke-width="2.4" stroke-linecap="round"/>
+ ${old?`<path d="M44 ${hy-8} q4 -2 8 0 M68 ${hy-8} q4 -2 8 0" stroke="#b9a58f" stroke-width="1.5" fill="none"/>`:''}${glasses}</g>${badge}</svg>`;}
+function avatar(){return avatarSVG({g:P.g,tone:P.tone,hair:P.hair,hst:P.hst,shirt:P.shirt,age:P.age,phase:P.phase,career:P.career,id:'h'});}
+
+function turnLbl(){ const ss=subStage(); if(PRIM())return `${P.grade===3?'ป.1–3':'ป.4–6'} · อายุ ${P.age} ปี`; if(P.phase==='school'){const sc=P.sch&&SCHOOLS.find(x=>x.id===P.sch);return `${gradeLbl(P.grade)} · อายุ ${P.age} ปี${sc?' · '+sc.e:''}`;} if(P.phase==='higher')return `${P.edu==='uni'?'มหาวิทยาลัย':'ปวส.'} ปี ${Math.ceil((P.higherTotal-P.higherLeft+1)/2)} เทอม ${(P.higherTotal-P.higherLeft)%2+1} · อายุ ${P.age} ปี`; return `อายุ ${P.age} ปี`;}
+function yearsPerTurn(){return P.phase==='child'?2:P.phase==='school'||P.phase==='higher'?0.5:P.phase==='work'?2:P.phase==='adult'?4:5;}
+const PRIM=()=>P.phase==='school'&&P.grade<=6;
+const SEC=()=>P.phase==='school'&&P.grade>=7;
+const TM=()=>PRIM()?6:SEC()?({7:4,9:2,10:4,12:2}[P.grade]||1):1;
+const U=()=>PRIM()?'ช่วงนี้':(P.phase==='school'||P.phase==='higher')?'เทอมนี้':'ปีนี้';
+const kidMoney=()=>P.phase==='child'||P.phase==='school'||P.phase==='higher';
+
+/* ================= START SCREEN ================= */
+function startScreen(){P=newPlayer();setTimeout(renderStats,0);
+ const tonesHtml=SKIN.map((c,i)=>`<button class="sw ${i===1?'sel':''}" data-tone="${i}" style="background:${c}" aria-label="สีผิว ${i+1}"></button>`).join('');
+ const hairHtml=HAIRC.map((c,i)=>`<button class="sw ${i===0?'sel':''}" data-hair="${i}" style="background:${c}" aria-label="สีผม ${i+1}"></button>`).join('');
+ P.tone=1;P.hair=0;P.hst=2;P.shirt=0;
+ const shirtHtml=SHIRTC.map((c,i)=>`<button class="sw ${i===0?'sel':''}" data-sh="${i}" style="background:${c}" aria-label="สีเสื้อ ${i+1}"></button>`).join('');
+ const styleHtml=HSTN.map((n,i)=>`<button class="hs" data-hst="${i}"></button>`).join('');
+ $('#app').innerHTML=`
+ <div class="hero"><h1>🌱 เกมจำลองความฝันของฉัน</h1><p class="muted">เริ่มจากเด็กธรรมดาในชุมชน ไต่ระดับสู่ความฝันด้วยการตัดสินใจของตัวเอง</p><p class="small muted statsBox" style="white-space:pre-line;margin:4px 0 0"></p></div>
+ <div class="card">
+  <div class="step"><h3>1. เลือกเพศ</h3><div class="row" id="gsel">
+   <button data-g="m">👦 ชาย</button><button data-g="f">👧 หญิง</button><button data-g="x" class="sel">🧒 ไม่ขอระบุ</button></div>
+   <p class="small muted">ทุกเพศเลือกได้ทุกอาชีพ ทุกเส้นทาง</p>
+   <div class="preview" id="pv"></div>
+   <p class="small muted" style="margin:6px 0 4px">สีผิว</p><div class="row" id="tsel">${tonesHtml}</div>
+   <p class="small muted" style="margin:8px 0 4px">ทรงผม</p><div class="grid hsg" id="ssel">${styleHtml}</div>
+   <p class="small muted" style="margin:8px 0 4px">สีผม</p><div class="row" id="hsel">${hairHtml}</div>
+   <p class="small muted" style="margin:8px 0 4px">สีเสื้อตัวโปรด <span>(ใส่ตอนเด็ก วัยทำงาน และวัยเกษียณ · วัยเรียนใส่ชุดนักเรียน)</span></p><div class="row" id="shsel">${shirtHtml}</div></div>
+  <div class="step"><h3>2. ตั้งชื่อเล่น</h3><input id="nick" maxlength="16" placeholder="เช่น ต้น ฝน บีม"></div>
+  <div class="step"><h3>3. อาชีพในฝัน และข้อความถึงฉันตอนโต ✉️</h3>
+   <p class="small muted" style="margin:0 0 4px">อาชีพในฝัน (เลือก 1 อาชีพ)</p>
+   <select id="dc"><option value="">🤔 ยังไม่รู้ ขอค้นหาระหว่างเล่น</option>${CAREERS.map(c=>`<option value="${c.id}">${c.e} ${c.n} (${SUBJ[c.s].n})</option>`).join('')}<option value="mayor">🏛️ นายกเทศมนตรี</option></select>
+   <p class="small muted" style="margin:10px 0 4px">อยากบอกอะไรกับตัวเองตอนโต? (ข้อความนี้จะถูกเปิดอ่านอีกครั้งตอนเริ่มทำงาน และตอนจบชีวิต)</p>
+   <textarea id="dream" rows="3" maxlength="200" placeholder="ถึงฉันตอนโต... อย่าลืมว่า..."></textarea></div>
+  <div class="step"><h3>4. เป้าหมายชีวิต 3 ข้อ 🎯</h3><p class="small muted">เลือก 3 ข้อที่อยากทำให้สำเร็จในชีวิตนี้ ทำได้ครบจะได้ดาวพิเศษตอนจบ</p>
+   <div class="grid g2" id="gl">${GOALS.map(g=>`<button data-goal="${g.id}">${g.e} ${g.n}<br><span class="small muted">${g.h}</span></button>`).join('')}</div><p class="small muted" id="gcount">เลือกแล้ว 0/3</p></div>
+  <div class="step" style="text-align:center;margin-top:18px"><button class="pri" id="go" style="font-size:20px;padding:12px 28px">เริ่มชีวิตของฉัน 🌟</button><p id="err" class="small" style="color:var(--bad)"></p></div>
+ </div>`;
+ $('#gsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.g=b.dataset.g;P.hst={m:0,f:3,x:2}[P.g];[...$('#gsel').children].forEach(x=>x.classList.toggle('sel',x===b));pv();};
+ const pv=()=>{$('#pv').innerHTML=avatarSVG({g:P.g,tone:P.tone,hair:P.hair,hst:P.hst,shirt:P.shirt,age:8,phase:'child',id:'p'});[...$('#ssel').children].forEach((x,i)=>{x.innerHTML=avatarSVG({g:P.g,tone:P.tone,hair:P.hair,hst:i,shirt:P.shirt,age:8,phase:'child',id:'s'+i})+'<span>'+HSTN[i]+'</span>';x.classList.toggle('sel',i===P.hst);});};pv();
+ $('#tsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.tone=+b.dataset.tone;[...$('#tsel').children].forEach(x=>x.classList.toggle('sel',x===b));pv();};
+ $('#ssel').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.hst=+b.dataset.hst;pv();};
+ $('#shsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.shirt=+b.dataset.sh;[...$('#shsel').children].forEach(x=>x.classList.toggle('sel',x===b));pv();};
+ $('#hsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.hair=+b.dataset.hair;[...$('#hsel').children].forEach(x=>x.classList.toggle('sel',x===b));pv();};
+ $('#gl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.goal;if(P.goals.includes(id))P.goals=P.goals.filter(x=>x!==id);else if(P.goals.length<3)P.goals.push(id);else return;b.classList.toggle('sel',P.goals.includes(id));$('#gcount').textContent=`เลือกแล้ว ${P.goals.length}/3`;};
+ $('#go').onclick=()=>{const nick=$('#nick').value.trim();const dream=$('#dream').value.trim();
+  if(!nick){$('#err').textContent='ตั้งชื่อเล่นก่อนนะ';return;} if(!dream){$('#err').textContent='เขียนข้อความถึงตัวเองตอนโตก่อนนะ';return;}
+  if(P.goals.length<3){$('#err').textContent='เลือกเป้าหมายชีวิตให้ครบ 3 ข้อ';return;}
+  P.nick=nick;P.dream=dream;P.dreamCareer=$('#dc').value;begin();};
+}
+async function begin(){statsBump('plays');setFam(2);render();await rollFamily();
+ render();
+ await card({t:'🍼 ชีวิตใหม่เริ่มต้นแล้ว!',d:`{N} เกิดมาใน<b>${P.fam.n}</b><br>${P.famStory}<br><br>ฐานะครอบครัวมีผลต่อเรื่องเงินตลอดชีวิต แต่ไม่ได้กำหนดว่า {N} จะไปได้ไกลแค่ไหน ทุกความฝันไปถึงได้ด้วยความพยายาม 💪`,o:[{t:'เริ่มเลย!'}]});
+ startTurn();}
+
+/* ================= RENDER ================= */
+function bar(lbl,v,col){return `<div class="bar"><span>${lbl}</span><div class="track"><i style="width:${v}%;background:${col}"></i></div><b>${Math.round(v)}</b></div>`;}
+function render(){ if(!P)return;
+ const ss=subStage(); const dc=careerById(P.dreamCareer);
+ const acts=activities();
+ $('#app').innerHTML=`
+ <div class="card">${sceneHTML(P.anim?P.anim.prop:'',P.anim?P.anim.mood:'idle','m')}<div class="top"><div class="av">${avatar()}</div>
+  <div><div class="mitr stageLbl">${N()} · ${STAGE_N[ss]}</div><div class="muted small">${P.fam?P.fam.e+' '+P.fam.n+' · ':''}${turnLbl()}${P.career?` · ${careerById(P.career).e} ${careerById(P.career).n} (${ladder(P.career)[P.lv]})`:''}${P.track?` · ${TRACKS[P.track].n}`:''}</div></div>
+  <div class="money"><div class="small muted">กระเป๋า</div><b>${fmt(P.wallet)} ฿</b><div class="small muted">${P.bank?'🏦 บัญชีออม':'🐷 กระปุก'} ${fmt(P.save)} ฿${P.debt>0?` · <span class="down">หนี้ ${fmt(P.debt)}</span>`:''}</div><button id="bMoney" class="small" style="margin-top:4px">💰 เงินและเป้าหมาย</button> <button id="bShop" class="small" style="margin-top:4px">🛒 ร้านค้า</button></div></div>
+  <div class="bars">${Object.keys(STAT).map(k=>bar(STAT[k][0],P[k],STAT[k][1])).join('')}</div>
+  <details style="margin-top:6px"><summary class="small muted">ทักษะ 8 กลุ่มสาระ</summary><div class="skills">${SK.map(s=>bar(SUBJ[s].e+' '+SUBJ[s].n.split(' ')[0],P.sk[s],'#59c27a')).join('')}</div></details>
+  <div class="dream">💭 อาชีพในฝันของ ${N()}: ${dc?`${dc.e} ${dc.n}`:'🤔 ยังค้นหาอยู่'} · <span class="small muted">✉️ มีจดหมายถึงตัวเองตอนโต รอเปิดอ่าน</span></div>
+ </div>
+ <div class="card" style="margin-top:10px">
+  <div class="row" style="justify-content:space-between"><h3>${[U()+'จะทำอะไรดี?','แล้วต่อไปทำอะไรอีก?','เหลืออีกอย่างเดียว เลือกอะไรดี?','เวลาหมดแล้ว'][3-P.tokens]}</h3><span class="tokens" title="เวลาที่เหลือ">${'⏳'.repeat(P.tokens)}${'▫️'.repeat(3-P.tokens)}</span></div>
+  <p class="small muted" style="margin:2px 0">มีเวลา 3 แต้ม เลือกกิจกรรมได้ 3 อย่าง ไม่ซ้ำกัน</p>
+  <div class="acts">${acts.map((a,i)=>`<button data-a="${i}" ${P.tokens<=0||(a.ok&&!a.ok())||P.acted.includes(a.n)?'disabled':''}>${P.acted.includes(a.n)?'✅ ':''}${a.e} ${a.n}<small>${a.h}</small></button>`).join('')}</div>
+  <div style="text-align:right;margin-top:10px"><button class="pri" id="bEnd">${P.tokens>0?'จบ'+U()+' (เหลือเวลา '+P.tokens+')':'จบ'+U()+' →'}</button></div>
+ </div>
+ <div class="card" style="margin-top:10px"><h3 class="small">📒 บันทึกชีวิต</h3><ul class="log">${P.log.slice(0,14).map(l=>`<li>${l}</li>`).join('')}</ul></div>`;
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>doAct(acts[+b.dataset.a]));
+ $('#bEnd').onclick=endTurn; $('#bMoney').onclick=moneyModal;$('#bShop').onclick=shopModal;}
+function careerById(id){return id==='mayor'?MAYOR:CAREERS.find(c=>c.id===id);}
+
+/* ================= ACTIVITIES ================= */
+function baseActs(){const ph=P.phase;const L=[];
+ if(ph==='child'){L.push({e:'🧸',n:'เล่นกับเพื่อนบ้าน',h:'ความสัมพันธ์ ความสุข',f:{re:5,ha:5,st:-3}},{e:'📖',n:'ฟังนิทาน',h:'ภาษาไทย ความรู้',f:{sk:{th:4},kn:2}},{e:'🖍️',n:'วาดรูประบายสี',h:'ศิลปะ',f:{sk:{ar:4},ha:3}},{e:'🏃',n:'วิ่งเล่นกลางแจ้ง',h:'สุขภาพ พลศึกษา',f:{he:4,sk:{pe:4},ha:2}},{e:'🧱',n:'ต่อบล็อก นับเลข',h:'คณิต วิทย์',f:{sk:{ma:3,sc:3},kn:1}},{e:'🧹',n:'ช่วยงานบ้าน',h:'การงาน ได้ค่าขนม',f:{sk:{wo:3},re:3,mo:20}},{e:'🎶',n:'ร้องเพลงภาษาอังกฤษ',h:'ภาษาต่างประเทศ',f:{sk:{fl:3},ha:2}},{e:'😴',n:'นอนพัก',h:'สุขภาพ ลดเครียด',f:{he:3,st:-6}});return L;}
+ if(ph==='school'||ph==='higher'){SK.forEach(s=>L.push({e:SUBJ[s].e,n:'เรียน'+SUBJ[s].n.split(' ')[0],h:'ทักษะ +  ความรู้ +',f:{sk:{[s]:5},kn:1.5,st:2}}));
+  L.push({e:'🏸',n:'ออกกำลังกาย',h:'สุขภาพ ลดเครียด',f:{he:6,st:-5,sk:{pe:2}}},{e:'👫',n:'เล่นกับเพื่อน',h:'ความสัมพันธ์ ความสุข',f:{re:6,ha:5,st:-4}},{e:'🎨',n:'ทำงานอดิเรก',h:'ความสุข ลดเครียด',f:{ha:6,st:-6,sk:{ar:1}}},{e:'😴',n:'นอนให้เต็มอิ่ม',h:'สุขภาพ ลดเครียดมาก',f:{he:3,st:-9}},{e:'📱',n:'เล่นเกม/มือถือ',h:'สนุก แต่สุขภาพลด',f:{ha:5,st:-3,he:-2,kn:-1}},{e:'🧹',n:'ช่วยงานบ้าน',h:'ครอบครัว การงาน',f:{re:4,sk:{wo:3},mo:50}},
+   {e:'🛵',n:'ทำงานพิเศษ',h:'อายุ 15+ ได้เงิน แต่เหนื่อย',f:{mo:P.phase==='higher'?3000:1500,st:5,sk:{wo:2},he:-1},ok:()=>P.age>=15});return L;}
+ if(ph==='work'||ph==='adult'){const c=careerById(P.career);
+  L.push({e:'💼',n:'ทุ่มเททำงาน',h:'ผลงาน ↑ แต่เครียด',f:{st:8,ha:-2,_perf:.15}},{e:'📚',n:'เรียนเพิ่ม/อบรม',h:`ทักษะ ${SUBJ[c.s].n.split(' ')[0]} ↑`,f:{sk:{[c.s]:4},kn:3,st:2}},{e:'🏃',n:'ออกกำลังกาย',h:'สุขภาพ ลดเครียด',f:{he:6,st:-6}},{e:'🏠',n:'อยู่กับครอบครัว',h:'ความสัมพันธ์ ความสุข',f:{re:6,ha:5,st:-4}},{e:'👫',n:'พบเพื่อน',h:'ความสัมพันธ์',f:{re:5,ha:4,st:-3}},{e:'🎣',n:'งานอดิเรก/ตกปลา',h:'ความสุข ลดเครียด',f:{ha:6,st:-7}},{e:'🤲',n:'จิตอาสาในชุมชน',h:'คนในชุมชนไว้ใจ',f:{re:6,ha:3,sk:{so:3}}},{e:'😴',n:'พักผ่อน',h:'ลดเครียดมาก',f:{he:3,st:-9}});return L;}
+ L.push({e:'🎣',n:'ตกปลา',h:'ความสุข ลดเครียด',f:{ha:6,st:-6}},{e:'🌱',n:'ทำสวน',h:'สุขภาพ ความสุข',f:{he:3,ha:4}},{e:'👨‍👩‍👧',n:'อยู่กับลูกหลาน',h:'ความสัมพันธ์',f:{re:6,ha:5}},{e:'🚶',n:'เดินออกกำลังกาย',h:'สุขภาพ',f:{he:5,st:-3}},{e:'🧑‍🏫',n:'สอนเด็กในชุมชน',h:'ถ่ายทอดความรู้',f:{re:5,ha:4,sk:{th:1}}},{e:'🤲',n:'จิตอาสา',h:'ความสัมพันธ์',f:{re:5,ha:3}},{e:'😴',n:'พักผ่อน',h:'ลดเครียด',f:{he:2,st:-8}});return L;}
+function doAct(a){if(P.tokens<=0||P.acted.includes(a.n))return;P.acted.push(a.n);P.tokens--;const f={...a.f};if(f._perf){P.perf+=f._perf;delete f._perf;}
+ const am=PRIM()?3:SEC()?TM()/1.5:1;if(am>1){if(f.sk){const o={};for(const k in f.sk)o[k]=f.sk[k]*am;f.sk=o;}if(f.kn>0)f.kn*=am;}
+ P.anim={prop:a.e,mood:moodFromFx(a.f)};const ch=apply(f);log(`${a.e} ${a.n}: ${chText(ch)||'—'}`);render();}
+
+/* ================= MODAL / CARD ================= */
+function openM(html){$('#mbox').innerHTML=html;$('#modal').classList.remove('hidden');}
+function closeM(){$('#modal').classList.add('hidden');$('#mbox').innerHTML='';}
+function card(c){return new Promise(res=>{
+ const opts=c.o||[{t:'ต่อไป'}];
+ openM(`${c.noScene?'':sceneHTML(firstEmo(c.t),'talk','c')}${c.tag?`<span class="tag">${c.tag}</span>`:''}<h2>${T(c.t)}</h2><div>${T(c.d||'')}</div><div class="opts">${opts.map((o,i)=>`<button data-o="${i}">${T(o.t)}</button>`).join('')}</div>`);
+ $('#mbox').querySelectorAll('[data-o]').forEach(b=>b.onclick=async()=>{const o=opts[+b.dataset.o];let ch=[];let msg=o.m?T(o.m):'';
+  if(o.e)ch=apply(typeof o.e==='function'?o.e():o.e);
+  if(o.go){closeM();const r=await o.go();if(r&&r.m)msg=r.m;if(r&&r.ch)ch=ch.concat(r.ch);}
+  if(c.log!==false&&(msg||ch.length))log(`${T(c.t).replace(/<[^>]+>/g,'')}: ${msg?msg.replace(/<[^>]+>/g,'').slice(0,60)+' ':''}${chText(ch)}`);
+  if(msg||ch.length){const md=moodFromCh(ch);P.anim={prop:md==='good'?'✨':md==='bad'?'💦':firstEmo(c.t),mood:md};openM(`${c.noScene?'':sceneHTML(P.anim.prop,md,'r')}<h2>${T(c.t)}</h2><div class="fb">${msg}</div><p class="small">${chText(ch)}</p><div class="opts"><button class="pri" id="cn">ต่อไป</button></div>`);$('#cn').onclick=()=>{closeM();render();res(+b.dataset.o);};}
+  else{closeM();render();res(+b.dataset.o);}});});}
+
+/* ================= MINI-GAMES ================= */
+function mgIntro(title,desc){return new Promise(r=>{openM(`<span class="tag">🎮 มินิเกม</span><h2>${T(title)}</h2><p>${T(desc)}</p><div class="opts"><button class="pri" id="mgGo">เริ่ม!</button></div>`);$('#mgGo').onclick=r;});}
+function mgEnd(score,title){return new Promise(r=>{const pct=Math.round(score*100);const s=score>=.8?'🌟 ยอดเยี่ยม!':score>=.5?'👍 ทำได้ดี':'💪 ไม่เป็นไร ครั้งหน้าลองใหม่';openM(`<h2>${T(title)}</h2><div class="big">${pct}%</div><p style="text-align:center">${s}</p><div class="opts"><button class="pri" id="mgOk">ต่อไป</button></div>`);$('#mgOk').onclick=()=>{closeM();r(score);};});}
+async function play(g,title){const r=await play0(g,title);sfx(r>=.67?'good':r<.34?'bad':'click');return r;}
+async function play0(g,title){title=title||'มินิเกม';const f={quiz:gQuiz,choice:gChoice,timing:gTiming,tap:gTap,sort:gSort,change:gChange,whack:gWhack,football:gFootball,shop:gShop,farm:gFarm,budget:gBudget}[g.tpl];return f(g,title);}
+function poolFor(p){if(p==='mix'||!p)return SK.flatMap(s=>Q[s]);if(p==='flso')return Q.fl.concat(Q.so);return Q[p];}
+async function gQuiz(g,title){const pool=shuffle(poolFor(g.pool)).slice(0,g.n||4);const sec=g.sec||12;
+ await mgIntro(title,g.desc||`ตอบคำถาม ${pool.length} ข้อ ข้อละ ${sec} วินาที`);let ok=0;
+ for(let i=0;i<pool.length;i++){const [q,ans]=pool[i];const opts=shuffle(ans.map((a,j)=>[a,j===0]));
+  const r=await new Promise(res=>{openM(`<span class="tag">ข้อ ${i+1}/${pool.length}</span><h2>${q}</h2><div class="timer"><i id="tm" style="width:100%"></i></div><div class="opts">${opts.map((o,j)=>`<button data-q="${j}">${esc(o[0])}</button>`).join('')}</div>`);
+   const t0=performance.now();let done=false;const tick=()=>{if(done)return;const left=1-(performance.now()-t0)/(sec*1000);const el=$('#tm');if(el)el.style.width=Math.max(0,left*100)+'%';if(left<=0){finish(-1);return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);
+   function finish(j){if(done)return;done=true;const btns=$('#mbox').querySelectorAll('[data-q]');btns.forEach((b,k)=>{b.disabled=true;if(opts[k][1])b.classList.add('ok');else if(k===j)b.classList.add('no');});setTimeout(()=>res(j>=0&&opts[j][1]),750);}
+   $('#mbox').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>finish(+b.dataset.q));});
+  if(r)ok++;}
+ return mgEnd(ok/pool.length,title);}
+async function gChoice(g,title){const cases=shuffle(CH[g.bank]).slice(0,g.n||3);await mgIntro(title,g.desc||'อ่านสถานการณ์ แล้วเลือกสิ่งที่ควรทำ');let ok=0;
+ for(let i=0;i<cases.length;i++){const [q,os]=cases[i];const opts=shuffle(os);
+  const r=await new Promise(res=>{openM(`<span class="tag">สถานการณ์ ${i+1}/${cases.length}</span><h2>${T(q)}</h2><div class="opts">${opts.map((o,j)=>`<button data-c="${j}">${T(o[0])}</button>`).join('')}</div>`);
+   $('#mbox').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.c];$('#mbox').querySelectorAll('[data-c]').forEach((x,k)=>{x.disabled=true;if(opts[k][1])x.classList.add('ok');});if(!o[1])b.classList.add('no');
+    $('#mbox').insertAdjacentHTML('beforeend',`<div class="fb">${o[1]?'✅':'❌'} ${T(o[2])}</div><div class="opts"><button class="pri" id="cNext">ต่อไป</button></div>`);$('#cNext').onclick=()=>res(!!o[1]);});});
+  if(r)ok++;}
+ return mgEnd(ok/cases.length,title);}
+async function gTiming(g,title){const rounds=g.rounds||4;await mgIntro(title,g.desc||`กดปุ่ม "${g.label||'กด!'}" ตอนที่ตัวชี้อยู่ในแถบสีเขียว ${rounds} รอบ`);let hits=0;
+ for(let r=0;r<rounds;r++){const w=Math.max(10,24-r*3);const z=R(5,95-w);
+  const hit=await new Promise(res=>{openM(`<span class="tag">รอบ ${r+1}/${rounds}</span><h2>${T(title)} ${g.icon||''}</h2><div class="tbar"><div class="tzone" style="left:${z}%;width:${w}%"></div><div class="tmark" id="mk"></div></div><div class="opts"><button class="pri" id="tg" style="font-size:22px">${g.label||'กด!'}</button></div><p id="tfb" style="text-align:center"></p>`);
+   let pos=0,dir=1,last=performance.now(),stop=false;const sp=60+r*22;const mk=$('#mk');
+   const loop=now=>{if(stop)return;const dt=(now-last)/1000;last=now;pos+=dir*sp*dt;if(pos>=98){pos=98;dir=-1;}if(pos<=0){pos=0;dir=1;}mk.style.left=pos+'%';requestAnimationFrame(loop);};requestAnimationFrame(loop);
+   $('#tg').onclick=()=>{if(stop)return;stop=true;const c=pos+3;const h=c>=z&&c<=z+w;$('#tfb').textContent=h?'✅ เข้าเป้า!':'❌ พลาดไปนิด';$('#tg').disabled=true;setTimeout(()=>res(h),650);};});
+  if(hit)hits++;}
+ return mgEnd(hits/rounds,title);}
+async function gTap(g,title){const sec=g.sec||6,target=g.target||38;await mgIntro(title,g.desc||`กดปุ่มให้เร็วที่สุดใน ${sec} วินาที!`);
+ const n=await new Promise(res=>{openM(`<h2>${T(title)}</h2><div class="timer"><i id="tm" style="width:100%"></i></div><div class="tbar"><div class="tzone" id="me" style="left:0;width:0;background:var(--blue)"></div></div><div class="big" id="cnt">0</div><div class="opts"><button class="pri" id="tp" style="font-size:24px;padding:22px">💪 ดึง! / กด!</button></div>`);
+  let c=0,t0=null,done=false;$('#tp').onclick=()=>{if(done)return;if(!t0){t0=performance.now();requestAnimationFrame(tick);}c++;$('#cnt').textContent=c;$('#me').style.width=Math.min(100,c/target*100)+'%';};
+  function tick(){if(done)return;const left=1-(performance.now()-t0)/(sec*1000);$('#tm').style.width=Math.max(0,left*100)+'%';if(left<=0){done=true;$('#tp').disabled=true;setTimeout(()=>res(c),400);return;}requestAnimationFrame(tick);}
+  setTimeout(()=>{if(!t0){t0=performance.now();requestAnimationFrame(tick);}},4000);});
+ return mgEnd(Math.min(1,n/target),title);}
+async function gSort(g,title){const b=SORT[g.bank];const items=shuffle(b.items).slice(0,g.n||6);await mgIntro(title,g.desc||'จัดแต่ละอย่างลงกลุ่มที่ถูกต้อง');let ok=0;
+ for(let i=0;i<items.length;i++){const [t,bin]=items[i];
+  const r=await new Promise(res=>{openM(`<span class="tag">${i+1}/${items.length}</span><h2>${T(title)}</h2><div class="card big" style="font-size:22px;margin:10px 0">${esc(t)}</div><div class="grid g2">${b.bins.map((x,j)=>`<button data-b="${j}">${x}</button>`).join('')}</div>`);
+   $('#mbox').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{const j=+x.dataset.b;$('#mbox').querySelectorAll('[data-b]').forEach((y,k)=>{y.disabled=true;if(k===bin)y.classList.add('ok');});if(j!==bin)x.classList.add('no');setTimeout(()=>res(j===bin),650);});});
+  if(r)ok++;}
+ return mgEnd(ok/items.length,title);}
+async function gChange(g,title){const rounds=4;await mgIntro(title,g.desc||(g.big?'ลูกค้าซื้อสินค้าหลายชิ้น คิดราคาและทอนเงินให้ถูก':'ลูกค้ามาซื้อของ ทอนเงินให้ถูกต้อง'));let ok=0;
+ for(let r=0;r<rounds;r++){let q,ans;if(g.big){const n=R(2,5),p=R(15,60),tot=n*p;const pay=[100,200,500,1000].find(x=>x>tot);q=`ลูกค้าซื้อ ${n} ชิ้น ชิ้นละ ${p} บาท จ่ายมา ${pay} บาท ต้องทอนเท่าไร`;ans=pay-tot;}else{const p=R(12,95);const pay=p<20?20:p<50?50:100;q=`ลูกค้าซื้อขนม ${p} บาท จ่ายมา ${pay} บาท ต้องทอนเท่าไร`;ans=pay-p;}
+  const set=new Set([ans]);while(set.size<4){const d=pick([-10,-5,-1,1,5,10,2,-2]);if(ans+d>0)set.add(ans+d);}const opts=shuffle([...set]);
+  const res1=await new Promise(res=>{openM(`<span class="tag">ลูกค้าคนที่ ${r+1}/${rounds}</span><h2>🧑‍🦱 ${q}</h2><div class="grid g2" style="margin-top:10px">${opts.map(o=>`<button data-v="${o}">${o} บาท</button>`).join('')}</div>`);
+   $('#mbox').querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{const v=+x.dataset.v;$('#mbox').querySelectorAll('[data-v]').forEach(y=>{y.disabled=true;if(+y.dataset.v===ans)y.classList.add('ok');});if(v!==ans)x.classList.add('no');setTimeout(()=>res(v===ans),650);});});
+  if(res1)ok++;}
+ return mgEnd(ok/rounds,title);}
+async function gWhack(g,title){const sec=g.sec||16,target=g.target||11;await mgIntro(title,g.desc||(g.label||'')+` ภายใน ${sec} วินาที`);
+ const pts=await new Promise(res=>{openM(`<h2>${T(title)}</h2><p class="small muted">${g.label||''}</p><div class="timer"><i id="tm" style="width:100%"></i></div><div class="row" style="justify-content:center"><b id="sc">คะแนน 0</b></div><div class="whack">${Array.from({length:9},(_,i)=>`<button data-h="${i}"></button>`).join('')}</div>`);
+  const cells=[...$('#mbox').querySelectorAll('[data-h]')];const st=cells.map(()=>null);let score=0,done=false;const t0=performance.now();
+  cells.forEach((c,i)=>c.onclick=()=>{if(done||!st[i])return;score+=st[i]==='g'?1:-1;c.classList.add(st[i]==='g'?'ok':'no');st[i]=null;setTimeout(()=>{c.textContent='';c.classList.remove('ok','no');},200);$('#sc').textContent='คะแนน '+score;});
+  const spawn=setInterval(()=>{if(done)return;const free=st.map((s,i)=>s?-1:i).filter(i=>i>=0);if(!free.length)return;const i=pick(free);const good=Math.random()<.72;st[i]=good?'g':'b';cells[i].textContent=good?g.good:g.bad;setTimeout(()=>{if(st[i]){st[i]=null;cells[i].textContent='';}},1100);},560);
+  const tick=()=>{if(done)return;const left=1-(performance.now()-t0)/(sec*1000);const el=$('#tm');if(el)el.style.width=Math.max(0,left*100)+'%';if(left<=0){done=true;clearInterval(spawn);setTimeout(()=>res(score),300);return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);});
+ return mgEnd(clamp(pts/target,0,1),title);}
+
+
+/* ================= STEP 3: career-specific mini-games ================= */
+Q.data=[["ขายได้ 200 ชิ้นจากเป้า 250 ชิ้น คิดเป็นกี่ %",["80%","50%","75%","125%"]],["ยอดขาย: จ. 10 อ. 20 พ. 30 แนวโน้มเป็นอย่างไร",["เพิ่มขึ้น","ลดลง","คงที่","บอกไม่ได้"]],["คะแนนสอบ 6, 8, 10 ค่าเฉลี่ยเท่าไร",["8","6","10","24"]],["กราฟแบบใดเหมาะแสดงสัดส่วนของทั้งหมด",["กราฟวงกลม","กราฟเส้น","ตารางเวลา","แผนที่"]],["ข้อมูลใดผิดปกติ: 12, 13, 11, 95, 12",["95","12","13","11"]],["ราคาขึ้นจาก 100 เป็น 120 บาท เพิ่มขึ้นกี่ %",["20%","120%","2%","12%"]]];
+Q.translate=[["'Good morning' แปลว่า",["สวัสดีตอนเช้า","ราตรีสวัสดิ์","ลาก่อน","ยินดีด้วย"]],["'กรุณารอสักครู่' ภาษาอังกฤษคือ",["Please wait a moment.","Please sit down.","Thank you very much.","See you later."]],["'Where are you from?' แปลว่า",["คุณมาจากที่ไหน","คุณไปที่ไหน","คุณชื่ออะไร","คุณอายุเท่าไร"]],["'ห้องน้ำอยู่ทางซ้าย' ภาษาอังกฤษคือ",["The toilet is on the left.","The toilet is on the right.","The toilet is closed.","Where is the toilet?"]],["'I am hungry.' แปลว่า",["ฉันหิว","ฉันเหนื่อย","ฉันง่วง","ฉันโกรธ"]],["'ยินดีที่ได้รู้จัก' ภาษาอังกฤษคือ",["Nice to meet you.","How much is it?","I don't know.","Excuse me."]]];
+Q.tour=[["วัดพระศรีรัตนศาสดาราม (วัดพระแก้ว) อยู่จังหวัดใด",["กรุงเทพมหานคร","เชียงใหม่","สุโขทัย","ภูเก็ต"]],["อุทยานประวัติศาสตร์สุโขทัยเป็นมรดกโลกด้านใด",["วัฒนธรรม","ธรรมชาติ","กีฬา","อาหาร"]],["ประเพณียี่เป็งที่มีชื่อเสียงอยู่ภาคใด",["ภาคเหนือ","ภาคใต้","ภาคตะวันออก","ภาคกลาง"]],["การเข้าวัดควรแต่งกายอย่างไร",["สุภาพ ไม่สั้นหรือโป๊","ชุดว่ายน้ำ","อย่างไรก็ได้","ชุดนอน"]],["'Sawasdee' ใช้เมื่อใด",["ทักทายและลา","ขอโทษ","ขอบคุณ","สั่งอาหาร"]],["ต้มยำกุ้งเป็นอาหารของประเทศใด",["ไทย","ญี่ปุ่น","อิตาลี","เม็กซิโก"]]];
+CH.police=[["ร้านทองถูกงัด กล้องจับภาพคนสวมหมวกแดง เบาะแสใดช่วยได้มากที่สุด",[["ตรวจกล้องวงจรปิดถนนใกล้เคียงเพื่อดูเส้นทางหลบหนี",1,"ได้ทะเบียนรถผู้ต้องสงสัย!"],["จับทุกคนที่ใส่หมวกแดง",0,"ไม่ยุติธรรม คนบริสุทธิ์เดือดร้อน"],["รอให้คนร้ายมามอบตัว",0,"คงไม่มาแน่"]]],
+ ["มีเด็กหลงทางร้องไห้อยู่ในตลาด",[["ปลอบใจ ถามชื่อ แล้วประกาศหาผู้ปกครอง",1,"เด็กได้กลับไปหาแม่ 💚"],["ให้รอตรงนั้นคนเดียว",0,"อันตรายสำหรับเด็ก"],["พากลับโรงพักเลยไม่ต้องประกาศ",0,"ผู้ปกครองจะหาไม่เจอ"]]],
+ ["คนขับรถยื่นเงินให้เพื่อไม่ให้ออกใบสั่ง",[["ปฏิเสธ และออกใบสั่งตามกฎหมาย",1,"ซื่อสัตย์ ประชาชนไว้ใจตำรวจ"],["รับเงินไว้",0,"นี่คือการรับสินบน ผิดกฎหมาย"],["ปล่อยไปเฉย ๆ",0,"ไม่ได้ทำหน้าที่"]]],
+ ["เกิดอุบัติเหตุรถชนกลางสี่แยก มีคนบาดเจ็บ",[["ดูแลความปลอดภัย เรียกรถพยาบาล 1669 แล้วจัดการจราจร",1,"ช่วยชีวิตได้ทันเวลา"],["ถ่ายรูปก่อน",0,"ต้องช่วยคนเจ็บก่อน"],["ให้คู่กรณีตกลงกันเอง",0,"มีคนเจ็บต้องดูแลก่อน"]]]];
+function gFootball(g,title){return (async()=>{
+ await mgIntro(title,'แข่งจริง 4 จังหวะบุก! ดูตำแหน่งคู่แข่งแล้วเลือกให้ทันใน 4 วินาที จากนั้นยิงให้เข้าประตู');
+ let us=0,them=0;const SIT=[
+  {d:'เพื่อนร่วมทีมทางขวา <b>ว่าง</b> ไม่มีคู่แข่งประกบ 🟢',best:0},
+  {d:'กองหลังคู่แข่ง <b>1 คน</b> ยืนขวางตรงหน้า ด้านข้างโล่ง',best:1},
+  {d:'ผู้รักษาประตูคู่แข่ง <b>ออกมาไกล</b> จากประตู 🥅',best:2}];
+ for(let a=0;a<4;a++){const sit=pick(SIT);const min=[15,38,62,85][a];
+  const choice=await new Promise(res=>{openM(`<span class="tag">⏱️ นาทีที่ ${min} · ${N()} ${us} – ${them} คู่แข่ง</span><h2>⚽ จังหวะบุกที่ ${a+1}/4</h2><p>${sit.d}</p><div class="timer"><i id="tm" style="width:100%"></i></div><div class="opts"><button data-f="0">🔁 ส่งบอลให้เพื่อน</button><button data-f="1">💨 เลี้ยงหลบ</button><button data-f="2">🚀 ยิงไกล</button></div>`);
+   const t0=performance.now();let done=false;const tick=()=>{if(done)return;const l=1-(performance.now()-t0)/4000;const el=$('#tm');if(el)el.style.width=Math.max(0,l*100)+'%';if(l<=0){done=true;res(-1);return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);
+   $('#mbox').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(done)return;done=true;res(+b.dataset.f);});});
+  let chance=choice===sit.best;
+  if(chance){const w=16;const z=R(10,80);
+   const hit=await new Promise(res=>{openM(`<span class="tag">⏱️ นาทีที่ ${min}</span><h2>🥅 โอกาสยิง!</h2><p>กดยิงตอนลูกศรอยู่ในโซนเขียว</p><div class="tbar"><div class="tzone" style="left:${z}%;width:${w}%"></div><div class="tmark" id="mk"></div></div><div class="opts"><button class="pri" id="tg" style="font-size:22px">ยิง!</button></div>`);
+    let pos=0,dir=1,last=performance.now(),stop=false;const mk=$('#mk');const loop=now=>{if(stop)return;const dt=(now-last)/1000;last=now;pos+=dir*95*dt;if(pos>=98){pos=98;dir=-1;}if(pos<=0){pos=0;dir=1;}mk.style.left=pos+'%';requestAnimationFrame(loop);};requestAnimationFrame(loop);
+    $('#tg').onclick=()=>{if(stop)return;stop=true;const c=pos+3;res(c>=z&&c<=z+w);};});
+   if(hit)us++;
+   await new Promise(r=>{openM(`<h2>${hit?'⚽ โกล!!!':'😮 ชนเสา!'}</h2><p class="big">${N()} ${us} – ${them}</p><div class="opts"><button class="pri" id="nx">เล่นต่อ</button></div>`);$('#nx').onclick=r;});}
+  else{if(Math.random()<.45)them++;
+   await new Promise(r=>{openM(`<h2>${choice<0?'⌛ ช้าไป!':'❌ เสียบอล'}</h2><p>${['ทางที่ดีคือส่งบอลให้เพื่อนที่ว่าง','ทางที่ดีคือเลี้ยงหลบ','ทางที่ดีคือยิงไกล'][sit.best]}</p><p class="big">${N()} ${us} – ${them}</p><div class="opts"><button class="pri" id="nx">เล่นต่อ</button></div>`);$('#nx').onclick=r;});}}
+ const win=us>them;const s=clamp((us/3)*.7+(win?.3:us===them?.15:0),0,1);
+ await new Promise(r=>{openM(`<h2>🏁 จบเกม: ${win?'ชนะ! 🏆':us===them?'เสมอ 🤝':'แพ้ 😢'}</h2><p class="big">${N()} ${us} – ${them}</p><div class="opts"><button class="pri" id="nx">ต่อไป</button></div>`);$('#nx').onclick=r;});
+ return mgEnd(s,title);})();}
+function gShop(g,title){return (async()=>{
+ await mgIntro(title,'บริหารร้าน 3 วัน: ตั้งราคาให้เหมาะ และตัดสินใจลงทุน ต้นทุนสินค้าชิ้นละ 20 บาท');
+ let profit=0,ad=0,staff=0;const days=['☀️ วันธรรมดา','🌧️ ฝนตก คนออกมาน้อย','🎉 มีงานวัด คนเยอะมาก'];
+ for(let d=0;d<3;d++){const day=d===2?days[2]:pick(days.slice(0,2));const base=day.startsWith('🌧')?40:day.startsWith('🎉')?120:70;
+  const pr=await new Promise(res=>{openM(`<span class="tag">วันที่ ${d+1}/3 · กำไรสะสม ${fmt(profit)} บาท</span><h2>🏪 ${day}</h2><p>ตั้งราคาขายชิ้นละเท่าไรดี?</p><div class="opts"><button data-p="25">💲 25 บาท (ถูก กำไรน้อย คนซื้อเยอะ)</button><button data-p="35">💲 35 บาท (พอดี)</button><button data-p="60">💲 60 บาท (แพง คนซื้อน้อย)</button></div>`);$('#mbox').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>res(+b.dataset.p));});
+  const demand=Math.round(base*(pr===25?1.4:pr===35?1:0.3)*(1+ad*.25)*(1+staff*.15));const cap=60+staff*40;const sold=Math.min(demand,cap);const p=sold*(pr-20)-staff*300-ad*0;profit+=p;
+  const inv=await new Promise(res=>{openM(`<h2>📊 สรุปวันที่ ${d+1}</h2><p>ลูกค้าอยากซื้อ ${demand} ชิ้น · ขายได้ ${sold} ชิ้น${demand>cap?' (คนไม่พอขาย!)':''}<br>กำไรวันนี้ <b>${fmt(p)}</b> บาท</p>${d<2?`<p>ลงทุนเพิ่มสำหรับวันพรุ่งนี้ไหม?</p><div class="opts"><button data-i="ad">📣 ทำโฆษณา (500 บาท) ลูกค้าเพิ่ม</button><button data-i="st">🧑‍🍳 จ้างพนักงาน (300 บาท/วัน) ขายได้มากขึ้น</button><button data-i="no">💰 ยังไม่ลงทุน เก็บกำไรไว้</button></div>`:`<div class="opts"><button data-i="no" class="pri">ต่อไป</button></div>`}`);$('#mbox').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>res(b.dataset.i));});
+  if(inv==='ad'){ad++;profit-=500;}if(inv==='st')staff++;}
+ return mgEnd(clamp(profit/3000,0,1),title);})();}
+function gFarm(g,title){return (async()=>{const sec=24,target=7;
+ await mgIntro(title,`ปลูก → รดน้ำ → เก็บเกี่ยว ใน ${sec} วินาที! คลิกแปลงว่างเพื่อปลูก 🌱 เมื่อขึ้น 💧 ต้องรดน้ำ ผักโตเป็น 🥬 แล้วคลิกเก็บ ถ้าไม่รดน้ำผักจะเหี่ยว 🥀`);
+ const got=await new Promise(res=>{openM(`<h2>${T(title)}</h2><div class="timer"><i id="tm" style="width:100%"></i></div><div class="row" style="justify-content:center"><b id="sc">เก็บได้ 0</b></div><div class="whack">${Array.from({length:6},(_,i)=>`<button data-fm="${i}">🟫</button>`).join('')}</div>`);
+  const cells=[...$('#mbox').querySelectorAll('[data-fm]')];const st=cells.map(()=>({s:'e',t:0}));let n=0,done=false;const t0=performance.now();
+  const icon={e:'🟫',p:'🌱',w:'💧',g:'🌿',r:'🥬',d:'🥀'};const draw=()=>cells.forEach((c,i)=>c.textContent=icon[st[i].s]);
+  cells.forEach((c,i)=>c.onclick=()=>{if(done)return;const x=st[i];const now=performance.now();if(x.s==='e'||x.s==='d'){x.s='p';x.t=now;}else if(x.s==='w'){x.s='g';x.t=now;}else if(x.s==='r'){x.s='e';n++;$('#sc').textContent='เก็บได้ '+n;}draw();});
+  const tick=()=>{if(done)return;const now=performance.now();st.forEach(x=>{const age=now-x.t;if(x.s==='p'&&age>1200){x.s='w';x.t=now;}else if(x.s==='w'&&age>3000){x.s='d';x.t=now;}else if(x.s==='g'&&age>1500){x.s='r';x.t=now;}});draw();
+   const l=1-(now-t0)/(sec*1000);$('#tm').style.width=Math.max(0,l*100)+'%';if(l<=0){done=true;setTimeout(()=>res(n),300);return;}requestAnimationFrame(tick);};requestAnimationFrame(tick);});
+ return mgEnd(clamp(got/target,0,1),title);})();}
+function gBudget(g,title){return (async()=>{
+ const AREAS=[['🛣️','ถนน'],['🏫','โรงเรียน'],['🏥','สาธารณสุข'],['🌳','สวนสาธารณะ'],['🌊','ป้องกันน้ำท่วม'],['👴','ดูแลผู้สูงอายุ']];
+ const needs=shuffle(AREAS.map((_,i)=>i)).slice(0,3);const w=[5,3,2];
+ await mgIntro(title,'แบ่งงบพัฒนาเมือง 10 ก้อน ให้ตรงกับเสียงของชาวบ้านมากที่สุด');
+ const alloc=await new Promise(res=>{const a=AREAS.map(()=>0);const draw=()=>{const left=10-a.reduce((x,y)=>x+y,0);
+  openM(`<h2>🏛️ ${T(title)}</h2><div class="fb small"><b>🗣️ เสียงชาวบ้าน</b><br>${needs.map((n,i)=>`${['🔴 ต้องการมากที่สุด','🟠 ต้องการรองลงมา','🟡 อยากได้'][i]}: ${AREAS[n][0]} ${AREAS[n][1]}`).join('<br>')}</div><p>งบเหลือ <b>${left}</b>/10 ก้อน</p><div class="grid" style="gap:6px">${AREAS.map((x,i)=>`<div class="row" style="justify-content:space-between"><span>${x[0]} ${x[1]}</span><span class="row"><button data-m="${i}">−</button><b style="width:28px;text-align:center">${a[i]}</b><button data-pl="${i}" ${left?'':'disabled'}>+</button></span></div>`).join('')}</div><div class="opts"><button class="pri" id="ok" ${left?'disabled':''}>อนุมัติงบประมาณ</button></div>`);
+  $('#mbox').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(a[i]>0)a[i]--;draw();});
+  $('#mbox').querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{a[+b.dataset.pl]++;draw();});
+  $('#ok').onclick=()=>res(a);};draw();});
+ let sc=0;needs.forEach((n,i)=>{sc+=Math.min(alloc[n],w[i])/w[i]*(w[i]/10);});
+ return mgEnd(clamp(sc,0,1),title);})();}
+
+/* career-specific event cards (one or two per career) */
+const CAREER_EV={
+ writer:[{t:'📚 หนังสือเล่มแรก',d:'สำนักพิมพ์อยากพิมพ์เรื่องสั้นของ {N} แต่ขอให้เปลี่ยนตอนจบให้ "ขายง่าย"',o:[{t:'คุยกันหาจุดลงตัว รักษาแก่นของเรื่องไว้',e:{ha:5,sk:{th:3},ms:'อายุ {A}: หนังสือเล่มแรกวางแผง 📚',imp:true}},{t:'ยอมเปลี่ยนทั้งหมด',e:{mo:20000,ha:-3}},{t:'ปฏิเสธ พิมพ์ขายเองออนไลน์',e:{ha:4,mo:-10000,sk:{wo:3}}}]}],
+ teacher:[{t:'🧒 นักเรียนเรียนไม่ทัน',d:'มีนักเรียนคนหนึ่งอ่านหนังสือไม่คล่อง เพื่อนเริ่มล้อ',o:[{t:'สอนเสริมหลังเลิกเรียน และสอนเพื่อนให้เคารพกัน',e:{re:6,ha:6,st:3,ms:'อายุ {A}: สอนลูกศิษย์ที่อ่านไม่คล่องจนอ่านออก 📖',imp:true}},{t:'ให้ผู้ปกครองไปจ้างติวเอง',e:{re:-3}}]}],
+ journalist:[{t:'📰 ข่าวด่วน',d:'มีคลิปไวรัลกล่าวหาร้านค้าในชุมชนว่าขายของเสีย แต่ยังไม่ได้ตรวจสอบ',o:[{t:'ตรวจสอบข้อเท็จจริงก่อนรายงาน',e:{re:5,sk:{th:3},sa:1},m:'พบว่าคลิปตัดต่อ ร้านค้ารอดจากการถูกใส่ร้าย'},{t:'รีบรายงานเพื่อยอดวิว',e:{re:-8,st:5},m:'ข่าวผิด ต้องออกมาขอโทษ'}]}],
+ creator:[{t:'📹 คลิปดังข้ามคืน',d:'คลิปสอนทำอาหารของ {N} มีคนดู 1 ล้านวิว!',o:[{t:'ทำคลิปดี ๆ ต่อเนื่อง และพักผ่อนบ้าง',e:{ha:8,mo:30000,ms:'อายุ {A}: คลิปมียอดวิวทะลุล้าน 📈'}},{t:'ทำคลิปทุกวันไม่หยุดพัก',e:{mo:50000,st:12,he:-5}}]}],
+ business:[{t:'🏪 ขยายสาขา',d:'ร้านของ {N} ขายดี มีคนเสนอให้กู้เงินเปิดสาขาที่สอง',o:[{t:'ศึกษาตลาดก่อน แล้วค่อยขยายด้วยเงินออม',e:{sa:1,sk:{ma:3},ms:'อายุ {A}: เปิดสาขาที่ 2 🏪',imp:true}},{t:'กู้เงินขยาย 3 สาขาทันที',e:()=>{const ok=Math.random()<.4;if(ok)return{mo:200000,ha:6};P.debt+=300000;return{st:12,ha:-6}},m:'การขยายเร็วเกินไปมีความเสี่ยงสูง'}]}],
+ accountant:[{t:'🧾 ตัวเลขไม่ตรง',d:'หัวหน้าขอให้ "ตกแต่งบัญชี" ให้กำไรดูสูงขึ้น',o:[{t:'ปฏิเสธ บัญชีต้องตรงกับความจริง',e:{sa:2,st:4,re:2},m:'ภายหลังบริษัทถูกตรวจสอบ แต่ {N} ไม่มีความผิด'},{t:'ทำตามที่หัวหน้าสั่ง',e:{st:10,he:-3},m:'ผิดกฎหมาย และจิตใจไม่สงบ'}]}],
+ engineer:[{t:'🌉 สะพานชุมชน',d:'ผู้รับเหมาอยากลดเหล็กเสริมเพื่อประหยัดงบ',o:[{t:'ยืนยันตามแบบที่ปลอดภัย',e:{re:6,sa:1,ms:'อายุ {A}: สร้างสะพานข้ามคลองให้ชุมชน 🌉',imp:true}},{t:'ยอมลดตามที่ขอ',e:{st:10},m:'สะพานมีรอยร้าวในปีถัดมา…'}]}],
+ analyst:[{t:'📊 ข้อมูลบอกความจริง',d:'ข้อมูลชี้ว่าสินค้าตัวโปรดของเจ้านายขายไม่ดี',o:[{t:'นำเสนอตามข้อมูลอย่างสุภาพ พร้อมทางแก้',e:{re:3,sk:{ma:3},_p:.2}},{t:'ปรับกราฟให้ดูดี',e:{st:6,_p:-.2}}]}],
+ doctor:[{t:'🚑 เวรดึก',d:'ตีสาม มีคนไข้อุบัติเหตุเข้ามาพร้อมกัน 3 คน',o:[{t:'คัดแยกผู้ป่วยหนักก่อนตามลำดับความเร่งด่วน',e:{re:6,st:6,sk:{sc:3},ms:'อายุ {A}: ช่วยชีวิตผู้ป่วยอุบัติเหตุในเวรดึก 🚑',imp:true}},{t:'รักษาตามลำดับที่มาถึง',e:{st:8},m:'คนไข้หนักต้องรอนานเกินไป'}]},{t:'🏥 หมอชนบท',d:'มีตำแหน่งหมอที่โรงพยาบาลอำเภอบ้านเกิด แต่เงินเดือนน้อยกว่า',o:[{t:'กลับไปดูแลคนในชุมชนบ้านเกิด',e:{re:10,ha:6,ms:'อายุ {A}: กลับไปเป็นหมอที่บ้านเกิด 🏡',imp:true}},{t:'อยู่โรงพยาบาลเอกชนในเมือง',e:{mo:150000}}]}],
+ nurse:[{t:'💉 คนไข้กลัวเข็ม',d:'เด็กน้อยร้องไห้ไม่ยอมฉีดวัคซีน',o:[{t:'ใจเย็น เล่านิทานเบี่ยงความสนใจ',e:{re:5,ha:4}},{t:'จับฉีดเลย',e:{re:-3}}]}],
+ scientist:[{t:'🧪 การค้นพบ',d:'การทดลองของ {N} อาจเป็นปุ๋ยชีวภาพที่ช่วยเกษตรกรได้',o:[{t:'ทดลองซ้ำจนแน่ใจ แล้วเผยแพร่ให้เกษตรกรใช้',e:{re:8,sk:{sc:4},ms:'อายุ {A}: คิดค้นปุ๋ยชีวภาพช่วยเกษตรกร 🧪',imp:true}},{t:'ขายสิทธิบัตรให้บริษัทใหญ่',e:{mo:300000}}]}],
+ programmer:[{t:'🎮 เกมแรก',d:'{N} อยากทำเกมสอนเด็กเรื่องการออมเงิน',o:[{t:'ทำเกมในเวลาว่าง',e:{ha:6,sk:{sc:3},st:3,ms:'อายุ {A}: ปล่อยเกมการศึกษาเกมแรก 🎮'}},{t:'ยังไม่ทำ',e:{}}]}],
+ police:[{t:'🚸 ชุมชนปลอดภัย',d:'มีเด็กข้ามถนนหน้าโรงเรียนอันตรายทุกเช้า',o:[{t:'จัดเวรโบกรถหน้าโรงเรียนทุกเช้า',e:{re:8,ms:'อายุ {A}: ดูแลเด็ก ๆ ข้ามถนนหน้าโรงเรียน 🚸'}},{t:'ไม่ใช่หน้าที่',e:{re:-4}}]}],
+ lawyer:[{t:'⚖️ คดีช่วยเหลือ',d:'ชาวบ้านที่ไม่มีเงินจ้างทนาย ขอให้ช่วยคดีที่ดิน',o:[{t:'ช่วยฟรี',e:{re:10,mo:-5000,ms:'อายุ {A}: ช่วยชาวบ้านชนะคดีที่ดินโดยไม่คิดเงิน ⚖️',imp:true}},{t:'แนะนำหน่วยงานช่วยเหลือทางกฎหมาย',e:{re:3}}]}],
+ commdev:[{t:'🏘️ ตลาดชุมชน',d:'ชาวบ้านอยากมีตลาดขายของ แต่ไม่มีที่',o:[{t:'ประสานวัดและโรงเรียน เปิดตลาดนัดวันเสาร์',e:{re:8,sk:{so:3},ms:'อายุ {A}: เปิดตลาดนัดชุมชน 🏘️'}},{t:'รอปีหน้า',e:{}}]}],
+ footballer:[{t:'⚽ ทีมชาติเรียกตัว',d:'โค้ชทีมชาติเรียก {N} ไปคัดตัว!',o:[{t:'ซ้อมหนักและดูแลร่างกาย',go:async()=>{const s=await gFootball({}, 'คัดตัวทีมชาติ');if(s>=.6){return{m:'🎉 ติดทีมชาติ!',ch:apply({ha:12,ms:'อายุ '+P.age+': ติดทีมชาติไทย 🇹🇭',imp:true})};}return{m:'ยังไม่ติด แต่ได้ประสบการณ์',ch:apply({st:3})};}},{t:'ยังไม่พร้อม',e:{}}]},{t:'🩹 บาดเจ็บ',d:'{N} เอ็นข้อเข่าอักเสบก่อนนัดชิง',o:[{t:'พักรักษาตามคำแนะนำแพทย์',e:{he:8,ha:-3}},{t:'ฉีดยาแก้ปวดแล้วลงเล่น',e:{he:-15,ha:4}}]}],
+ coach:[{t:'📣 ทีมเยาวชน',d:'เด็กในชุมชนอยากมีทีมฟุตบอล แต่ไม่มีโค้ช',o:[{t:'อาสาเป็นโค้ชวันเสาร์',e:{re:8,ha:5,ms:'อายุ {A}: ตั้งทีมฟุตบอลเยาวชนในชุมชน 📣'}},{t:'ไม่มีเวลา',e:{}}]}],
+ physio:[{t:'🦵 ผู้สูงอายุในชุมชน',d:'คุณยายหลายคนเดินไม่ค่อยไหว',o:[{t:'เปิดคลาสบริหารร่างกายฟรีที่ศาลาวัด',e:{re:8,ha:4}},{t:'ให้มาที่คลินิก',e:{mo:20000}}]}],
+ firefighter:[{t:'🔥 ไฟไหม้ตลาด',d:'ไฟลุกที่ตลาดตอนกลางคืน',o:[{t:'เข้าไปดับไฟตามขั้นตอนความปลอดภัย',go:async()=>{const s=await play({tpl:'whack',good:'🔥',bad:'🐱',label:'ดับไฟ 🔥 ระวังแมว 🐱'},'ดับไฟไหม้ตลาด');return{m:s>=.6?'ควบคุมเพลิงได้ ไม่มีผู้บาดเจ็บ':'ไฟลามไปบางส่วน แต่ทุกคนปลอดภัย',ch:apply({re:s>=.6?8:3,st:4,ms:s>=.6?'อายุ '+P.age+': ดับไฟไหม้ตลาดได้ทันเวลา 🚒':null,imp:s>=.6})};}}]}],
+ artist:[{t:'🖼️ นิทรรศการ',d:'หอศิลป์ชวน {N} จัดนิทรรศการเดี่ยว',o:[{t:'วาดภาพชุด "ชุมชนของฉัน"',e:{ha:8,sk:{ar:4},ms:'อายุ {A}: จัดนิทรรศการภาพวาดครั้งแรก 🖼️',imp:true}},{t:'ยังไม่พร้อม',e:{}}]}],
+ musician:[{t:'🎤 คอนเสิร์ตการกุศล',d:'โรงเรียนเก่าขอให้เล่นคอนเสิร์ตหาทุนสร้างห้องดนตรี',o:[{t:'เล่นฟรี',e:{re:8,ha:6,ms:'อายุ {A}: เล่นคอนเสิร์ตหาทุนให้โรงเรียนเก่า 🎤'}},{t:'ขอค่าตัวเต็ม',e:{mo:20000,re:-3}}]}],
+ fashion:[{t:'👗 ผ้าทอชุมชน',d:'กลุ่มแม่บ้านทอผ้า ขายไม่ได้',o:[{t:'ออกแบบคอลเลกชันจากผ้าทอชุมชน',e:{re:8,sk:{ar:3},ms:'อายุ {A}: เปิดตัวคอลเลกชันผ้าทอชุมชน 👗',imp:true}},{t:'ใช้ผ้านำเข้าถูกกว่า',e:{mo:30000}}]}],
+ architect:[{t:'📐 ห้องสมุดชุมชน',d:'ชุมชนมีงบน้อย อยากได้ห้องสมุด',o:[{t:'ออกแบบห้องสมุดจากวัสดุท้องถิ่น ไม่คิดค่าแบบ',e:{re:8,ms:'อายุ {A}: ออกแบบห้องสมุดชุมชน 📐'}},{t:'รับงานเอกชนก่อน',e:{mo:80000}}]}],
+ farmer:[{t:'🌾 ภัยแล้ง',d:'ปีนี้ฝนน้อย น้ำไม่พอปลูกข้าว',o:[{t:'เปลี่ยนไปปลูกพืชใช้น้ำน้อย และขุดบ่อเก็บน้ำ',e:{sk:{wo:4,sc:2},sa:1,mo:-10000}},{t:'ปลูกข้าวต่อ หวังว่าฝนจะตก',e:()=>Math.random()<.5?{mo:-40000,st:8}:{mo:20000}}]},{t:'🥬 ผักปลอดสาร',d:'โรงเรียนอยากซื้อผักปลอดสารพิษไปทำอาหารกลางวัน',o:[{t:'ส่งผักให้โรงเรียนในราคายุติธรรม',e:{re:8,mo:15000,ms:'อายุ {A}: ส่งผักปลอดสารให้อาหารกลางวันเด็ก ๆ 🥬'}},{t:'ขายพ่อค้าคนกลางง่ายกว่า',e:{mo:10000}}]}],
+ fisher:[{t:'🎣 ปลาตัวเล็ก',d:'ติดอวนมีลูกปลาตัวเล็กเยอะมาก',o:[{t:'ปล่อยลูกปลาคืนทะเล ให้มีปลาไว้ในอนาคต',e:{sa:1,ha:3,re:3}},{t:'เก็บไปขายหมด',e:{mo:5000},m:'ปีหน้าปลาน้อยลง…'}]},{t:'🌊 พายุเข้า',d:'กรมอุตุฯ เตือนพายุ แต่ปลาราคาดี',o:[{t:'งดออกเรือ ปลอดภัยไว้ก่อน',e:{sa:1}},{t:'ออกเรือ',e:()=>Math.random()<.5?{he:-20,st:10}:{mo:20000}}]}],
+ chef:[{t:'🍳 รายการแข่งทำอาหาร',d:'{N} ได้รับเชิญแข่งรายการทำอาหารทางทีวี',o:[{t:'ลงแข่ง!',go:async()=>{const s=await play({tpl:'sort',bank:'chef'},'แข่งทำอาหาร');return{m:s>=.8?'🏆 ชนะเลิศ!':'ได้รองชนะเลิศ',ch:apply({ha:6,mo:s>=.8?50000:10000,ms:s>=.8?'อายุ '+P.age+': ชนะรายการแข่งทำอาหาร 🍳':null,imp:s>=.8})};}},{t:'ไม่แข่ง',e:{}}]}],
+ mechanic:[{t:'🔧 อู่ของตัวเอง',d:'{N} มีฝีมือ อยากเปิดอู่ซ่อมรถของตัวเอง',o:[{t:'เปิดอู่ด้วยเงินออม และรับเด็กฝึกงาน',e:()=>{P.wallet-=50000;return{ha:6,re:4,ms:`อายุ ${P.age}: เปิดอู่ซ่อมรถของตัวเอง 🔧`,imp:true}}},{t:'ทำงานประจำต่อ',e:{}}]}],
+ interpreter:[{t:'🗣️ ล่ามในโรงพยาบาล',d:'นักท่องเที่ยวป่วยหนัก หมอกับคนไข้สื่อสารกันไม่ได้',o:[{t:'ไปช่วยแปลทันที',go:async()=>{const s=await play({tpl:'quiz',pool:'translate',n:4},'แปลให้หมอและคนไข้');return{m:s>=.75?'แปลถูกต้อง คนไข้ได้รับการรักษาทัน':'แปลได้บางส่วน หมอเข้าใจพอรักษาได้',ch:apply({re:6,sk:{fl:3}})};}}]}],
+ guide:[{t:'🗺️ ทัวร์ชุมชน',d:'นักท่องเที่ยวต่างชาติอยากเที่ยวแบบใกล้ชิดชาวบ้าน',o:[{t:'จัดทัวร์ชุมชน ให้ชาวบ้านได้รายได้',e:{re:8,mo:20000,ms:'อายุ {A}: เปิดทัวร์ท่องเที่ยวชุมชน 🗺️'}},{t:'พาไปห้างเหมือนเดิม',e:{mo:10000}}]}],
+ attendant:[{t:'✈️ เหตุฉุกเฉินบนเครื่อง',d:'ผู้โดยสารเป็นลม',o:[{t:'ทำตามขั้นตอนปฐมพยาบาล ประกาศหาหมอบนเครื่อง',e:{re:6,sa:1,ms:'อายุ {A}: ช่วยผู้โดยสารที่เป็นลมบนเครื่องบิน ✈️'}},{t:'ตกใจทำอะไรไม่ถูก',e:{st:8}}]}],
+ diplomat:[{t:'🌐 ช่วยคนไทยในต่างแดน',d:'คนไทยถูกหลอกไปทำงานต่างประเทศ ติดต่อขอความช่วยเหลือ',o:[{t:'ประสานช่วยพากลับบ้าน',e:{re:10,st:5,ms:'อายุ {A}: ช่วยคนไทยที่ถูกหลอกกลับบ้าน 🌐',imp:true}},{t:'ส่งเรื่องต่อตามขั้นตอน',e:{re:2}}]}],
+ mayor:[{t:'🏛️ ประชุมสภาเมือง',d:'สมาชิกสภาเถียงกันเรื่องงบประมาณ',o:[{t:'จัดเวทีรับฟังความเห็นประชาชน',e:{re:6,sk:{so:3},sa:1}},{t:'ตัดสินใจเองคนเดียว',e:{re:-6}}]}]
+};
+function careerCard(){const c=careerById(P.career);if(!c)return null;const list=CAREER_EV[c.id]||[];const fresh=list.filter((_,i)=>!P.seen['ce'+c.id+i]);if(!fresh.length)return null;const ev=pick(fresh);P.seen['ce'+c.id+list.indexOf(ev)]=1;
+ const fix=o=>{const n={...o};if(n.e&&typeof n.e==='object'&&n.e.ms)n.e={...n.e,ms:n.e.ms.replace('{A}',P.age)};return n;};
+ return{...ev,tag:c.e+' เหตุการณ์อาชีพ',o:ev.o.map(fix)};}
+
+
+/* ================= STEP 3b: career detail ================= */
+Object.assign(CH,{
+teacher:[["นักเรียนคุยกันเสียงดังระหว่างสอน",[["หยุดสอนสักครู่ ชวนทำกิจกรรมกลุ่มให้มีส่วนร่วม",1,"ห้องเรียนกลับมาสนใจ"],["ตะโกนดุทั้งห้อง",0,"นักเรียนเงียบแต่ไม่อยากเรียน"],["ปล่อยไป",0,"คนอื่นเรียนไม่รู้เรื่อง"]]],["นักเรียนคนหนึ่งดูซึมเศร้าหลายวัน",[["ชวนคุยเป็นส่วนตัว และประสานครูแนะแนว",1,"นักเรียนได้รับการดูแลทัน 💚"],["คิดว่าเดี๋ยวก็หาย",0,"อาจพลาดสัญญาณสำคัญ"],["ประกาศถามหน้าห้อง",0,"นักเรียนอาย ไม่กล้าพูด"]]],["ผู้ปกครองไม่พอใจที่ลูกได้คะแนนน้อย",[["อธิบายเกณฑ์อย่างใจเย็น และวางแผนช่วยเด็กร่วมกัน",1,"ผู้ปกครองเข้าใจและร่วมมือ"],["เพิ่มคะแนนให้",0,"ไม่ยุติธรรมกับคนอื่น"],["ไม่รับฟัง",0,"ปัญหาบานปลาย"]]]],
+journalist:[["ได้ข้อมูลลับจากแหล่งข่าว",[["ตรวจสอบจากหลายแหล่ง และปกป้องตัวตนแหล่งข่าว",1,"ข่าวถูกต้องและแหล่งข่าวปลอดภัย"],["เปิดเผยชื่อแหล่งข่าว",0,"แหล่งข่าวตกอยู่ในอันตราย"],["ลงข่าวทันทีโดยไม่ตรวจสอบ",0,"เสี่ยงข่าวผิด"]]],["สัมภาษณ์ผู้ประสบภัยที่กำลังเสียใจ",[["ขออนุญาตก่อน เคารพความรู้สึก",1,"ได้ข่าวที่มีหัวใจ"],["ถ่อเข้าไปถามทันที",0,"ทำร้ายจิตใจซ้ำ"],["ถ่ายภาพร้องไห้ระยะใกล้",0,"ละเมิดความเป็นส่วนตัว"]]],["พาดหัวข่าวแบบไหนดี",[["ตรงกับเนื้อข่าว ชัดเจน",1,"ผู้อ่านเชื่อถือ"],["พาดหัวเกินจริงล่อคลิก",0,"ผู้อ่านรู้สึกถูกหลอก"],["ไม่ใส่พาดหัว",0,"ไม่มีใครอ่าน"]]]],
+engineer:[["ดินบริเวณก่อสร้างอ่อนตัว",[["ทดสอบดินและออกแบบฐานรากให้เหมาะ",1,"อาคารมั่นคงปลอดภัย"],["สร้างตามแบบเดิม",0,"อาคารอาจทรุด"],["ย้ายไปสร้างที่อื่นโดยไม่บอกใคร",0,"ผิดสัญญา"]]],["ชุมชนอยากได้ไฟฟ้าแต่อยู่ห่างสายส่ง",[["ออกแบบโซลาร์เซลล์ร่วมกับชาวบ้าน",1,"หมู่บ้านมีไฟฟ้าสะอาด"],["บอกว่าทำไม่ได้",0,"ชาวบ้านผิดหวัง"],["ใช้เครื่องปั่นไฟดีเซลตลอดไป",0,"แพงและควันพิษ"]]],["ลูกทีมทำงานบนที่สูงไม่ใส่สายรัด",[["หยุดงานทันทีจนกว่าจะใส่อุปกรณ์",1,"ความปลอดภัยมาก่อน"],["ให้ทำต่อเพราะงานเร่ง",0,"เสี่ยงอุบัติเหตุร้ายแรง"],["ทำเป็นไม่เห็น",0,"ผู้คุมงานต้องรับผิดชอบ"]]]],
+nurse:[["คนไข้สูงอายุลืมกินยาบ่อย",[["ทำตารางยาสีสันชัด ๆ และสอนลูกหลาน",1,"คนไข้กินยาครบ"],["ให้ยาทั้งหมดไปกินเอง",0,"อาจกินผิด"],["ตำหนิคนไข้",0,"ไม่ช่วยอะไร"]]],["คนไข้ถามว่ายานี้กินพร้อมยาอีกตัวได้ไหม",[["ตรวจสอบปฏิกิริยาระหว่างยาก่อนตอบ",1,"ปลอดภัยไว้ก่อน"],["ตอบว่าได้เลย",0,"อาจอันตราย"],["บอกไม่รู้แล้วเดินไป",0,"ไม่รับผิดชอบ"]]],["เวรดึกเหนื่อยมาก แต่คนไข้กดเรียก",[["ไปดูด้วยความใส่ใจ แล้วจัดเวรพักกับเพื่อน",1,"ดูแลคนไข้และตัวเอง"],["ไม่ไป",0,"คนไข้อาจมีอาการหนัก"],["ไปแต่ดุคนไข้",0,"คนไข้เสียใจ"]]]],
+artist:[["ลูกค้าขอให้ลอกภาพของศิลปินดัง",[["เสนอวาดงานต้นฉบับในสไตล์ของตัวเอง",1,"ลูกค้าชอบงานใหม่"],["ลอกให้เหมือนเป๊ะ",0,"ละเมิดลิขสิทธิ์"],["ปฏิเสธแบบหยาบคาย",0,"เสียลูกค้า"]]],["วาดภาพจิตรกรรมฝาผนังให้โรงเรียน ควรเริ่มอย่างไร",[["ถามนักเรียนว่าอยากเห็นอะไร แล้วร่างแบบ",1,"ภาพที่ทุกคนรัก"],["วาดตามใจตัวเองทันที",0,"อาจไม่ตรงความต้องการ"],["ให้นักเรียนวาดเองทั้งหมด",0,"ไม่มีแผน"]]],["งานถูกวิจารณ์ในโซเชียล",[["รับฟังคำติชมที่มีประโยชน์ แล้วพัฒนา",1,"งานชิ้นต่อไปดีขึ้น"],["ด่ากลับ",0,"ยิ่งเครียด"],["เลิกวาด",0,"อย่าทิ้งความฝัน"]]]],
+firefighter:[["ได้กลิ่นแก๊สรั่วในบ้าน",[["เปิดประตูหน้าต่าง ห้ามกดสวิตช์ไฟ แล้วปิดวาล์วแก๊ส",1,"ป้องกันการระเบิด"],["เปิดไฟดูว่ารั่วตรงไหน",0,"ประกายไฟอาจทำให้ระเบิด"],["จุดไฟแช็กดู",0,"อันตรายมาก!"]]],["น้ำมันในกระทะลุกไหม้",[["ปิดเตาและใช้ฝาหม้อปิดทับ",1,"ไฟดับเพราะขาดอากาศ"],["ราดน้ำ",0,"น้ำมันกระเด็น ไฟลุกหนักขึ้น"],["ยกกระทะวิ่ง",0,"อาจลวกตัว"]]],["สอนนักเรียนซ้อมหนีไฟ",[["ก้มต่ำ ใช้ผ้าปิดจมูก เดินตามป้ายทางออก ห้ามใช้ลิฟต์",1,"ถูกต้องทุกข้อ!"],["วิ่งขึ้นดาดฟ้า",0,"ควันลอยขึ้นสูง"],["ใช้ลิฟต์ลงเร็ว ๆ",0,"ลิฟต์อาจค้าง"]]]],
+fisher:[["ก่อนออกเรือควรทำอะไร",[["ตรวจสภาพอากาศ เสื้อชูชีพ และน้ำมัน",1,"ปลอดภัยพร้อมออกทะเล"],["ออกเลย",0,"ประมาทเกินไป"],["ไม่ต้องบอกใคร",0,"ถ้าเกิดเหตุไม่มีคนรู้"]]],["เจอขยะพลาสติกติดอวนเยอะ",[["เก็บกลับมาทิ้งบนฝั่ง",1,"ทะเลสะอาด ปลามากขึ้น"],["โยนทิ้งทะเล",0,"เต่าทะเลอาจกินเข้าไป"],["เผาบนเรือ",0,"ควันพิษ"]]],["อยากเพิ่มรายได้จากการประมง",[["แปรรูปเป็นปลาแดดเดียวขายออนไลน์",1,"รายได้เพิ่ม"],["ใช้อวนตาถี่จับทุกขนาด",0,"ทำลายพันธุ์ปลา"],["ใช้ระเบิดจับปลา",0,"ผิดกฎหมายและทำลายปะการัง"]]]],
+farmer:[["ใบผักมีหนอนเยอะ",[["ใช้น้ำหมักสมุนไพรไล่แมลง",1,"ผักปลอดสาร ขายได้ราคา"],["ฉีดยาฆ่าแมลงเข้มข้น",0,"อันตรายต่อผู้บริโภคและตัวเอง"],["ปล่อยไว้",0,"เสียผลผลิต"]]],["ราคาข้าวตกต่ำ",[["รวมกลุ่มแปรรูปข้าวขายเอง",1,"ได้ราคาดีขึ้น"],["เผาตอซังทิ้งแล้วเลิกทำ",0,"เกิดหมอกควัน"],["ขายถูก ๆ ไปก่อน",0,"ขาดทุน"]]],["ดินเริ่มเสื่อม",[["ปลูกพืชหมุนเวียนและใช้ปุ๋ยหมัก",1,"ดินกลับมาอุดมสมบูรณ์"],["ใส่ปุ๋ยเคมีเพิ่มอย่างเดียว",0,"ดินเสื่อมหนักขึ้น"],["ทิ้งที่ดิน",0,"เสียโอกาส"]]]],
+guide:[["นักท่องเที่ยวใส่กางเกงขาสั้นจะเข้าวัด",[["อธิบายมารยาทอย่างสุภาพ และหาผ้าคลุมให้",1,"นักท่องเที่ยวขอบคุณ"],["ปล่อยเข้าไป",0,"ไม่เหมาะสมกับสถานที่"],["ดุเสียงดัง",0,"นักท่องเที่ยวอาย"]]],["นักท่องเที่ยวป่วยระหว่างทัวร์",[["พาไปพบแพทย์และประสานบริษัท",1,"ดูแลอย่างมืออาชีพ"],["ให้นอนรอที่รถ",0,"อาจอาการหนักขึ้น"],["ยกเลิกทัวร์ทั้งหมด",0,"คนอื่นเสียโอกาส"]]],["ร้านค้าเสนอค่าคอมมิชชันให้พาลูกทัวร์ไปซื้อของแพง",[["เลือกร้านที่ราคายุติธรรมเท่านั้น",1,"ลูกทัวร์ไว้ใจ"],["พาไปเพื่อเงินคอมมิชชัน",0,"ลูกทัวร์ถูกเอาเปรียบ"],["บังคับให้ซื้อ",0,"ผิดจรรยาบรรณ"]]]],
+interp:[["ผู้พูดใช้คำหยาบในการประชุม",[["แปลความหมายอย่างสุภาพ แต่ยังรักษาเนื้อหา",1,"การประชุมราบรื่น"],["แปลคำหยาบตรง ๆ",0,"บรรยากาศแย่ลง"],["ไม่แปลเลย",0,"อีกฝ่ายไม่รู้เรื่อง"]]],["ไม่รู้ศัพท์เฉพาะทางการแพทย์คำหนึ่ง",[["ขอให้ผู้พูดอธิบายเพิ่ม แล้วแปลให้ถูก",1,"แปลได้แม่นยำ"],["เดาเอา",0,"อาจแปลผิดอันตราย"],["ข้ามไป",0,"ข้อมูลไม่ครบ"]]],["ต้องแปลเอกสารลับของลูกค้า",[["รักษาความลับ ไม่เปิดเผยให้ใคร",1,"ลูกค้าไว้ใจ"],["เล่าให้เพื่อนฟัง",0,"ผิดจรรยาบรรณ"],["โพสต์ลงโซเชียล",0,"ผิดร้ายแรง"]]]]
+});
+/* career info: what they do, real path, ladder, second mini-game, extra event */
+const CINFO={
+writer:{d:'เขียนเรื่องสั้น นวนิยาย บทความ หรือบทละคร ให้คนอ่านได้คิดและมีความสุข',p:'สายใดก็ได้ → อักษรศาสตร์ / ศิลปศาสตร์ / วารสารศาสตร์ หรือฝึกเขียนเอง',l:['นักเขียนฝึกหัด','นักเขียนอิสระ','นักเขียนประจำนิตยสาร','นักเขียนนวนิยาย','นักเขียนรางวัลซีไรต์','ศิลปินแห่งชาติสาขาวรรณศิลป์'],g2:{tpl:'quiz',pool:'th'}},
+teacher:{d:'สอนหนังสือ ดูแลนักเรียน และช่วยให้เด็กค้นพบความฝันของตัวเอง',p:'สายใดก็ได้ → คณะครุศาสตร์/ศึกษาศาสตร์ (4 ปี) → สอบบรรจุครู',l:['ครูผู้ช่วย','ครู','ครูชำนาญการ','ครูชำนาญการพิเศษ','รองผู้อำนวยการ','ผู้อำนวยการโรงเรียน'],g2:{tpl:'choice',bank:'teacher'}},
+journalist:{d:'หาข่าว ตรวจสอบข้อเท็จจริง และรายงานให้ประชาชนรู้ความจริง',p:'สายศิลป์-ภาษา → นิเทศศาสตร์ / วารสารศาสตร์',l:['ผู้สื่อข่าวฝึกหัด','ผู้สื่อข่าว','ผู้สื่อข่าวอาวุโส','บรรณาธิการข่าว','ผู้ประกาศข่าว','บรรณาธิการบริหาร'],g2:{tpl:'choice',bank:'journalist'}},
+creator:{d:'ทำคลิป ถ่ายภาพ และเล่าเรื่องผ่านโซเชียลมีเดีย ต้องมีความรับผิดชอบต่อผู้ชม',p:'สายใดก็ได้ → นิเทศศาสตร์ / มัลติมีเดีย หรือฝึกเอง',l:['ครีเอเตอร์มือใหม่','ครีเอเตอร์ 1 หมื่นผู้ติดตาม','ครีเอเตอร์ 1 แสนผู้ติดตาม','ครีเอเตอร์ล้านผู้ติดตาม','เจ้าของสตูดิโอคอนเทนต์','ครีเอเตอร์แห่งปี'],g2:{tpl:'sort',bank:'news'}},
+business:{d:'เปิดกิจการ ตั้งราคา จ้างคน ขยายสาขา และดูแลลูกค้า',p:'สายใดก็ได้ → บริหารธุรกิจ / เศรษฐศาสตร์ หรือเริ่มค้าขายเองเลย',l:['พ่อค้าแม่ค้าออนไลน์','เจ้าของร้าน','เจ้าของ 3 สาขา','เจ้าของแฟรนไชส์','ซีอีโอบริษัท','นักธุรกิจแห่งปี'],g2:{tpl:'change',big:1}},
+accountant:{d:'บันทึกรายรับรายจ่าย จัดทำงบการเงิน และดูแลภาษีให้ถูกต้อง',p:'ศิลป์-คำนวณ/วิทย์-คณิต → บัญชี (ปวช./ปวส. หรือปริญญาตรี) → ผู้สอบบัญชี',l:['พนักงานบัญชี','นักบัญชี','นักบัญชีอาวุโส','ผู้จัดการฝ่ายบัญชี','ผู้สอบบัญชีรับอนุญาต','ผู้อำนวยการฝ่ายการเงิน'],g2:{tpl:'change',big:1}},
+engineer:{d:'ออกแบบและควบคุมการสร้างสะพาน ถนน อาคาร และเครื่องจักร ให้ปลอดภัย',p:'สายวิทย์-คณิต → วิศวกรรมศาสตร์ (4 ปี) → ใบอนุญาตวิศวกร (กว.)',l:['วิศวกรฝึกหัด','วิศวกร','วิศวกรอาวุโส','หัวหน้าวิศวกร','วิศวกรใหญ่','วิศวกรระดับประเทศ'],g2:{tpl:'choice',bank:'engineer'}},
+analyst:{d:'อ่านข้อมูลตัวเลข หาแนวโน้ม และช่วยให้คนตัดสินใจได้ดีขึ้น',p:'วิทย์-คณิต/ศิลป์-คำนวณ → สถิติ / วิทยาการข้อมูล / วิทยาการคอมพิวเตอร์',l:['นักวิเคราะห์ฝึกหัด','นักวิเคราะห์ข้อมูล','นักวิทยาศาสตร์ข้อมูล','หัวหน้าทีมข้อมูล','ผู้อำนวยการฝ่ายข้อมูล','ผู้เชี่ยวชาญข้อมูลระดับประเทศ'],g2:{tpl:'choice',bank:'programmer'}},
+doctor:{d:'ตรวจ วินิจฉัย และรักษาผู้ป่วย ทำงานหนักแต่ได้ช่วยชีวิตคน',p:'สายวิทย์-คณิต → แพทยศาสตร์ (6 ปี) → แพทย์ใช้ทุน 3 ปี → เรียนเฉพาะทาง',l:['แพทย์ใช้ทุน','แพทย์ประจำโรงพยาบาล','แพทย์เฉพาะทาง','หัวหน้าแผนก','ผู้อำนวยการโรงพยาบาล','แพทย์ดีเด่นแห่งชาติ'],g2:{tpl:'sort',bank:'meds'}},
+nurse:{d:'ดูแลผู้ป่วยใกล้ชิด ให้ยา ให้คำแนะนำ และเป็นกำลังใจ',p:'สายวิทย์-คณิต → พยาบาลศาสตร์ (4 ปี) หรือเภสัชศาสตร์ (6 ปี)',l:['พยาบาลจบใหม่','พยาบาลวิชาชีพ','พยาบาลชำนาญการ','หัวหน้าหอผู้ป่วย','หัวหน้าพยาบาล','พยาบาลดีเด่นแห่งชาติ'],g2:{tpl:'choice',bank:'nurse'}},
+scientist:{d:'ตั้งคำถาม ทดลอง และค้นพบความรู้ใหม่ที่ช่วยโลก',p:'สายวิทย์-คณิต → วิทยาศาสตร์ (เคมี ชีววิทยา ฟิสิกส์) → ปริญญาโท-เอก',l:['ผู้ช่วยนักวิจัย','นักวิทยาศาสตร์','นักวิจัยอาวุโส','หัวหน้าห้องปฏิบัติการ','ศาสตราจารย์','นักวิทยาศาสตร์ดีเด่น'],g2:{tpl:'quiz',pool:'sc'}},
+programmer:{d:'เขียนโปรแกรม แอป และเกม ให้คอมพิวเตอร์ทำงานตามที่ต้องการ',p:'สายใดก็ได้ (คณิตดี) → วิทยาการคอมพิวเตอร์ / วิศวกรรมคอมพิวเตอร์ หรือ ปวส. คอมพิวเตอร์',l:['นักพัฒนาฝึกหัด','โปรแกรมเมอร์','โปรแกรมเมอร์อาวุโส','หัวหน้าทีมพัฒนา','สถาปนิกซอฟต์แวร์','ผู้ก่อตั้งบริษัทเกม'],g2:{tpl:'quiz',pool:'data'}},
+police:{d:'รักษาความสงบ ช่วยเหลือประชาชน สืบสวนคดี และดูแลจราจร',p:'สายใดก็ได้ → โรงเรียนเตรียมทหาร → นายร้อยตำรวจ หรือสอบเป็นนายสิบตำรวจ',l:['ตำรวจฝึกหัด','สิบตำรวจตรี','ร้อยตำรวจตรี','สารวัตร','ผู้กำกับการ','ผู้บัญชาการ']},
+lawyer:{d:'ให้คำปรึกษากฎหมาย ว่าความในศาล และปกป้องสิทธิของประชาชน',p:'สายใดก็ได้ → นิติศาสตร์ (4 ปี) → เนติบัณฑิต → สอบผู้พิพากษา/อัยการ',l:['ทนายความฝึกหัด','ทนายความ','ทนายความอาวุโส','หุ้นส่วนสำนักงานกฎหมาย','อัยการ/ผู้พิพากษา','ผู้พิพากษาศาลฎีกา'],g2:{tpl:'quiz',pool:'so'}},
+commdev:{d:'ทำงานร่วมกับชาวบ้าน พัฒนาชุมชนให้น่าอยู่ ทุกคนมีส่วนร่วม',p:'สายใดก็ได้ → รัฐศาสตร์ / สังคมสงเคราะห์ / พัฒนาชุมชน',l:['อาสาสมัครชุมชน','นักพัฒนาชุมชน','นักพัฒนาชุมชนชำนาญการ','หัวหน้าโครงการ','ผู้อำนวยการมูลนิธิ','นักพัฒนาสังคมดีเด่น'],g2:{tpl:'budget'}},
+footballer:{d:'ฝึกซ้อม แข่งขัน และเป็นแรงบันดาลใจให้เด็ก ๆ รักกีฬา',p:'สายกีฬา / อะคาเดมีฟุตบอล → ทีมเยาวชน → สโมสรอาชีพ → ทีมชาติ',l:['นักเตะเยาวชน','นักเตะสำรอง','นักเตะตัวจริง','กัปตันทีม','นักเตะทีมชาติ','ตำนานฟุตบอลไทย'],g2:{tpl:'timing',label:'ยิงจุดโทษ!',icon:'🥅',rounds:5}},
+coach:{d:'วางแผนการเล่น ฝึกนักกีฬา และดูแลทั้งร่างกายและจิตใจของทีม',p:'สายกีฬา → วิทยาศาสตร์การกีฬา / พลศึกษา → ใบอนุญาตผู้ฝึกสอน',l:['ผู้ช่วยโค้ช','โค้ชทีมเยาวชน','โค้ชสโมสร','หัวหน้าผู้ฝึกสอน','โค้ชทีมชาติ','โค้ชแห่งปี'],g2:{tpl:'quiz',pool:'pe'}},
+physio:{d:'ช่วยให้ผู้ป่วยกลับมาเคลื่อนไหวได้ ด้วยการบริหารและการบำบัด',p:'สายวิทย์-คณิต → กายภาพบำบัด (4 ปี) → ใบประกอบวิชาชีพ',l:['นักกายภาพจบใหม่','นักกายภาพบำบัด','นักกายภาพชำนาญการ','หัวหน้างานกายภาพ','เจ้าของคลินิก','ผู้เชี่ยวชาญกายภาพนักกีฬา'],g2:{tpl:'quiz',pool:'pe'}},
+firefighter:{d:'ดับไฟ กู้ภัย ช่วยชีวิต และสอนประชาชนให้ป้องกันอัคคีภัย',p:'สายใดก็ได้ (ร่างกายแข็งแรง) → สอบเป็นพนักงานดับเพลิง → ฝึกหลักสูตรกู้ภัย',l:['พนักงานดับเพลิงฝึกหัด','พนักงานดับเพลิง','หัวหน้าชุด','หัวหน้าสถานี','ผู้อำนวยการดับเพลิง','วีรบุรุษกู้ภัย'],g2:{tpl:'choice',bank:'firefighter'}},
+artist:{d:'สร้างงานศิลปะ วาดภาพ ปั้น ออกแบบ และสื่อสารความคิดผ่านภาพ',p:'สายศิลป์ / วิทยาลัยช่างศิลป์ → ศิลปกรรม / จิตรกรรม',l:['ศิลปินมือใหม่','ศิลปินอิสระ','ศิลปินมีนิทรรศการ','ศิลปินมีชื่อเสียง','ศิลปินระดับนานาชาติ','ศิลปินแห่งชาติ'],g2:{tpl:'choice',bank:'artist'}},
+musician:{d:'เล่นดนตรี ร้องเพลง แต่งเพลง และสร้างความสุขให้ผู้ฟัง',p:'สายศิลป์ → ดุริยางคศิลป์ / ดนตรี หรือฝึกกับวงดนตรี',l:['นักดนตรีเปิดหมวก','นักดนตรีกลางคืน','ศิลปินมีอัลบั้ม','ศิลปินคอนเสิร์ตใหญ่','ศิลปินระดับเอเชีย','ศิลปินแห่งชาติสาขาดนตรี'],g2:{tpl:'quiz',pool:'ar'}},
+fashion:{d:'ออกแบบเสื้อผ้า เลือกผ้า และสร้างสไตล์ใหม่ ๆ',p:'สายศิลป์ / ปวช.-ปวส. ผ้าและเครื่องแต่งกาย → ออกแบบแฟชั่น',l:['ผู้ช่วยดีไซเนอร์','นักออกแบบแฟชั่น','ดีไซเนอร์มีแบรนด์','เจ้าของห้องเสื้อ','ดีไซเนอร์แฟชั่นวีก','ดีไซเนอร์ระดับโลก'],g2:{tpl:'timing',label:'เย็บ!',icon:'🧵'}},
+architect:{d:'ออกแบบบ้านและอาคารให้สวย ใช้งานได้ดี และปลอดภัยสำหรับทุกวัย',p:'สายวิทย์-คณิต/ศิลป์ → สถาปัตยกรรมศาสตร์ (5 ปี) → ใบอนุญาตสถาปนิก',l:['สถาปนิกฝึกหัด','สถาปนิก','สถาปนิกอาวุโส','หัวหน้าโครงการ','เจ้าของบริษัทออกแบบ','สถาปนิกดีเด่น'],g2:{tpl:'quiz',pool:'ma'}},
+farmer:{d:'ปลูกผัก ทำนา เลี้ยงสัตว์ ผลิตอาหารให้ทุกคน (สายชิล 🌾)',p:'สายใดก็ได้ → วิทยาลัยเกษตร / คณะเกษตรศาสตร์ หรือเรียนรู้จากครอบครัว',l:['เกษตรกรมือใหม่','เกษตรกร','เจ้าของฟาร์ม','เกษตรกรปลอดสาร','ประธานวิสาหกิจชุมชน','ปราชญ์ชาวบ้าน'],g2:{tpl:'choice',bank:'farmer'}},
+fisher:{d:'ออกเรือหาปลา ดูแลทะเล และส่งอาหารทะเลสดให้ทุกคน (สายชิล 🎣)',p:'สายใดก็ได้ → วิทยาลัยประมง หรือเรียนรู้จากครอบครัว',l:['ลูกเรือ','ชาวประมง','เจ้าของเรือ','เจ้าของกองเรือ','ผู้นำกลุ่มประมงพื้นบ้าน','ผู้พิทักษ์ทะเลไทย'],g2:{tpl:'choice',bank:'fisher'}},
+chef:{d:'ปรุงอาหารให้อร่อยและสะอาด คิดเมนูใหม่ และบริหารร้านอาหาร',p:'สายใดก็ได้ → ปวช.-ปวส. อาหารและโภชนาการ / โรงเรียนสอนทำอาหาร',l:['ผู้ช่วยครัว','พ่อครัว/แม่ครัว','เชฟประจำร้าน','หัวหน้าเชฟ','เจ้าของร้านอาหาร','เชฟระดับมิชลิน'],g2:{tpl:'change'}},
+mechanic:{d:'ซ่อมรถ ซ่อมไฟฟ้า หาจุดเสียและแก้ไขให้ปลอดภัย',p:'สายอาชีวะ → ปวช.-ปวส. ช่างยนต์ / ช่างไฟฟ้า',l:['ช่างฝึกหัด','ช่าง','ช่างชำนาญงาน','หัวหน้าช่าง','เจ้าของอู่','ครูช่างดีเด่น'],g2:{tpl:'quiz',pool:'wo'}},
+interpreter:{d:'แปลภาษาให้คนต่างชาติเข้าใจกัน ทั้งการพูดและเอกสาร',p:'สายศิลป์-ภาษา → อักษรศาสตร์ / ภาษาต่างประเทศ → ฝึกการแปล',l:['นักแปลฝึกหัด','นักแปล','ล่ามประชุม','ล่ามอาวุโส','ล่ามระดับรัฐบาล','ล่ามระดับนานาชาติ'],g2:{tpl:'choice',bank:'interp'}},
+guide:{d:'พานักท่องเที่ยวชมสถานที่ เล่าประวัติศาสตร์และวัฒนธรรมไทย',p:'สายใดก็ได้ (ภาษาดี) → การท่องเที่ยว / ภาษา → ใบอนุญาตมัคคุเทศก์',l:['มัคคุเทศก์ฝึกหัด','มัคคุเทศก์','มัคคุเทศก์ภาษาต่างประเทศ','หัวหน้าทัวร์','เจ้าของบริษัททัวร์','ทูตการท่องเที่ยว'],g2:{tpl:'choice',bank:'guide'}},
+attendant:{d:'ดูแลความปลอดภัยและบริการผู้โดยสารบนเครื่องบิน',p:'สายใดก็ได้ → ปริญญาตรี + ภาษาอังกฤษดี → สอบเข้าสายการบิน',l:['ลูกเรือฝึกหัด','พนักงานต้อนรับ','ลูกเรืออาวุโส','หัวหน้าลูกเรือ','ผู้ฝึกสอนลูกเรือ','ผู้จัดการฝ่ายบริการ'],g2:{tpl:'quiz',pool:'translate'}},
+diplomat:{d:'เป็นตัวแทนประเทศไทย เจรจา และดูแลคนไทยในต่างประเทศ',p:'สายศิลป์-ภาษา → รัฐศาสตร์ (การระหว่างประเทศ) → สอบนักการทูต',l:['นักการทูตปฏิบัติการ','เลขานุการเอก','ที่ปรึกษา','อัครราชทูต','เอกอัครราชทูต','ปลัดกระทรวงการต่างประเทศ'],g2:{tpl:'quiz',pool:'translate'}},
+mayor:{d:'บริหารเมือง แบ่งงบประมาณ และพัฒนาชุมชนตามเสียงประชาชน',p:'อาชีพใดก็ได้ อายุ 35+ ที่คนในชุมชนไว้ใจ → ลงสมัครรับเลือกตั้ง',l:['นายกเทศมนตรีสมัยแรก','นายกเทศมนตรี','นายกเทศมนตรีสมัยที่ 2','นายกเทศมนตรีดีเด่น','ผู้นำท้องถิ่นแห่งปี','ผู้นำท้องถิ่นระดับประเทศ']}
+};
+const EV3={
+writer:{t:'✍️ ตันความคิด',d:'{N} เขียนอะไรไม่ออกมาหลายสัปดาห์',o:[{t:'ออกไปเดินเล่น อ่านหนังสือ คุยกับผู้คน',e:{st:-8,ha:4,sk:{th:2}}},{t:'นั่งจ้องจอทั้งวันทั้งคืน',e:{st:8,he:-3}}]},
+teacher:{t:'🏆 ลูกศิษย์คนเก่า',d:'ลูกศิษย์ที่เคยสอนมาขอบคุณ บอกว่าวันนี้ได้เป็นหมอแล้ว',o:[{t:'ดีใจจนน้ำตาไหล',e:{ha:12,re:5,ms:'อายุ {A}: ลูกศิษย์กลับมาขอบคุณ 🏆'}}]},
+journalist:{t:'🎙️ ถูกขู่',d:'หลังรายงานข่าวทุจริต มีคนส่งข้อความขู่',o:[{t:'แจ้งตำรวจและบรรณาธิการ ทำงานต่ออย่างระวัง',e:{st:6,re:4,sa:1}},{t:'ลบข่าวทิ้ง',e:{st:-2,ha:-6}}]},
+creator:{t:'🔒 ข้อมูลส่วนตัว',d:'แฟนคลับตามหาบ้านของ {N} จากคลิป',o:[{t:'ตั้งค่าความเป็นส่วนตัว ไม่ถ่ายสิ่งที่บอกที่อยู่',e:{st:-3,sa:1}},{t:'ไม่สนใจ',e:{st:8}}]},
+business:{t:'🧑‍🤝‍🧑 พนักงานลาออก',d:'พนักงานเก่งที่สุดจะลาออก เพราะงานหนักเกินไป',o:[{t:'คุย ปรับงาน และขึ้นเงินเดือนให้ยุติธรรม',e:{re:5,mo:-20000,_p:.2}},{t:'ปล่อยไป หาคนใหม่',e:{st:5,_p:-.1}}]},
+accountant:{t:'📅 ฤดูภาษี',d:'งานยื่นภาษีล้นมือ ลูกค้าหลายสิบราย',o:[{t:'วางแผนงานเป็นขั้นตอน และขอให้ทีมช่วย',e:{st:3,_p:.15,sk:{ma:2}}},{t:'ทำคนเดียวทั้งคืน',e:{st:10,he:-4}}]},
+engineer:{t:'🌊 น้ำกัดเซาะถนน',d:'ถนนเข้าหมู่บ้านถูกน้ำกัดเซาะหลังฝนตกหนัก',o:[{t:'อาสาออกแบบท่อระบายน้ำให้ชุมชน',e:{re:8,sk:{ma:2,sc:2}}},{t:'ไม่ใช่โครงการของบริษัท',e:{}}]},
+analyst:{t:'🦠 ข้อมูลช่วยชีวิต',d:'ข้อมูลผู้ป่วยไข้เลือดออกในชุมชนเพิ่มสูงผิดปกติ',o:[{t:'วิเคราะห์จุดเสี่ยง แจ้ง อสม. ให้กำจัดลูกน้ำ',e:{re:8,ms:'อายุ {A}: ใช้ข้อมูลช่วยลดไข้เลือดออกในชุมชน 📊'}},{t:'ไม่ใช่งานของเรา',e:{}}]},
+nurse:{t:'🏠 เยี่ยมบ้าน',d:'คุณตาติดเตียงอยู่บ้านคนเดียว',o:[{t:'ไปเยี่ยมบ้าน สอนลูกหลานดูแล',e:{re:8,ha:5}},{t:'รอให้มาโรงพยาบาลเอง',e:{}}]},
+scientist:{t:'🌍 ประชุมวิชาการ',d:'{N} ได้รับเชิญไปนำเสนองานวิจัยที่ต่างประเทศ',o:[{t:'เตรียมนำเสนอเป็นภาษาอังกฤษ',go:async()=>{const s=await play({tpl:'quiz',pool:'translate',n:3},'ฝึกนำเสนอภาษาอังกฤษ');return{ch:apply({sk:{fl:Math.round(6*s)},ha:5,ms:s>=.67?'อายุ '+P.age+': นำเสนองานวิจัยระดับนานาชาติ 🌍':null})};}}]},
+programmer:{t:'🔐 ช่องโหว่',d:'{N} พบช่องโหว่ในระบบธนาคาร',o:[{t:'แจ้งธนาคารอย่างเป็นทางการ',e:{re:6,sa:1,ms:'อายุ {A}: ช่วยปิดช่องโหว่ระบบธนาคาร 🔐'}},{t:'เก็บไว้ใช้หาประโยชน์',e:{st:15},m:'ผิดกฎหมาย และอาจติดคุก'}]},
+police:{t:'🕵️ คดียาเสพติดในชุมชน',d:'เด็กในชุมชนเริ่มติดยา',o:[{t:'ทำงานร่วมกับโรงเรียน ให้ความรู้และหาที่บำบัด',e:{re:8,ms:'อายุ {A}: ทำโครงการชุมชนปลอดยาเสพติด 🕵️'}},{t:'จับอย่างเดียว',e:{re:-2}}]},
+lawyer:{t:'📜 กฎหมายใกล้ตัว',d:'โรงเรียนเชิญไปสอนนักเรียนเรื่องสิทธิและหน้าที่',o:[{t:'ไปสอนด้วยตัวอย่างใกล้ตัว',e:{re:6,ha:4}},{t:'ไม่ว่าง',e:{}}]},
+commdev:{t:'💧 น้ำประปาหมู่บ้าน',d:'หมู่บ้านไม่มีน้ำสะอาดใช้',o:[{t:'ระดมทุนและแรงงานสร้างระบบกรองน้ำ',e:{re:10,ms:'อายุ {A}: สร้างระบบน้ำสะอาดให้หมู่บ้าน 💧',imp:true}},{t:'ทำเรื่องขอรัฐ รอไปก่อน',e:{re:1}}]},
+footballer:{t:'📺 โฆษณาเครื่องดื่ม',d:'บริษัทน้ำอัดลมเสนอเงินให้เป็นพรีเซนเตอร์',o:[{t:'ปฏิเสธ เพราะเด็ก ๆ ดูเป็นแบบอย่าง',e:{re:5,sa:1}},{t:'รับงาน',e:{mo:500000,re:-2}}]},
+coach:{t:'🧠 นักเตะกดดัน',d:'นักเตะดาวรุ่งเครียดจนเล่นไม่ออก',o:[{t:'คุยให้กำลังใจ และให้พักบ้าง',e:{re:6,_p:.2}},{t:'กดดันหนักขึ้น',e:{_p:-.2,re:-4}}]},
+physio:{t:'♿ คนพิการในชุมชน',d:'น้องคนหนึ่งในชุมชนอยากเดินได้อีกครั้ง',o:[{t:'วางโปรแกรมฝึกเดินอย่างอดทน',e:{re:10,ha:8,ms:'อายุ {A}: ช่วยน้องในชุมชนกลับมาเดินได้ ♿',imp:true}},{t:'ส่งต่อที่อื่น',e:{}}]},
+firefighter:{t:'🌊 กู้ภัยน้ำท่วม',d:'น้ำท่วมสูง มีผู้สูงอายุติดอยู่ในบ้าน',o:[{t:'นำเรือเข้าไปช่วยอย่างระมัดระวัง',e:{re:10,st:6,ms:'อายุ {A}: ช่วยผู้สูงอายุจากน้ำท่วม 🌊'}},{t:'รอน้ำลด',e:{re:-6}}]},
+artist:{t:'🎨 สอนศิลปะเด็ก',d:'เด็กในชุมชนอยากเรียนวาดรูป แต่ไม่มีเงิน',o:[{t:'เปิดคลาสฟรีวันอาทิตย์',e:{re:8,ha:6}},{t:'ไม่มีเวลา',e:{}}]},
+musician:{t:'🎶 แต่งเพลงให้บ้านเกิด',d:'จังหวัดอยากได้เพลงประจำงานประเพณี',o:[{t:'แต่งเพลงจากเรื่องราวของชุมชน',e:{re:6,ha:6,sk:{ar:3},ms:'อายุ {A}: แต่งเพลงประจำงานประเพณีบ้านเกิด 🎶'}},{t:'ปฏิเสธ',e:{}}]},
+fashion:{t:'♻️ แฟชั่นรักษ์โลก',d:'เสื้อผ้าที่ขายไม่หมดกองเต็มโกดัง',o:[{t:'นำมาดัดแปลงเป็นคอลเลกชันใหม่',e:{sk:{ar:3},ha:5,sa:1}},{t:'ทิ้งทั้งหมด',e:{re:-3}}]},
+architect:{t:'🏚️ บ้านหลังแผ่นดินไหว',d:'อาคารในเมืองไม่ทนแผ่นดินไหว',o:[{t:'ออกแบบเสริมโครงสร้างโรงเรียนก่อน',e:{re:8,ms:'อายุ {A}: เสริมความปลอดภัยอาคารเรียน 🏫'}},{t:'ไม่ใช่หน้าที่',e:{}}]},
+farmer:{t:'📱 ขายออนไลน์',d:'ลูกหลานแนะนำให้ขายผักออนไลน์',o:[{t:'ลองเปิดเพจ ถ่ายรูปสวย ๆ',e:{mo:30000,sk:{wo:2,ar:2}}},{t:'ขายตลาดเหมือนเดิม',e:{}}]},
+fisher:{t:'🐢 เต่าทะเลติดอวน',d:'เต่าทะเลติดอวนบาดเจ็บ',o:[{t:'ช่วยปลด แล้วแจ้งศูนย์อนุรักษ์',e:{ha:8,re:4,ms:'อายุ {A}: ช่วยชีวิตเต่าทะเล 🐢'}},{t:'ตัดอวนทิ้งไป',e:{}}]},
+chef:{t:'🍱 อาหารกลางวันเด็ก',d:'โรงเรียนในชุมชนอาหารกลางวันไม่ค่อยมีคุณค่า',o:[{t:'อาสาคิดเมนูอร่อยครบ 5 หมู่ในงบเท่าเดิม',e:{re:8,sk:{wo:2,pe:2},ms:'อายุ {A}: พัฒนาเมนูอาหารกลางวันให้โรงเรียน 🍱'}},{t:'ไม่ใช่เรื่องของเรา',e:{}}]},
+mechanic:{t:'🛵 รถเสียกลางทาง',d:'คุณป้าขายของรถเสียกลางถนนตอนกลางคืน',o:[{t:'ช่วยซ่อมโดยไม่คิดเงิน',e:{re:6,ha:4}},{t:'คิดค่าซ่อมแพงเพราะฉุกเฉิน',e:{mo:2000,re:-5}}]},
+interpreter:{t:'🤝 ประชุมสุดยอด',d:'{N} ได้รับเลือกเป็นล่ามในการประชุมผู้นำประเทศ',o:[{t:'เตรียมศัพท์ล่วงหน้าอย่างดี',go:async()=>{const s=await play({tpl:'quiz',pool:'translate',n:4},'ล่ามการประชุม');return{ch:apply({sk:{fl:Math.round(5*s)},_p:s/3,ms:s>=.75?'อายุ '+P.age+': เป็นล่ามในการประชุมผู้นำประเทศ 🤝':null,imp:s>=.75})};}}]},
+guide:{t:'🏞️ แหล่งท่องเที่ยวเสื่อมโทรม',d:'นักท่องเที่ยวมากเกินไป ทิ้งขยะเต็มน้ำตก',o:[{t:'จำกัดจำนวนคนต่อวัน และชวนเก็บขยะ',e:{re:6,sa:1}},{t:'พาคนไปให้มากที่สุด',e:{mo:20000,re:-4}}]},
+attendant:{t:'🌪️ เครื่องตกหลุมอากาศ',d:'ผู้โดยสารตกใจกรีดร้อง',o:[{t:'สงบสติ ประกาศให้คาดเข็มขัด ปลอบผู้โดยสาร',e:{re:5,_p:.2,sa:1}},{t:'ตกใจไปด้วย',e:{st:8}}]},
+diplomat:{t:'🍲 การทูตวัฒนธรรม',d:'สถานทูตจัดงานเทศกาลอาหารไทยในต่างประเทศ',o:[{t:'จัดงานให้ชาวต่างชาติรู้จักวัฒนธรรมไทย',e:{re:6,ha:5,sk:{so:2}}},{t:'ไม่จัด',e:{}}]},
+mayor:{t:'🌳 เมืองสีเขียว',d:'ชาวเมืองอยากมีสวนสาธารณะและทางจักรยาน',o:[{t:'ทำโครงการเมืองสีเขียวร่วมกับประชาชน',e:{re:8,ha:5,ms:'อายุ {A}: เปิดสวนสาธารณะและทางจักรยานของเมือง 🌳',imp:true}},{t:'สร้างห้างแทน',e:{mo:100000,re:-6}}]}
+};
+CAREERS.forEach(c=>{const i=CINFO[c.id];if(i&&i.g2&&!c.g2)c.g2=i.g2;(CAREER_EV[c.id]=CAREER_EV[c.id]||[]).push(EV3[c.id]);});
+CAREER_EV.mayor.push(EV3.mayor);
+function ladder(id){return (CINFO[id]&&CINFO[id].l)||LV;}
+function infoCard(c){return new Promise(res=>{const i=CINFO[c.id]||{};const el=eligible(c);
+ openM(`<span class="tag">รู้จักอาชีพ</span><h2>${c.e} ${c.n}</h2><p>${i.d||''}</p>
+ <div class="fb small"><b>🎓 เส้นทางการเรียนในชีวิตจริง</b><br>${i.p||''}</div>
+ <p class="small" style="margin:8px 0 2px"><b>📚 วิชาที่ใช้:</b> ${SUBJ[c.s].e} ${SUBJ[c.s].n}${c.s2?` + ${SUBJ[c.s2].e} ${SUBJ[c.s2].n}`:''}</p>
+ <p class="small" style="margin:2px 0"><b>💰 เงินเดือนเริ่มต้นในเกม:</b> ~${fmt(c.sal/12)} บาท/เดือน</p>
+ <p class="small" style="margin:2px 0"><b>🪜 เส้นทางความก้าวหน้า:</b> ${ladder(c.id).join(' → ')}</p>
+ <div class="opts">${el[0]?'<button class="pri" id="ic1">เลือกอาชีพนี้</button>':`<p class="down small">ยังเลือกไม่ได้: ${el[1]}</p>`}<button id="ic0">← กลับไปดูอาชีพอื่น</button></div>`);
+ const a=$('#ic1');if(a)a.onclick=()=>res(true);$('#ic0').onclick=()=>res(false);});}
+
+/* ================= STEP 3c: 3rd career event ================= */
+const EV4={
+writer:{t:'📚 เปิดตัวหนังสือ',d:'สำนักพิมพ์ชวน {N} ไปพูดเรื่องหนังสือเล่มใหม่ให้นักเรียนฟัง',o:[{t:'เล่าว่าเริ่มเขียนจากบันทึกประจำวันตอนเด็ก',e:{re:6,ha:6,sk:{th:2},_p:.15}},{t:'ปฏิเสธ เพราะตื่นเต้น',e:{st:-2}}]},
+teacher:{t:'📝 นักเรียนลอกการบ้าน',d:'{N} พบว่านักเรียนสองคนส่งการบ้านเหมือนกันทุกคำ',o:[{t:'คุยกับทั้งคู่ ให้ทำใหม่ และสอนเรื่องความซื่อสัตย์',e:{re:4,sa:1,_p:.15}},{t:'ให้ศูนย์ทั้งคู่ทันที',e:{re:-3}},{t:'ทำเป็นไม่เห็น',e:{_p:-.1}}]},
+journalist:{t:'⏰ ข่าวด่วน',d:'เกิดเหตุไฟไหม้ตลาด ทุกสำนักแข่งกันรายงาน',o:[{t:'รอยืนยันตัวเลขผู้บาดเจ็บจากเจ้าหน้าที่ก่อน',e:{re:5,_p:.2,sa:1}},{t:'ลงตัวเลขตามข่าวลือให้เร็วที่สุด',e:{_p:-.2,re:-4}}]},
+creator:{t:'💸 สปอนเซอร์ชวนรีวิว',d:'แบรนด์อาหารเสริมให้เงินรีวิวว่า "ผอมใน 3 วัน"',o:[{t:'ปฏิเสธ เพราะเกินจริงและอันตรายต่อผู้ชม',e:{re:6,sa:1,_p:.1}},{t:'รับเงินแล้วพูดตามสคริปต์',e:{mo:40000,re:-6,st:4},m:'ผู้ชมเชื่อแล้วอาจเสียสุขภาพ'}]},
+business:{t:'🦠 ร้านเงียบช่วงโรคระบาด',d:'ลูกค้าหายไปครึ่งหนึ่ง',o:[{t:'เปิดขายออนไลน์และส่งเดลิเวอรี',e:{sk:{wo:3,ma:2},_p:.2,st:4}},{t:'ปิดร้านชั่วคราวและใช้เงินออม',e:{mo:-40000,st:-2}},{t:'กู้เงินนอกระบบมาประคอง',e:{mo:50000,st:12},m:'ดอกเบี้ยสูงมาก อันตราย!'}]},
+accountant:{t:'🧾 ขอให้ตกแต่งบัญชี',d:'ลูกค้าขอให้ซ่อนรายได้เพื่อเลี่ยงภาษี',o:[{t:'ปฏิเสธ และอธิบายวิธีลดหย่อนภาษีที่ถูกกฎหมาย',e:{re:4,sa:1,_p:.15}},{t:'ทำให้ เพราะลูกค้ารายใหญ่',e:{mo:30000,st:10},m:'ผิดกฎหมาย อาจถูกถอนใบอนุญาต'}]},
+engineer:{t:'💰 วัสดุราคาถูกกว่า',d:'ผู้รับเหมาเสนอเหล็กเกรดต่ำกว่ามาตรฐานเพื่อประหยัดงบ',o:[{t:'ไม่ยอม ใช้ตามมาตรฐานความปลอดภัย',e:{re:5,sa:1,_p:.2}},{t:'ยอม เพราะงบไม่พอ',e:{mo:20000,st:8,re:-5}}]},
+analyst:{t:'🔒 ข้อมูลส่วนบุคคล',d:'หัวหน้าขอให้ขายข้อมูลเบอร์โทรลูกค้าให้บริษัทอื่น',o:[{t:'ปฏิเสธ เพราะผิด พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล',e:{re:4,sa:1,sk:{so:2}}},{t:'ทำตามคำสั่ง',e:{st:8,re:-4}}]},
+nurse:{t:'💉 ฉีดวัคซีนเด็ก',d:'เด็กเล็กร้องไห้กลัวเข็มจนแม่ปลอบไม่ได้',o:[{t:'ชวนคุย ให้กอดตุ๊กตา และชมว่ากล้าหาญ',e:{re:5,ha:5,_p:.15}},{t:'จับฉีดเร็ว ๆ',e:{re:-2}}]},
+scientist:{t:'🧪 ผลการทดลองไม่ตรงสมมติฐาน',d:'ทดลองมาครึ่งปี ผลออกมาไม่เป็นอย่างที่คิด',o:[{t:'รายงานตามจริง และตั้งคำถามใหม่',e:{sk:{sc:3},sa:1,_p:.15}},{t:'แก้ตัวเลขให้ดูดี',e:{st:10,re:-5},m:'ผิดจริยธรรมการวิจัย'}]},
+programmer:{t:'🐛 บั๊กก่อนเปิดตัว',d:'พรุ่งนี้แอปจะเปิดตัว แต่พบบั๊กที่ทำให้ข้อมูลหาย',o:[{t:'บอกทีม ขอเลื่อนเปิดตัวแล้วแก้ให้เสร็จ',e:{re:3,_p:.2,st:4}},{t:'ปล่อยไปก่อน ค่อยแก้ทีหลัง',e:{_p:-.2,st:6}}]},
+police:{t:'🚸 หน้าโรงเรียนรถติด',d:'ผู้ปกครองจอดรถซ้อนคันหน้าโรงเรียน เด็กข้ามถนนอันตราย',o:[{t:'จัดจุดรับส่งและฝึกอาสาจราจรนักเรียน',e:{re:6,_p:.15,ms:'อายุ {A}: จัดระบบจราจรปลอดภัยหน้าโรงเรียน 🚸'}},{t:'ออกใบสั่งอย่างเดียว',e:{re:-2}}]},
+lawyer:{t:'⚖️ คดีของคนไม่มีเงิน',d:'คุณยายถูกโกงที่ดิน แต่ไม่มีเงินจ้างทนาย',o:[{t:'ว่าความให้ฟรี',e:{re:10,ha:6,mo:-10000,ms:'อายุ {A}: ช่วยคุณยายได้ที่ดินคืน ⚖️',imp:true}},{t:'แนะนำให้ไปขอความช่วยเหลือจากสภาทนายความ',e:{re:3}}]},
+commdev:{t:'👵 ผู้สูงอายุอยู่ลำพัง',d:'ในชุมชนมีผู้สูงอายุอยู่บ้านคนเดียวหลายคน',o:[{t:'ตั้งชมรมผู้สูงอายุ ให้เด็กมาเรียนภูมิปัญญา',e:{re:8,ha:5,sk:{so:2}}},{t:'ไว้ปีหน้า',e:{}}]},
+coach:{t:'🏅 ทีมแพ้ติดกัน',d:'ทีมแพ้ 5 นัดติด แฟนบอลไม่พอใจ',o:[{t:'วิเคราะห์จุดอ่อน ปรับแผนซ้อมร่วมกับนักเตะ',go:async()=>{const s=await play({tpl:'quiz',pool:'pe',n:3},'วิเคราะห์เกม');return{ch:apply({_p:s/2,st:s<.5?6:-3,sk:{pe:Math.round(4*s)}})};}},{t:'โทษนักเตะ',e:{re:-5,_p:-.2}}]},
+physio:{t:'💻 ออฟฟิศซินโดรม',d:'พนักงานออฟฟิศมาหาเพราะปวดคอและหลังเรื้อรัง',o:[{t:'สอนท่ายืดเหยียดและการนั่งที่ถูกต้อง',e:{re:4,_p:.2,sk:{pe:2}}},{t:'นวดอย่างเดียว ให้มาบ่อย ๆ',e:{mo:5000,_p:-.05}}]},
+firefighter:{t:'🔌 ปลั๊กพ่วงในบ้าน',d:'ชุมชนแออัดใช้ปลั๊กพ่วงต่อกันหลายชั้น',o:[{t:'เดินสอนความปลอดภัยไฟฟ้าทีละบ้าน',e:{re:6,sa:1,ms:'อายุ {A}: รณรงค์ป้องกันไฟไหม้ในชุมชน 🔌'}},{t:'ติดประกาศแล้วกลับ',e:{re:1}}]},
+artist:{t:'🖼️ นิทรรศการแรก',d:'แกลเลอรีเสนอจัดแสดงงาน แต่ต้องทำงานใหม่ 10 ชิ้นใน 2 เดือน',o:[{t:'วางตารางทำงานทุกวัน และพักอย่างพอดี',go:async()=>{const s=await play({tpl:'timing',label:'ระบาย!',icon:'🎨',rounds:4},'เตรียมนิทรรศการ');return{ch:apply({sk:{ar:Math.round(5*s)},_p:s/2,ms:s>=.75?'อายุ '+P.age+': จัดนิทรรศการศิลปะครั้งแรก 🖼️':null})};}},{t:'ปฏิเสธ ยังไม่พร้อม',e:{st:-2}}]},
+musician:{t:'🎤 ประหม่าบนเวที',d:'ก่อนขึ้นคอนเสิร์ตใหญ่ {N} มือสั่น ใจเต้นแรง',o:[{t:'หายใจลึก ๆ ช้า ๆ และนึกถึงความสนุกของดนตรี',e:{st:-6,ha:5,_p:.2}},{t:'ดื่มเหล้าให้กล้า',e:{he:-6,_p:-.2},m:'เล่นพลาดหลายจุด'}]},
+fashion:{t:'🧵 ช่างฝีมือชุมชน',d:'ผ้าทอมือของชุมชนสวยมากแต่ขายไม่ออก',o:[{t:'ร่วมออกแบบคอลเลกชันใหม่และแบ่งรายได้ยุติธรรม',e:{re:8,sk:{ar:2,so:2},ms:'อายุ {A}: พาผ้าทอชุมชนสู่แฟชั่นวีก 🧵',imp:true}},{t:'ซื้อผ้าราคาถูกมาใช้',e:{mo:10000,re:-3}}]},
+architect:{t:'♿ ออกแบบเพื่อทุกคน',d:'ลูกค้าไม่อยากเสียพื้นที่ทำทางลาดสำหรับรถเข็น',o:[{t:'อธิบายเรื่องอารยสถาปัตย์ และออกแบบให้สวยไปด้วย',e:{re:5,sa:1,_p:.15}},{t:'ตัดทางลาดออก',e:{re:-4}}]},
+chef:{t:'🤧 พนักงานไม่สบาย',d:'พ่อครัวในร้านเป็นหวัด ไอจาม แต่วันนี้ลูกค้าเยอะ',o:[{t:'ให้พักรักษาตัว แล้วปรับเมนูให้ทำทันกับคนที่มี',e:{re:4,sa:1,_p:.1}},{t:'ให้ทำงานต่อ',e:{mo:5000,re:-4},m:'เสี่ยงลูกค้าติดเชื้อ'}]},
+mechanic:{t:'⚡ ซ่อมรถไฟฟ้า',d:'ลูกค้าเริ่มใช้รถยนต์ไฟฟ้า แต่อู่ไม่เคยซ่อม',o:[{t:'ไปอบรมเรื่องระบบไฟฟ้าแรงสูง',e:{sk:{wo:4,sc:2},mo:-8000,_p:.2}},{t:'ปฏิเสธลูกค้ากลุ่มนี้',e:{_p:-.1}}]},
+interpreter:{t:'🤖 แอปแปลภาษา',d:'ลูกค้าบอกว่าใช้แอปแปลแทนได้แล้ว',o:[{t:'พัฒนาตัวเองด้านวัฒนธรรมและน้ำเสียงที่แอปทำไม่ได้',e:{sk:{fl:3,so:2},_p:.15}},{t:'ท้อใจ',e:{st:6,ha:-4}}]},
+guide:{t:'🗺️ นักท่องเที่ยวหลง',d:'ลูกทัวร์คนหนึ่งหายไปจากกลุ่มที่ตลาดน้ำ',o:[{t:'ให้ทุกคนรอที่จุดนัด แล้วประสานเจ้าหน้าที่ตามหา',e:{re:5,_p:.15,st:3}},{t:'พาคนอื่นไปต่อก่อน',e:{re:-5,_p:-.2}}]},
+attendant:{t:'🩺 ผู้โดยสารเป็นลม',d:'กลางเที่ยวบิน ผู้โดยสารสูงอายุหมดสติ',o:[{t:'ปฐมพยาบาล และประกาศหาแพทย์บนเครื่อง',e:{re:6,_p:.2,ms:'อายุ {A}: ช่วยชีวิตผู้โดยสารบนเครื่องบิน 🩺'}},{t:'รอเครื่องลงจอด',e:{re:-6}}]},
+diplomat:{t:'🆘 คนไทยติดค้างต่างแดน',d:'คนไทยถูกหลอกไปทำงานและหนีออกมาได้',o:[{t:'ประสานที่พัก ทนาย และพากลับบ้านอย่างปลอดภัย',e:{re:10,st:5,ms:'อายุ {A}: พาคนไทยที่ถูกหลอกกลับบ้าน 🆘',imp:true}},{t:'ให้ไปแจ้งตำรวจท้องถิ่นเอง',e:{re:-4}}]},
+mayor:{t:'🗑️ ขยะล้นเมือง',d:'บ่อขยะของเมืองใกล้เต็ม',o:[{t:'รณรงค์แยกขยะ ตั้งธนาคารขยะในทุกชุมชน',go:async()=>{const s=await play({tpl:'sort',bank:'trash'},'สอนชาวเมืองแยกขยะ');return{ch:apply({re:Math.round(8*s),_p:s/2,ms:s>=.67?'อายุ '+P.age+': ตั้งธนาคารขยะทั่วเมือง ♻️':null})};}},{t:'ขนไปทิ้งเมืองข้าง ๆ',e:{re:-6,mo:-50000}}]}
+};
+for(const k in CAREER_EV)CAREER_EV[k]=CAREER_EV[k].filter(Boolean);
+CAREER_EV.doctor.push({t:'🦠 โรคระบาดในจังหวัด',d:'ผู้ป่วยไข้หวัดใหญ่ล้นโรงพยาบาล บุคลากรเหนื่อยล้า',o:[{t:'จัดระบบคัดกรอง ให้ความรู้ประชาชน และจัดเวรพักให้ทีม',e:{re:8,st:6,_p:.2,ms:'อายุ {A}: นำทีมรับมือโรคระบาดในจังหวัด 🦠',imp:true}},{t:'ทำงานต่อเนื่องไม่พักเลย',e:{st:12,he:-6,_p:.1}}]});
+Object.keys(EV4).forEach(k=>{if((CAREER_EV[k]||[]).length<3)(CAREER_EV[k]=CAREER_EV[k]||[]).push(EV4[k]);});
+
+/* ================= STEP 3d: choose a secondary school (ม.1) ================= */
+const SCHOOLS=[
+{id:'near',e:'🏫',n:'โรงเรียนรัฐใกล้บ้าน',d:'เรียนฟรี เดินทางสะดวก อยู่กับเพื่อนกลุ่มเดิม',fee:0,per:{re:1},now:{re:6,ha:4}},
+{id:'ext',e:'🌾',n:'โรงเรียนขยายโอกาสในชุมชน',d:'โรงเรียนเล็กในหมู่บ้าน ได้ช่วยงานบ้าน เรียนรู้อาชีพในชุมชน',fee:0,per:{sk:{wo:1},re:1},now:{re:5,ha:3}},
+{id:'prov',e:'🏛️',n:'โรงเรียนประจำจังหวัด',d:'โรงเรียนรัฐขนาดใหญ่ มีห้องเรียนพิเศษ แข่งขันสูง',fee:0,need:{ex:.6},per:{kn:.5,all:.3,st:1},now:{ha:6,kn:3}},
+{id:'demo',e:'🎓',n:'โรงเรียนสาธิตมหาวิทยาลัย',d:'เน้นกิจกรรม ความคิดสร้างสรรค์ และโครงงาน',fee:.25,need:{ex:.7},per:{sk:{th:.6,so:.6,ar:.6},kn:.5},now:{ha:6}},
+{id:'sci',e:'🔬',n:'โรงเรียนวิทยาศาสตร์ (ห้องเรียนพิเศษ)',d:'เรียนเข้มข้นด้านวิทย์-คณิต มีห้องแล็บเพียบ แต่การบ้านหนัก',fee:0,need:{ex:.8,sk:{sc:25,ma:25}},per:{sk:{sc:1.2,ma:1.2},st:2},now:{ha:8,kn:4}},
+{id:'private',e:'🏫',n:'โรงเรียนเอกชน',d:'ห้องเรียนเล็ก ครูดูแลใกล้ชิด อุปกรณ์ทันสมัย มีค่าเทอม',fee:.4,need:{pk:5000},per:{all:.3,kn:.5,st:-1},now:{ha:4}},
+{id:'ep',e:'🌏',n:'ห้องเรียนสองภาษา (EP) ในโรงเรียนรัฐ',d:'เรียนหลายวิชาเป็นภาษาอังกฤษ มีครูต่างชาติ มีค่าเรียนเพิ่ม',fee:.35,need:{pk:5000},per:{sk:{fl:1.5}},now:{ha:4}},
+{id:'intl',e:'🌐',n:'โรงเรียนนานาชาติ',d:'เพื่อนหลายชาติ ใช้ภาษาอังกฤษทั้งวัน ค่าเทอมแพงมาก',fee:.7,need:{pk:10000},per:{sk:{fl:2,so:.5},re:-1},now:{ha:3,re:-3}},
+{id:'sport',e:'⚽',n:'โรงเรียนกีฬา',d:'ฝึกกีฬาทุกวันกับโค้ชมืออาชีพ ควบคู่กับการเรียน',fee:0,need:{sk:{pe:25}},per:{sk:{pe:1.5},he:1},now:{ha:6,he:3}},
+{id:'art',e:'🎭',n:'วิทยาลัยนาฏศิลป / โรงเรียนศิลปะ',d:'เรียนดนตรี นาฏศิลป์ และศิลปะเข้มข้น',fee:0,need:{sk:{ar:25}},per:{sk:{ar:1.5}},now:{ha:6}}
+];
+function schoolOk(s){const w=[];const n=s.need||{};
+ if(n.ex&&(P.m1??0)<n.ex)w.push(`คะแนนสอบ ${Math.round((P.m1??0)*100)}/${Math.round(n.ex*100)}`);
+ if(n.sk)for(const k in n.sk)if(P.sk[k]<n.sk[k])w.push(`${SUBJ[k].n.split(' ')[0]} ${Math.round(P.sk[k])}/${n.sk[k]}`);
+ if(n.pk&&P.fam.pocket<n.pk&&!schTuitionFree(s))w.push('ค่าเทอมสูงเกินฐานะครอบครัว');
+ return[!w.length,w.join(', ')];}
+function schTuitionFree(s){return s.fee>0&&(P.m1??0)>=.85;}
+function schFee(){const s=P.sch&&SCHOOLS.find(x=>x.id===P.sch);if(!s||P.grade<7||P.phase!=='school')return 0;return P.schFree?0:s.fee;}
+function schPer(){const s=P.sch&&SCHOOLS.find(x=>x.id===P.sch);if(!s||P.phase!=='school'||P.grade<7)return;const e={...s.per};
+ if(e.all){const o={};SK.forEach(k=>o[k]=e.all);e.sk={...o,...(e.sk||{})};delete e.all;}apply(e);}
+async function chooseSchool(){const list=SCHOOLS.map(s=>({s,ok:schoolOk(s)}));
+ const id=await new Promise(res=>{openM(`<span class="tag">🏫 เลือกโรงเรียน ม.1</span><h2>จะเรียนต่อ ม.1 ที่ไหนดี?</h2><p class="small muted">คะแนนสอบเข้า ม.1: <b>${Math.round((P.m1??0)*100)}</b> · ${P.fam.n}${(P.m1??0)>=.85?' · 🏅 คะแนนสูงพอได้<b>ทุนเรียนฟรี</b>ในโรงเรียนที่มีค่าเทอม':''}<br>แต่ละโรงเรียนให้ประสบการณ์ต่างกัน ไม่มีโรงเรียนไหนดีที่สุด ขึ้นอยู่กับว่าเหมาะกับเรา</p>
+ <div class="opts">${list.map(x=>`<button data-sch="${x.s.id}" ${x.ok[0]?'':'disabled'}>${x.s.e} <b>${x.s.n}</b>${x.s.fee?` <span class="small">💸 ค่าเทอม${schTuitionFree(x.s)?' (ได้ทุนฟรี!)':''}</span>`:''}<br><span class="small muted">${x.s.d}${x.ok[0]?'':` · ยังเข้าไม่ได้: ${x.ok[1]}`}</span></button>`).join('')}</div>`);
+ $('#mbox').querySelectorAll('[data-sch]').forEach(b=>b.onclick=()=>res(b.dataset.sch));});
+ const s=SCHOOLS.find(x=>x.id===id);P.sch=id;P.schFree=schTuitionFree(s);closeM();
+ const ch=apply({...s.now,ms:`เข้าเรียน ม.1 ที่${s.n} ${s.e}${P.schFree?' (ได้ทุนเรียนฟรี)':''}`,imp:['sci','demo','prov'].includes(id)||P.schFree});
+ log(`🏫 เลือกเรียนที่${s.n}: ${chText(ch)}`);
+ await card({t:`${s.e} ยินดีต้อนรับสู่${s.n}`,d:`${s.d}${s.fee&&!P.schFree?'<br><br>💸 ครอบครัวต้องจ่ายค่าเทอม ค่าขนมของ {N} จะลดลงทุกเทอม ลองวางแผนการใช้เงินให้ดีนะ':''}`,o:[{t:'เริ่มชีวิต ม.1!'}]});}
+
+/* ================= STEP 3e: family status system ================= */
+const FAMW=[.15,.25,.3,.2,.1];
+function famInfo(f){return `<div class="fb small" style="text-align:left">
+ 💵 ค่าขนม: <b>${fmt(f.pocket)} บาท/เทอม</b> (ประถม)<br>
+ 👛 เงินติดตัวตอนเริ่ม: <b>${fmt(f.start)} บาท</b><br>
+ 🎓 ค่าเทอมมหาวิทยาลัย: <b>${f.uni?'พ่อแม่จ่ายให้':'ต้องหาทุน กู้ กยศ. หรือทำงานพิเศษ'}</b><br>
+ 💼 วัยทำงาน: <b>${f.send?'ส่งเงินช่วยพ่อแม่ '+fmt(f.send)+' บาท/ปี':'ไม่ต้องส่งเงินให้พ่อแม่'}</b><br>
+ 🏡 มรดกตอนวัยผู้ใหญ่: <b>${f.inh?'ประมาณ '+fmt(f.inh)+' บาท':'ไม่มี'}</b></div>`;}
+function setFam(i){P.fs=clamp(i,0,FAM.length-1);P.fam=FAM[P.fs];}
+function shiftFam(d,why){const o=P.fs;setFam(P.fs+d);if(P.fs!==o){P.famCh=(P.famCh||0)+1;addMs(`อายุ ${P.age}: ${why} ฐานะครอบครัวเปลี่ยนเป็น${P.fam.n} ${P.fam.e}`);}}
+async function rollFamily(){const r=Math.random();let a=0,fi=0;for(let i=0;i<FAMW.length;i++){a+=FAMW[i];if(r<a){fi=i;break;}}
+ await new Promise(res=>{openM(`<span class="tag">🎲 สุ่มสถานะครอบครัว</span><h2>{N} จะเกิดในครอบครัวแบบไหนนะ?</h2><div class="big" id="frl" style="font-size:56px">🏠</div><h2 id="frn" style="text-align:center">...</h2><div id="frd"></div><div class="opts" id="fro"></div>`.replace('{N}',N()));
+  let k=0;const t=setInterval(()=>{const f=FAM[k++%FAM.length];$('#frl').textContent=f.e;$('#frn').textContent=f.n;},90);
+  setTimeout(()=>{clearInterval(t);setFam(fi);P.fam0=fi;P.famStory=pick(P.fam.d);P.wallet=P.fam.start;
+   $('#frl').textContent=P.fam.e;$('#frn').innerHTML=P.fam.n;$('#frd').innerHTML=`<p>${P.famStory}</p>${famInfo(P.fam)}<p class="small muted">ฐานะครอบครัวเปลี่ยนได้ระหว่างทาง ทั้งขึ้นและลง และไม่ได้กำหนดว่า ${N()} จะไปได้ไกลแค่ไหน 💪</p>`;
+   $('#fro').innerHTML='<button class="pri" id="frok">เริ่มชีวิต!</button>';$('#frok').onclick=()=>{closeM();res();};},1600);});}
+const FAMEV=[
+ {dir:-1,t:'😟 พ่อตกงาน',d:'บริษัทที่พ่อทำงานปิดตัว รายได้ของบ้านลดลง',o:[{t:'ช่วยประหยัด ห่อข้าวไปโรงเรียน',e:()=>{shiftFam(-1,'พ่อตกงาน');return{re:5,st:3,sa:1}}},{t:'ช่วยพ่อแม่ขายของหลังเลิกเรียน',e:()=>{shiftFam(-1,'พ่อตกงาน');return{re:6,st:5,sk:{wo:4}}}},{t:'งอแงอยากได้ของเหมือนเดิม',e:()=>{shiftFam(-1,'พ่อตกงาน');return{re:-6,st:6}}}]},
+ {dir:-1,t:'🌊 น้ำท่วมบ้าน',d:'น้ำท่วมใหญ่ ข้าวของเสียหาย ต้องใช้เงินซ่อมบ้านมาก',o:[{t:'ช่วยขนของ และทำความสะอาดบ้าน',e:()=>{shiftFam(-1,'น้ำท่วมบ้าน');return{re:6,he:-2,sk:{wo:3}}}},{t:'ไปช่วยเพื่อนบ้านด้วย',e:()=>{shiftFam(-1,'น้ำท่วมบ้าน');return{re:8,st:3,sk:{so:3}}}}]},
+ {dir:-1,t:'🏥 แม่ป่วยหนัก',d:'แม่ต้องผ่าตัด ค่ารักษาสูง และทำงานไม่ได้หลายเดือน',o:[{t:'ช่วยดูแลแม่และงานบ้าน',e:()=>{shiftFam(-1,'แม่ป่วยหนัก');return{re:8,st:6,sk:{wo:2}}}},{t:'ตั้งใจเรียน ไม่ให้แม่เป็นห่วง',e:()=>{shiftFam(-1,'แม่ป่วยหนัก');return{kn:3,st:5}}}]},
+ {dir:-1,t:'💳 ครอบครัวเป็นหนี้',d:'ญาติชวนพ่อแม่ลงทุนแชร์ลูกโซ่ แล้วถูกโกง',o:[{t:'เรียนรู้ว่าผลตอบแทนสูงเกินจริงคือสัญญาณหลอกลวง',e:()=>{shiftFam(-1,'ถูกโกงแชร์ลูกโซ่');return{kn:3,sa:2,st:4}}}]},
+ {dir:1,t:'📈 ร้านของครอบครัวขายดี',d:'ร้านของพ่อแม่มีลูกค้าเพิ่มขึ้นมาก',o:[{t:'ช่วยถ่ายรูปสินค้าลงเพจ',e:()=>{shiftFam(1,'กิจการของครอบครัวเติบโต');return{re:5,sk:{ar:2,wo:2}}}},{t:'ดีใจกับพ่อแม่',e:()=>{shiftFam(1,'กิจการของครอบครัวเติบโต');return{ha:6}}}]},
+ {dir:1,t:'🎉 พ่อได้เลื่อนตำแหน่ง',d:'พ่อตั้งใจทำงานจนได้เลื่อนขั้น เงินเดือนเพิ่มขึ้น',o:[{t:'แสดงความยินดีกับพ่อ',e:()=>{shiftFam(1,'พ่อได้เลื่อนตำแหน่ง');return{ha:6,re:4}}}]},
+ {dir:1,t:'🌾 ราคาผลผลิตดี',d:'ปีนี้ผลผลิตในสวนของครอบครัวได้ราคาดีมาก',o:[{t:'ชวนพ่อแม่เก็บเงินส่วนหนึ่งไว้ยามฉุกเฉิน',e:()=>{shiftFam(1,'ผลผลิตได้ราคาดี');return{sa:2,ha:4}}},{t:'ขอให้ซื้อของเล่นใหม่',e:()=>{shiftFam(1,'ผลผลิตได้ราคาดี');return{ha:6,mo:500}}}]},
+ {dir:1,t:'🧑‍💻 แม่เรียนออนไลน์จนได้งานใหม่',d:'แม่เรียนคอร์สออนไลน์ตอนกลางคืน จนได้งานที่รายได้ดีกว่าเดิม',o:[{t:'ได้แรงบันดาลใจว่าเรียนรู้ได้ทุกวัย',e:()=>{shiftFam(1,'แม่ได้งานใหม่');return{kn:3,ha:5}}}]}
+];
+function famEcoCard(){if((P.famCh||0)>=3)return null;const pool=FAMEV.filter((e,i)=>!P.seen['fe'+i]&&(e.dir<0?P.fs>0:P.fs<FAM.length-1));if(!pool.length)return null;
+ const up=P.fs<=1?.6:P.fs>=3?.35:.5;const want=Math.random()<up?1:-1;const pl=pool.filter(e=>e.dir===want);const ev=pick(pl.length?pl:pool);P.seen['fe'+FAMEV.indexOf(ev)]=1;return{...ev,tag:'🏠 ฐานะครอบครัว'};}
+async function tuitionCard(){P.seen.tuition=1;
+ if(P.fam.uni){await card({t:'🎓 ค่าเทอมมหาวิทยาลัย',d:`${P.fam.n}: พ่อแม่จ่ายค่าเทอมให้ {N} ทั้งหมด`,o:[{t:'ขอบคุณพ่อแม่ และตั้งใจเรียน',e:{re:4,ha:3}}]});return;}
+ const o=[{t:'กู้ กยศ. (ใช้คืนตอนทำงาน 120,000 บาท)',e:()=>{P.kys=120000;return{st:2,ms:'อายุ '+P.age+': กู้ กยศ. เพื่อเรียนต่อ'}}},
+  {t:'ทำงานพิเศษส่งตัวเองเรียน',e:()=>{P.selfPay=1;return{st:6,he:-3,sk:{wo:4},sa:1}}}];
+ if(P.kn>=60)o.unshift({t:'🏅 สมัครทุนเรียนดี (ความรู้ 60+)',e:{ha:8,ms:'อายุ {A}: ได้ทุนการศึกษาเรียนดี 🏅'.replace('{A}',P.age),imp:true}});
+ await card({t:'🎓 ค่าเทอมมหาวิทยาลัย',d:`${P.fam.n}: พ่อแม่ไม่มีเงินพอจ่ายค่าเทอมทั้งหมด {N} จะทำอย่างไร?`,o});}
+
+/* ================= STEP 3f: life-stage popup ================= */
+const STAGE_POP={
+child:{e:'👶',n:'วัยเด็ก',r:'อายุ 3–6 ปี',c:'#ffb347',t:['เล่น ฟังนิทาน และช่วยงานบ้าน','ฐานะครอบครัวอาจเปลี่ยนได้','เริ่มหยอดกระปุกออมสิน 🐷']},
+p1:{e:'🎒',n:'ประถมต้น',r:'ป.1–3 · อายุ 7–9 ปี',c:'#3bb273',t:['1 ตา = 3 ปี','มินิเกมในโรงเรียน 2 เกม','ฝึกอ่านเขียน และหาวิชาที่ชอบ']},
+p2:{e:'📚',n:'ประถมปลาย',r:'ป.4–6 · อายุ 10–12 ปี',c:'#3fa7d6',t:['1 ตา = 3 ปี','ท้ายช่วงมีสอบเข้า ม.1 🎓','เลือกโรงเรียน ม.1 ได้ 10 แบบ']},
+m1:{e:'🧑‍🎓',n:'มัธยมต้น',r:'ม.1–3 · อายุ 13–15 ปี',c:'#9b6bd6',t:['เล่น 2 ตา: ม.1 และ ม.3 (ตาละ 1 เทอม)','เริ่มเป็นวัยรุ่น มีเรื่องหัวใจ 💗','เปิดบัญชีธนาคารได้ 🏦','จบ ม.3 เลือกสายการเรียน']},
+m2:{e:'🛤️',n:'มัธยมปลาย / ปวช.',r:'ม.4–6 · อายุ 16–18 ปี',c:'#e5484d',t:['เล่น 2 ตา: ม.4 และ ม.6 (ตาละ 1 เทอม)','ทักษะในสายที่เลือกเพิ่มเร็วขึ้น','ทำงานพิเศษได้ 🛵','จบแล้วเลือกเรียนต่อหรือทำงาน']},
+higher:{e:'🎓',n:'อุดมศึกษา',r:'มหาวิทยาลัย / ปวส.',c:'#2f4b8a',t:['ค่าเทอมขึ้นกับฐานะครอบครัว','เรียนจบแล้วเลือกอาชีพ 💼']},
+work:{e:'💼',n:'วัยทำงาน',r:'อายุ 19–40 ปี',c:'#f4c430',t:['1 ตา = 2 ปี','ทำมินิเกมอาชีพเพื่อเลื่อนตำแหน่ง','มีเงินเดือนแล้ว อย่าลืมออม 💰']},
+adult:{e:'🏠',n:'วัยผู้ใหญ่',r:'อายุ 41–60 ปี',c:'#ff7eb6',t:['1 ตา = 4 ปี','ดูแลครอบครัวและสุขภาพ','คนในชุมชนไว้ใจ อาจได้ลงสมัครนายกเทศมนตรี 🏛️']},
+retire:{e:'🌅',n:'วัยเกษียณ',r:'อายุ 61 ปีขึ้นไป',c:'#8e6bbf',t:['1 ตา = 5 ปี','ใช้เวลากับลูกหลาน ทำสิ่งที่รัก','ดูแลสุขภาพให้อายุยืน ❤️']}
+};
+function stagePop(ss){const s=STAGE_POP[ss];if(!s)return;setMood();setTimeout(()=>sfx('stage'),150);
+ openM(`<div class="stpop" style="--sc:${s.c}"><div class="stbadge">ผ่านเข้าสู่ช่วงอายุใหม่!</div><div class="stemo">${s.e}</div><h2 style="text-align:center;margin:4px 0">${s.n}</h2><p class="muted" style="text-align:center;margin:0 0 10px">${s.r}</p>
+ <div class="fb small" style="text-align:left"><b>✨ ช่วงนี้มีอะไรใหม่</b><br>${s.t.map(x=>'• '+x).join('<br>')}</div>
+ ${ss==='work'?`<div class="dream" style="margin-top:8px"><b>✉️ เปิดจดหมายจากตัวเองตอนเด็ก</b><br>“${esc(P.dream)}”</div>`:''}
+ <div class="opts"><button class="pri" id="stok">ไปกันเลย!</button></div></div>`);
+ $('#stok').onclick=()=>closeM();}
+
+/* ================= STEP 3g: life goals (replaces wishlist) ================= */
+const GOALS=[
+{id:'uni',e:'🎓',n:'เรียนจบปริญญาตรี',h:'สอบเข้าและเรียนจบมหาวิทยาลัย',ok:()=>P.edu==='uni'&&P.phase!=='higher'&&P.phase!=='school'},
+{id:'dream',e:'💭',n:'ได้ทำอาชีพในฝัน',h:'ทำงานตรงกับอาชีพที่ฝันไว้',ok:()=>!!P.dreamCareer&&P.career===P.dreamCareer},
+{id:'house',e:'🏠',n:'มีบ้านของตัวเอง',h:'ออมเงินซื้อบ้าน (ในเมนูเงิน)',ok:()=>!!P.house},
+{id:'parents',e:'👪',n:'ดูแลพ่อแม่ ครอบครัวอบอุ่น',h:'ความสัมพันธ์ 70 ขึ้นไป',ok:()=>P.re>=70},
+{id:'million',e:'💰',n:'มีเงินเก็บ 1 ล้านบาท',h:'เงินออม + เงินในกระเป๋า ไม่นับหนี้',ok:()=>P.save+P.wallet-P.debt>=1000000},
+{id:'health',e:'❤️',n:'สุขภาพแข็งแรง',h:'สุขภาพ 70 ขึ้นไป',ok:()=>P.he>=70},
+{id:'happy',e:'😊',n:'ใช้ชีวิตอย่างมีความสุข',h:'ความสุข 70 ขึ้นไป',ok:()=>P.ha>=70},
+{id:'family',e:'💍',n:'มีครอบครัวของตัวเอง',h:'แต่งงาน มีคู่ชีวิต',ok:()=>!!P.married},
+{id:'top',e:'🪜',n:'ก้าวหน้าถึงตำแหน่งสูง',h:'ตำแหน่งขั้นที่ 5 ขึ้นไปในอาชีพ',ok:()=>P.lv>=4||P.mayor},
+{id:'help',e:'🤝',n:'ช่วยเหลือชุมชน',h:'มีผลงานช่วยชุมชนในเหตุการณ์สำคัญ',ok:()=>P.mayor||P.ms.some(m=>/ชุมชน|หมู่บ้าน|ช่วยชีวิต|ทุนการศึกษา/.test(m.t))},
+{id:'lang',e:'🌏',n:'เก่งภาษาต่างประเทศ',h:'ทักษะภาษาต่างประเทศ 70 ขึ้นไป',ok:()=>P.sk.fl>=70},
+{id:'nodebt',e:'🚫',n:'ชีวิตไม่มีหนี้',h:'ไม่มีหนี้ค้างตอนท้าย',ok:()=>P.debt<=0}
+];
+const goalById=id=>GOALS.find(g=>g.id===id);
+function goalList(final){return P.goals.map(id=>{const g=goalById(id);const d=g.ok();return `<div class="card" style="margin-top:6px;padding:8px 10px"><div class="row" style="justify-content:space-between"><b>${g.e} ${g.n}</b><span class="small">${d?'✅ สำเร็จ':final?'❌ ยังไม่สำเร็จ':'⏳ กำลังไป'}</span></div><span class="small muted">${g.h}</span></div>`;}).join('');}
+
+/* ================= STEP 3k: music & sound (Web Audio, generated, original) ================= */
+const AU={on:true,ctx:null,mg:null,sg:null,timer:null,step:0,next:0,mood:'child'};
+try{const v=localStorage.getItem('dlg_sound');if(v==='0')AU.on=false;}catch(e){}
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+// moods: [bpm, wave, melody (midi or 0=rest, 16 steps x2), bass]
+const MOODS={
+ child:[112,'triangle',[72,0,76,0,79,0,76,0,74,0,77,0,76,74,72,0, 72,0,76,0,79,81,79,0,77,0,76,0,74,0,72,0],[48,55,52,55,50,57,53,55]],
+ school:[124,'square',[76,79,81,79,76,0,74,76,72,0,74,0,76,0,0,0, 76,79,81,84,83,81,79,0,77,76,74,0,72,0,0,0],[48,55,45,52,41,48,43,50]],
+ teen:[118,'square',[69,72,76,72,74,0,72,69,67,0,69,0,72,0,0,0, 69,72,76,79,77,76,74,0,72,74,76,0,69,0,0,0],[45,52,41,48,43,50,40,47]],
+ work:[104,'triangle',[67,0,71,74,72,0,71,69,67,0,64,0,66,67,0,0, 67,0,71,74,76,0,74,72,71,0,69,0,67,0,0,0],[43,50,40,47,36,43,38,45]],
+ retire:[84,'sine',[64,0,67,0,72,0,71,0,69,0,67,0,64,0,0,0, 65,0,69,0,72,0,74,0,72,0,67,0,64,0,0,0],[48,0,45,0,41,0,43,0]]
+};
+function moodOf(){const ss=P?subStage():'child';return ss==='child'||ss==='p1'||ss==='p2'?(ss==='child'?'child':'school'):ss==='m1'||ss==='m2'||ss==='higher'?'teen':ss==='retire'?'retire':'work';}
+function auInit(){if(AU.ctx)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AU.ctx=new C();
+ AU.mg=AU.ctx.createGain();AU.mg.gain.value=.05;AU.mg.connect(AU.ctx.destination);AU.sg=AU.ctx.createGain();AU.sg.gain.value=.12;AU.sg.connect(AU.ctx.destination);}catch(e){AU.ctx=null;}}
+function tone(f,t,d,type,g,dest){const o=AU.ctx.createOscillator(),a=AU.ctx.createGain();o.type=type;o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(dest);o.start(t);o.stop(t+d+.05);}
+function auTick(){if(!AU.ctx||!AU.on)return;const m=MOODS[AU.mood];const sp=60/m[0]/2;
+ while(AU.next<AU.ctx.currentTime+.25){const i=AU.step%32;const n=m[2][i];if(n)tone(NOTE(n),AU.next,sp*1.6,m[1],m[1]==='square'?.35:.6,AU.mg);
+  if(i%4===0){const b=m[3][(i/4)%m[3].length];if(b)tone(NOTE(b),AU.next,sp*3.5,'triangle',.9,AU.mg);}
+  AU.next+=sp;AU.step++;}}
+function musicStart(){if(!AU.on)return;auInit();if(!AU.ctx)return;if(AU.ctx.state==='suspended')AU.ctx.resume();AU.mood=moodOf();if(!AU.timer){AU.next=AU.ctx.currentTime+.1;AU.timer=setInterval(auTick,90);}}
+function musicStop(){if(AU.timer){clearInterval(AU.timer);AU.timer=null;}}
+function setMood(){const m=moodOf();if(m!==AU.mood){AU.mood=m;AU.step=0;}}
+function sfx(kind){if(!AU.on)return;auInit();if(!AU.ctx)return;const t=AU.ctx.currentTime+.01;
+ const seq={click:[[84,.06]],good:[[72,.1],[76,.1],[79,.18]],bad:[[64,.14],[60,.22]],stage:[[72,.12],[76,.12],[79,.12],[84,.35]],promo:[[67,.1],[72,.1],[76,.1],[79,.1],[84,.4]]}[kind]||[];
+ let x=t;seq.forEach(([n,d])=>{tone(NOTE(n),x,d+.1,kind==='click'?'sine':'triangle',kind==='click'?.4:.8,AU.sg);x+=d;});}
+function soundBtn(){let b=document.getElementById('sndBtn');if(!b){b=document.createElement('button');b.id='sndBtn';b.className='sndBtn';document.body.appendChild(b);
+ b.onclick=e=>{e.stopPropagation();AU.on=!AU.on;try{localStorage.setItem('dlg_sound',AU.on?'1':'0');}catch(_){}if(AU.on){musicStart();sfx('click');}else musicStop();soundBtn();};}
+ b.textContent=AU.on?'🔊':'🔇';b.title=AU.on?'ปิดเสียงดนตรี':'เปิดเสียงดนตรี';b.setAttribute('aria-label',b.title);}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='sndBtn')return;if(AU.on){musicStart();sfx('click');}},true);
+setTimeout(soundBtn,0);
+
+/* ================= STEP 3l: rotating activity pool ================= */
+const XA={
+child:[
+['🐟','ให้อาหารปลากับตา','ความสัมพันธ์ วิทย์',{re:4,sk:{sc:3}}],['🌱','ปลูกถั่วงอกในขวด','วิทยาศาสตร์',{sk:{sc:4},kn:1}],['🧩','ต่อจิ๊กซอว์','คณิต สมาธิ',{sk:{ma:3},st:-2}],
+['🛝','เล่นสนามเด็กเล่น','สุขภาพ ความสุข',{he:4,ha:4,sk:{pe:2}}],['🥁','เคาะจังหวะกับยาย','ดนตรี',{sk:{ar:3},re:3}],['🛕','ไปวัดทำบุญกับครอบครัว','สังคม ความสัมพันธ์',{sk:{so:3},re:3}],
+['🐶','เล่นกับสุนัขข้างบ้าน','ความสุข',{ha:5,st:-3}],['🔤','ท่อง ก-ฮ','ภาษาไทย',{sk:{th:4},kn:1}],['🍳','ช่วยแม่ล้างผัก','การงาน',{sk:{wo:3},re:2}],['📺','ดูการ์ตูนความรู้','ความรู้ ความสุข',{kn:2,ha:3}],
+['🎈','เล่นลูกโป่งกับพี่','ความสุข สุขภาพ',{ha:4,he:2}],['🧺','ไปตลาดกับแม่','สังคม คณิต',{sk:{so:2,ma:2},re:2}]],
+prim:[
+['📚','อ่านหนังสือในห้องสมุด','ภาษาไทย ความรู้',{sk:{th:4},kn:2,st:1}],['🔬','ทำโครงงานวิทย์','วิทยาศาสตร์',{sk:{sc:5},kn:1.5,st:2}],['➗','ฝึกคิดเลขเร็ว','คณิตศาสตร์',{sk:{ma:5},kn:1.5,st:2}],
+['🏕️','เข้าค่ายลูกเสือ/เนตรนารี','สังคม ความสัมพันธ์',{sk:{so:3,pe:2},re:4}],['⚽','ซ้อมกีฬาสี','พลศึกษา สุขภาพ',{sk:{pe:5},he:4,st:-2}],['🎤','ประกวดร้องเพลง','ศิลปะ ความกล้า',{sk:{ar:4},ha:3,st:2}],
+['🗣️','คุยกับครูต่างชาติ','ภาษาต่างประเทศ',{sk:{fl:5},kn:1}],['🌳','ปลูกต้นไม้ที่โรงเรียน','วิทย์ การงาน',{sk:{sc:2,wo:3},ha:2}],['🍱','ช่วยแม่ขายขนม','การงาน ได้เงิน',{sk:{wo:3,ma:1},mo:60,re:2}],
+['🖌️','วาดโปสเตอร์รณรงค์','ศิลปะ สังคม',{sk:{ar:3,so:2}}],['🚲','ปั่นจักรยานกับเพื่อน','สุขภาพ ความสัมพันธ์',{he:4,re:4,st:-4}],['🧮','เล่นเกมกระดานฝึกคิด','คณิต ความสนุก',{sk:{ma:3},ha:3}],
+['📝','เขียนบันทึกประจำวัน','ภาษาไทย ลดเครียด',{sk:{th:3},st:-4}],['💻','เรียนเขียนโค้ดเบื้องต้น','การงาน คณิต',{sk:{wo:3,ma:2},kn:1}]],
+sec:[
+['🧪','ทำการทดลองในแล็บ','วิทยาศาสตร์',{sk:{sc:5},kn:1.5,st:2}],['📐','ติวคณิตกับเพื่อน','คณิต ความสัมพันธ์',{sk:{ma:4},re:3,st:1}],['📰','ทำหนังสือพิมพ์โรงเรียน','ภาษาไทย สังคม',{sk:{th:3,so:2}}],
+['🎸','ซ้อมดนตรีกับวง','ศิลปะ ความสุข',{sk:{ar:5},ha:4,st:-2}],['🏀','แข่งบาสกับรุ่นพี่','พลศึกษา สุขภาพ',{sk:{pe:5},he:5,st:-3}],['🗳️','ลงสมัครสภานักเรียน','สังคม ความกล้า',{sk:{so:5},re:3,st:3}],
+['🎧','ฟังพอดแคสต์ภาษาอังกฤษ','ภาษาต่างประเทศ',{sk:{fl:5},kn:1}],['🤖','เข้าชมรมหุ่นยนต์','วิทย์ การงาน',{sk:{sc:3,wo:3},kn:1}],['🎬','ทำคลิปส่งประกวด','ศิลปะ การงาน',{sk:{ar:3,wo:2},ha:3}],
+['🧘','ฝึกหายใจคลายเครียด','ลดเครียดมาก',{st:-10,he:1}],['🤝','จิตอาสาเก็บขยะชายหาด','สังคม ความสัมพันธ์',{sk:{so:3},re:4,ha:2}],['📖','อ่านนิยายเล่มโปรด','ภาษาไทย ความสุข',{sk:{th:3},ha:4,st:-3}],
+['🧑‍🍳','ทำอาหารกินเองที่บ้าน','การงาน สุขภาพ',{sk:{wo:3},he:2,re:2}],['🗺️','ศึกษาดูงานนอกสถานที่','สังคม ความรู้',{sk:{so:3},kn:2,ha:3}]],
+higher:[
+['🔬','ฝึกงานในสถานประกอบการ','ทักษะอาชีพ',{sk:{wo:4},kn:2,st:3}],['🌏','แลกเปลี่ยนภาษาออนไลน์','ภาษาต่างประเทศ',{sk:{fl:5}}],['🏆','ทำโครงงานส่งประกวด','ความรู้ ความภูมิใจ',{kn:3,ha:3,st:3}],
+['🎭','เข้าชมรมการแสดง','ศิลปะ ความสัมพันธ์',{sk:{ar:4},re:4}],['🏊','ว่ายน้ำ','สุขภาพ ลดเครียด',{he:6,st:-6}],['🤲','ออกค่ายอาสาพัฒนาชนบท','สังคม ความสัมพันธ์',{sk:{so:5},re:5,st:2}],
+['📊','เรียนออนไลน์เพิ่มเติม','ความรู้',{kn:3,sk:{ma:2,sc:2},st:2}],['☕','อ่านหนังสือที่ร้านกาแฟกับเพื่อน','ความสัมพันธ์ ความรู้',{re:3,kn:2}]],
+work:[
+['🧾','วางแผนการเงินประจำเดือน','คณิต ความมั่นคง',{sk:{ma:2},st:-3,sa:1}],['🎓','สอบใบรับรองวิชาชีพ','ผลงาน ↑',{kn:3,st:4,_perf:.2}],['🌄','เที่ยวต่างจังหวัด','ลดเครียดมาก',{st:-10,ha:5,mo:-8000}],
+['🧑‍🤝‍🧑','สอนงานรุ่นน้อง','ความสัมพันธ์ ผลงาน',{re:4,_perf:.1}],['🍲','ทำอาหารกินกับครอบครัว','ครอบครัว สุขภาพ',{re:5,he:2,ha:3}],['🏸','เล่นแบดกับเพื่อนร่วมงาน','สุขภาพ ความสัมพันธ์',{he:5,re:3,st:-4}],
+['📵','วันพักจอ ไม่เล่นมือถือ','ลดเครียด สุขภาพ',{st:-7,he:2}],['🩺','ตรวจสุขภาพประจำปี','สุขภาพ',{he:6,mo:-2000}],['📖','อ่านหนังสือพัฒนาตัวเอง','ความรู้',{kn:3,ha:2}],
+['🛠️','ทำงานเสริมช่วงวันหยุด','ได้เงิน แต่เหนื่อย',{mo:15000,st:6,he:-2}],['👵','ไปเยี่ยมพ่อแม่','ความสัมพันธ์',{re:6,ha:4,mo:-1000}],['🌏','เรียนภาษาเพิ่ม','ภาษาต่างประเทศ',{sk:{fl:4},kn:2}]],
+retire:[
+['📷','ถ่ายรูปธรรมชาติ','ความสุข ศิลปะ',{ha:5,sk:{ar:2}}],['🧘','รำไทเก๊กตอนเช้า','สุขภาพ',{he:5,st:-4}],['📚','เขียนบันทึกชีวิตให้ลูกหลาน','ภาษาไทย ความภูมิใจ',{ha:5,re:3}],
+['🍵','จิบชากับเพื่อนเก่า','ความสัมพันธ์',{re:5,ha:4}],['🛕','ทำบุญ ฟังธรรม','สงบใจ',{st:-6,ha:3}],['🎤','ร้องเพลงชมรมผู้สูงอายุ','ความสุข ความสัมพันธ์',{ha:5,re:4}],
+['🩺','ตรวจสุขภาพ','สุขภาพ',{he:5,mo:-2000}],['🧓','เล่าภูมิปัญญาให้เด็ก','ถ่ายทอดความรู้',{re:5,ha:4}]]
+};
+function actGroup(){const ph=P.phase;if(ph==='child')return'child';if(ph==='school')return P.grade<=6?'prim':'sec';if(ph==='higher')return'higher';if(ph==='work'||ph==='adult')return'work';return'retire';}
+function actCat(a){const f=a.f||{};if(f.st<=-6)return'rest';if(f.sk&&f.kn)return'learn';if(f.he>=4)return'health';return'fun';}
+function activities(){if(P.actTurn===P.turn&&P.actList)return P.actList;
+ const pool=baseActs().concat((XA[actGroup()]||[]).map(x=>({e:x[0],n:x[1],h:x[2],f:x[3]}))).filter(a=>!a.ok||a.ok());
+ const prev=P.actPrev||[];const fresh=pool.filter(a=>!prev.includes(a.n));const src=fresh.length>=8?fresh:pool;
+ const pick1=(c,n,out)=>{shuffle(src.filter(a=>actCat(a)===c&&!out.includes(a))).slice(0,n).forEach(a=>out.push(a));};
+ const out=[];pick1('learn',P.phase==='school'||P.phase==='higher'?3:1,out);pick1('rest',1,out);pick1('health',1,out);
+ shuffle(src.filter(a=>!out.includes(a))).slice(0,8-out.length).forEach(a=>out.push(a));
+ P.actList=shuffle(out);P.actTurn=P.turn;P.actPrev=out.map(a=>a.n);return P.actList;}
+
+/* ================= STEP 3m: shop by life stage ================= */
+// [id, emoji, name, price, need(1=จำเป็น 0=อยากได้), effect now, per-turn effect if owned (null = consumable), note]
+const SHOP={
+child:[['crayon','🖍️','สีเทียนกล่องใหม่',60,0,{ha:3,sk:{ar:2}},null],['milk','🥛','นมจืด 1 แพ็ก',45,1,{he:3},null],['book','📚','หนังสือนิทาน',120,0,{sk:{th:3},kn:1},null],
+ ['toy','🧸','ตุ๊กตา/รถของเล่น',250,0,{ha:6},null],['candy','🍭','ขนมหวาน',20,0,{ha:2,he:-1},null],['bank','🐷','กระปุกออมสินใหม่',80,1,{sa:1,ha:2},null],
+ ['ball','⚽','ลูกบอล',300,0,{ha:4},{sk:{pe:1},he:1},'ของใช้ได้นาน: เล่นทุกตา']],
+prim:[['note','📓','สมุดและเครื่องเขียน',150,1,{kn:1},null],['shoes','👟','รองเท้านักเรียนคู่ใหม่',450,1,{he:2},null],['snack','🍟','ขนมกรุบกรอบ',35,0,{ha:2,he:-1},null],
+ ['topup','🎮','เติมเกมมือถือ',200,0,{ha:4,st:-2,kn:-1},null],['bike','🚲','จักรยาน',2500,0,{ha:8},{he:2,st:-1},'ของใช้ได้นาน: ออกกำลังกายทุกตา'],
+ ['dict','📘','พจนานุกรมภาพ',350,1,{sk:{fl:3,th:2}},null],['science','🔭','ชุดทดลองวิทยาศาสตร์',900,0,{sk:{sc:4},ha:4},{sk:{sc:1}},'ของใช้ได้นาน: วิทย์ +1 ทุกตา'],
+ ['figure','🦸','โมเดลการ์ตูน',600,0,{ha:6},null]],
+sec:[['uniform','👔','ชุดนักเรียนชุดใหม่',800,1,{ha:2},null],['phone','📱','มือถือเครื่องแรก',6000,0,{ha:10,re:3},{re:1,st:1},'ใช้ได้นาน: คุยกับเพื่อนง่าย แต่ระวังติดจอ'],
+ ['sneaker','👟','รองเท้าแบรนด์ดัง',3500,0,{ha:7},null],['tutor','📖','คอร์สติวออนไลน์',1500,1,{kn:4,sk:{ma:2,sc:2}},null],
+ ['guitar','🎸','กีตาร์โปร่ง',3500,0,{ha:6},{sk:{ar:2},st:-1},'ใช้ได้นาน: ศิลปะ +2 ทุกตา'],['concert','🎫','บัตรคอนเสิร์ต',2500,0,{ha:9,st:-5},null],
+ ['bus','🚌','บัตรรถเมล์รายเดือน',600,1,{st:-2},null],['bubble','🧋','ชานมไข่มุก',60,0,{ha:2,he:-1},null]],
+higher:[['laptop','💻','แล็ปท็อปสำหรับเรียน',15000,1,{kn:3},{kn:1,sk:{wo:1}},'ใช้ได้นาน: ช่วยการเรียนทุกตา'],['textbook','📚','ตำราเรียน',1200,1,{kn:3},null],
+ ['trip','🏖️','เที่ยวทะเลกับเพื่อน',4000,0,{ha:8,st:-8,re:3},null],['camera','📷','กล้องถ่ายรูป',9000,0,{ha:6},{sk:{ar:2}},'ใช้ได้นาน: ศิลปะ +2 ทุกตา'],
+ ['moto','🛵','มอเตอร์ไซค์มือสอง',25000,0,{ha:6,st:-2},{st:-1},'ใช้ได้นาน: เดินทางสะดวก'],['meal','🍜','อาหารกลางวันทั้งเทอม',3000,1,{he:3},null]],
+work:[['ins','🛡️','ประกันสุขภาพ',15000,1,{st:-3,sa:1},{he:1,st:-1},'ความคุ้มครอง: อุ่นใจทุกตา'],['car','🚗','รถยนต์',600000,0,{ha:8,st:-3},{st:-1,mo:-20000},'ค่าน้ำมันและค่าดูแลรถทุกตา'],
+ ['course','🎓','คอร์สพัฒนาทักษะอาชีพ',12000,1,{kn:4,_p:.2},null],['phone2','📱','มือถือรุ่นใหม่ล่าสุด',40000,0,{ha:5},null],
+ ['travel','✈️','เที่ยวต่างประเทศกับครอบครัว',80000,0,{ha:12,st:-12,re:6},null],['gym','🏋️','สมาชิกฟิตเนส 1 ปี',12000,0,{he:4},{he:2},'ใช้ได้นาน: สุขภาพ +2 ทุกตา'],
+ ['bag','👜','กระเป๋าแบรนด์เนม',60000,0,{ha:5},null],['fund','📈','กองทุนเพื่อการเกษียณ',50000,1,{sa:2},null]],
+retire:[['check','🩺','ตรวจสุขภาพประจำปี',5000,1,{he:6},null],['garden','🌱','อุปกรณ์ทำสวน',3000,0,{ha:5},{he:1,ha:1},'ใช้ได้นาน: สุขภาพและความสุขทุกตา'],
+ ['gift','🎁','ของขวัญให้หลาน',2000,0,{re:6,ha:5},null],['temple','🛕','ทำบุญ',1000,0,{ha:4,st:-4},null],['glasses','👓','แว่นสายตาใหม่',4000,1,{kn:2,he:1},null]]
+};
+function shopGroup(){return typeof actGroup==='function'?(actGroup()==='work'?'work':actGroup()):'child';}
+function ownTick(){(P.own||[]).forEach(id=>{for(const g of [shopGroup()]){const it=SHOP[g].find(x=>x[0]===id);if(it&&it[6]){const e={...it[6]};if(e.mo){P.wallet+=e.mo;delete e.mo;}apply(e);}}});}
+function shopModal(){const g=shopGroup();const items=SHOP[g];P.own=P.own||[];const done=P.shopTurn===P.turn;const pend=P.shopSpent||0;
+ const row=(it,i)=>{const own=P.own.includes(it[0]);const can=P.wallet>=it[3]&&!own&&!done;return `<button data-shop="${i}" ${can?'':'disabled'} style="text-align:left">${it[1]} <b>${it[2]}</b> <span class="tag" style="font-size:11px;background:${it[4]?'#d8f3dc':'#ffe3e3'};color:#333">${it[4]?'✅ จำเป็น':'💭 อยากได้'}</span><br><span class="small">${own?'✔️ มีแล้ว':fmt(it[3])+' ฿'}</span>${it[7]?`<br><span class="small muted">${it[7]}</span>`:''}</button>`;};
+ openM(`<span class="tag">🛒 ร้านค้า${{child:'วัยเด็ก',prim:'ประถม',sec:'มัธยม',higher:'อุดมศึกษา',work:'วัยทำงาน',retire:'วัยเกษียณ'}[g]}</span><h2>จะซื้ออะไรดี?</h2>
+ <p class="small">👛 เงินในกระเป๋า <b>${fmt(P.wallet)} ฿</b> · ${P.bank?'🏦':'🐷'} เงินออม ${fmt(P.save)} ฿ <span class="muted">(ใช้ซื้อได้เฉพาะเงินในกระเป๋า ถ้าจะใช้เงินออมต้องถอนก่อนในเมนูเงิน)</span></p>
+ <div class="fb small">💡 ก่อนซื้อถามตัวเอง: <b>จำเป็นไหม?</b> ถ้าไม่ซื้อจะเดือดร้อนไหม · <b>คุ้มไหม?</b> ใช้ได้นานแค่ไหน · <b>เงินพอไหม?</b> กระทบเงินออมหรือเปล่า</div>
+ <p class="small" style="margin:8px 0 0">${done?'🛍️ <b>'+U()+'ซื้อของไปแล้ว 1 ชิ้น</b> กลับมาใหม่'+(U()==='ปีนี้'?'ปีหน้า':U()==='เทอมนี้'?'เทอมหน้า':'ตาหน้า')+'นะ':'🛍️ ซื้อได้ <b>'+U()+' 1 ชิ้น</b> เลือกให้ดี!'}</p><div class="grid g2" style="margin-top:8px">${items.map(row).join('')}</div>
+ <div class="opts"><button class="pri" id="shClose">ออกจากร้าน</button></div>`);
+ $('#mbox').querySelectorAll('[data-shop]').forEach(b=>b.onclick=async()=>{const it=items[+b.dataset.shop];
+  const total=P.wallet+P.save;const share=it[3]/Math.max(1,total);
+  if(!it[4]&&share>=.3){const go=await new Promise(res=>{openM(`<span class="tag">🤔 คิดก่อนซื้อ</span><h2>${it[1]} ${it[2]}</h2><p>ราคา <b>${fmt(it[3])} บาท</b> เท่ากับ <b>${Math.round(share*100)}%</b> ของเงินทั้งหมดที่มี</p><p class="small muted">ของชิ้นนี้เป็น "ของอยากได้" ไม่ใช่ของจำเป็น ลองรอสักนิด หรือออมเพิ่มก่อนก็ได้นะ</p><div class="opts"><button id="cb1">ซื้อเลย ตัดสินใจแล้ว</button><button class="pri" id="cb0">ยังก่อน เก็บเงินไว้ดีกว่า</button></div>`);$('#cb1').onclick=()=>res(true);$('#cb0').onclick=()=>res(false);});
+   if(!go){apply({sa:1});log(`🤔 อดใจไม่ซื้อ ${it[2]} เก็บเงินไว้ก่อน`);shopModal();return;}}
+  P.wallet-=it[3];P.shopTurn=P.turn;if(it[6])P.own.push(it[0]);const e={...it[5]};if(e._p){P.perf+=e._p;delete e._p;}const ch=apply(e);
+  log(`🛒 ซื้อ ${it[1]} ${it[2]} ${fmt(it[3])} บาท (${it[4]?'ของจำเป็น':'ของอยากได้'}) ${chText(ch)}`);render();shopModal();});
+ $('#shClose').onclick=()=>{closeM();render();};}
+
+/* ================= STEP 3n: home scene + character action ================= */
+function houseSVG(lv){// lv 0..4
+ const H=[
+ `<g><rect x="232" y="78" width="4" height="40" fill="#7a5230"/><rect x="292" y="78" width="4" height="40" fill="#7a5230"/><rect x="226" y="58" width="76" height="24" fill="#b98a55"/><path d="M220 60 L264 34 L308 60Z" fill="#8a6a3a"/><path d="M226 66h76M226 72h76" stroke="#9c7445" stroke-width="1.5"/><rect x="256" y="64" width="14" height="18" fill="#5b3d22"/></g>`,
+ `<g><rect x="222" y="62" width="88" height="56" fill="#d9b07a"/><path d="M214 64 L266 30 L318 64Z" fill="#a0522d"/><rect x="236" y="80" width="18" height="38" fill="#7a4a24"/><rect x="272" y="78" width="24" height="18" fill="#bfe3f2" stroke="#7a4a24" stroke-width="3"/></g>`,
+ `<g><rect x="210" y="60" width="110" height="58" fill="#f4e3c3"/><path d="M200 62 L265 26 L330 62Z" fill="#d1495b"/><rect x="226" y="82" width="20" height="36" fill="#8b5a2b"/><rect x="262" y="76" width="22" height="18" fill="#bfe3f2" stroke="#fff" stroke-width="3"/><rect x="292" y="76" width="18" height="18" fill="#bfe3f2" stroke="#fff" stroke-width="3"/><rect x="196" y="112" width="140" height="6" fill="#b08968"/></g>`,
+ `<g><rect x="200" y="38" width="130" height="80" fill="#fff4e0"/><path d="M190 40 L265 6 L340 40Z" fill="#3a6ea5"/><rect x="200" y="76" width="130" height="4" fill="#e0c9a6"/><rect x="214" y="48" width="22" height="20" fill="#bfe3f2"/><rect x="252" y="48" width="22" height="20" fill="#bfe3f2"/><rect x="292" y="48" width="22" height="20" fill="#bfe3f2"/><rect x="254" y="88" width="22" height="30" fill="#6b4226"/><rect x="214" y="88" width="24" height="18" fill="#bfe3f2"/><rect x="292" y="88" width="24" height="18" fill="#bfe3f2"/></g>`,
+ `<g><rect x="186" y="34" width="160" height="84" fill="#fdf6ec"/><rect x="248" y="18" width="36" height="100" fill="#f6ead6"/><path d="M178 36 L232 10 L286 10 L354 36Z" fill="#5c4b8a"/><path d="M244 20 L266 0 L288 20Z" fill="#5c4b8a"/>${[198,222,300,324].map(x=>`<rect x="${x}" y="46" width="16" height="22" rx="8" fill="#bfe3f2"/><rect x="${x}" y="84" width="16" height="22" rx="8" fill="#bfe3f2"/>`).join('')}<rect x="256" y="84" width="20" height="34" rx="10" fill="#8b5a2b"/><rect x="176" y="114" width="180" height="6" fill="#d9c5a0"/><circle cx="170" cy="100" r="12" fill="#5fa55a"/><circle cx="362" cy="100" r="12" fill="#5fa55a"/></g>`];
+ return H[clamp(lv,0,4)];}
+function placeOf(){const ph=P.phase;if(ph==='school'||ph==='higher')return'school';return'home';}
+function sceneHTML(prop,mood,id){if(!P||!P.fam)return'';const lv=Math.max(P.fs??2,P.house?3:0);const place=placeOf();
+ const night=mood==='rest';const sky=night?'#2b3a67':'#bfe7ff',sky2=night?'#51608f':'#eaf7ff';
+ const bg=place==='school'&&mood==='work'?`<g><rect x="196" y="40" width="140" height="78" fill="#f7e1b5"/><rect x="196" y="34" width="140" height="10" fill="#c0392b"/>${[206,232,258,284,310].map(x=>`<rect x="${x}" y="52" width="16" height="16" fill="#bfe3f2"/><rect x="${x}" y="80" width="16" height="16" fill="#bfe3f2"/>`).join('')}<rect x="252" y="98" width="26" height="20" fill="#8b5a2b"/><line x1="350" y1="20" x2="350" y2="118" stroke="#888" stroke-width="2"/><rect x="351" y="20" width="22" height="14" fill="#2f4b8a"/><rect x="351" y="24" width="22" height="6" fill="#fff"/><rect x="351" y="25.5" width="22" height="3" fill="#e5484d"/></g>`:houseSVG(lv);
+ return `<div class="scene sc-${mood}"><svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMax slice" class="scbg" aria-hidden="true"><defs><linearGradient id="sk${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="400" height="130" fill="url(#sk${id})"/>${night?'<circle cx="360" cy="24" r="10" fill="#fff6c8"/>':'<circle cx="40" cy="26" r="13" fill="#ffd84d"/><g fill="#fff" opacity=".9"><ellipse cx="120" cy="24" rx="22" ry="8"/><ellipse cx="300" cy="18" rx="18" ry="6"/></g>'}<rect y="112" width="400" height="18" fill="#8fd17a"/><circle cx="160" cy="96" r="16" fill="#5fa55a"/><rect x="158" y="104" width="4" height="12" fill="#7a5230"/>${bg}</svg>
+ <div class="scav">${avatarSVG({g:P.g,tone:P.tone,hair:P.hair,hst:P.hst,shirt:P.shirt,age:P.age,phase:P.phase,career:P.career,id:'sc'+id})}</div>${prop?`<div class="scprop">${prop}</div>`:''}${mood==='rest'?'<div class="scprop zz">💤</div>':''}</div>`;}
+function moodFromFx(f){if(!f)return'talk';if(f.st<=-6&&!(f.sk))return'rest';const v=(f.ha||0)+(f.re||0)+(f.he||0)-(f.st||0);if(f._perf||f.sk)return'work';return v>4?'good':v<0?'bad':'talk';}
+function moodFromCh(ch){let v=0;(ch||[]).forEach(([n,d,inv,money])=>{if(money)v+=d>0?1:-1;else v+=inv?-d:d;});return v>2?'good':v<-2?'bad':'talk';}
+const firstEmo=t=>{const m=String(t||'').match(/\p{Extended_Pictographic}(‍\p{Extended_Pictographic}|️)*/u);return m?m[0]:'';};
+
+/* ================= STEP 3o: player statistics (counts only, no personal data, no self-check results) ================= */
+const STATS={db:null,uid:null,mine:{plays:0,done:0},tot:null,local:{plays:0,done:0}};
+try{const v=JSON.parse(localStorage.getItem('dlg_stats')||'null');if(v)STATS.local=v;}catch(e){}
+function statsText(){const L=STATS.local;let t='';
+ if(STATS.tot)t+=`👥 ผู้เล่นทั้งหมด ${fmt(STATS.tot.players)}${STATS.tot.more?'+':''} คน · 🎮 เริ่มเล่น ${fmt(STATS.tot.plays)} ครั้ง · 🏁 เล่นจนจบชีวิต ${fmt(STATS.tot.done)} ครั้ง`;
+ t+=(t?'\n':'')+`💻 เครื่องนี้: เล่น ${fmt(L.plays)} ครั้ง · จบ ${fmt(L.done)} ครั้ง`;return t;}
+function renderStats(){document.querySelectorAll('.statsBox').forEach(el=>{el.textContent=statsText();});}
+function statsBump(k){STATS.local[k]=(STATS.local[k]||0)+1;try{localStorage.setItem('dlg_stats',JSON.stringify(STATS.local));}catch(e){}
+ renderStats();}
+
+/* ================= EVENTS ================= */
+const sk=(s,v)=>({[s]:v});
+/* mini-game events for ป.4–6 (and some for others) */
+const MG_EVENTS=[
+ {st:['p2','p1'],t:'🏃 กีฬาสี: วิ่งผลัด',d:'สีของ {N} ต้องชนะ! กดส่งไม้ให้ตรงจังหวะ',g:{tpl:'timing',label:'ส่งไม้!',icon:'🏃'},r:s=>({he:3,re:4,ha:s>.6?6:1,sk:{pe:Math.round(8*s+2)},ms:s>=.75?'{G}: พาสีชนะวิ่งผลัดในกีฬาสี 🏅':null})},
+ {st:['p2','p1'],t:'🪢 กีฬาสี: ชักเย่อ',d:'กดรัว ๆ ให้ทีมดึงชนะ!',g:{tpl:'tap'},r:s=>({he:3,re:5,ha:s>.6?6:2,sk:{pe:Math.round(6*s+1)}})},
+ {st:['p2','m1'],t:'🧮 แข่งคิดเลขเร็ว',d:'ตัวแทนห้องแข่งคิดเลขเร็ว ข้อละ 8 วินาที',g:{tpl:'quiz',pool:'ma',n:5,sec:8},r:s=>({kn:3,sk:{ma:Math.round(10*s+1)},st:2,ms:s>=.8?'{G}: ชนะแข่งคิดเลขเร็ว ได้ไปแข่งระดับเขต 🏆':null,imp:s>=.8})},
+ {st:['p2','p1'],t:'🐝 แข่งสะกดคำ',d:'เลือกคำที่สะกดถูกต้องและความหมายที่ถูก',g:{tpl:'quiz',pool:'th',n:4},r:s=>({kn:2,sk:{th:Math.round(10*s+1)},ms:s>=1?'{G}: ชนะเลิศแข่งสะกดคำ 📝':null})},
+ {st:['p2','m1'],t:'🔬 โครงงานวิทยาศาสตร์',d:'ทำโครงงานต้นถั่ว ตามขั้นตอนวิธีการทางวิทยาศาสตร์',g:{tpl:'choice',bank:'science'},r:s=>({kn:3,sk:{sc:Math.round(10*s+2)},ms:s>=.99?'{G}: โครงงานวิทยาศาสตร์ได้รางวัลเหรียญทอง 🥇':null,imp:s>=.99})},
+ {st:['p2'],t:'🎨 ประกวดวาดภาพ',d:'หัวข้อ "ชุมชนในฝันของฉัน" ระบายสีให้อยู่ในเส้น',g:{tpl:'timing',label:'ระบาย!',icon:'🖌️'},r:s=>({ha:4,sk:{ar:Math.round(10*s+2)},ms:s>=.75?'{G}: ภาพวาดชนะประกวด ได้ติดบอร์ดหน้าโรงเรียน 🖼️':null})},
+ {st:['p2','m1'],t:'🎤 ประกวดร้องเพลง',d:'กดโน้ตให้ตรงจังหวะ',g:{tpl:'timing',label:'กดโน้ต!',icon:'🎵',rounds:5},r:s=>({ha:5,sk:{ar:Math.round(8*s+2)},st:-2,ms:s>=.8?'{G}: ได้รางวัลประกวดร้องเพลงวันแม่ 🎤':null})},
+ {st:['p2'],t:'⛺ เข้าค่ายลูกเสือ/เนตรนารี',d:'อ่านเข็มทิศ ผูกเงื่อน และหาทางกลับฐาน',g:{tpl:'quiz',pool:'scout',n:4},r:s=>({re:5,he:2,sk:{wo:Math.round(6*s+1),so:Math.round(4*s)},ms:s>=.75?'{G}: หมู่ของ {N} ได้ธงชนะเลิศในค่ายลูกเสือ ⛺':null})},
+ {st:['p2'],t:'🗳️ เลือกตั้งหัวหน้าห้อง',d:'{N} ลงสมัครหัวหน้าห้อง! เลือกวิธีหาเสียง',g:{tpl:'choice',bank:'vote'},r:s=>({re:4,sk:{so:Math.round(10*s+1)},fl:s>=.67?'leader':null,ms:s>=.67?'{G}: ได้รับเลือกเป็นหัวหน้าห้อง 🗳️':null,imp:s>=.67})},
+ {st:['p2','m1','p1'],t:'😠 เห็นเพื่อนโดนแกล้ง',d:'จะช่วยเพื่อนอย่างไรดี',g:{tpl:'choice',bank:'bully'},r:s=>({re:Math.round(8*s),sk:{so:Math.round(4*s)},sa:1,ms:s>=.99?'{G}: ยืนข้างเพื่อนที่โดนแกล้ง จนเพื่อนกลายเป็นเพื่อนสนิท 🤝':null})},
+ {st:['p2','p1'],t:'🍱 ขายของตลาดนัดโรงเรียน',d:'ห้องของ {N} เปิดร้านขายขนม ทอนเงินให้ลูกค้าให้ถูก',g:{tpl:'change'},r:s=>({sk:{ma:Math.round(6*s+1),wo:3},mo:Math.round(200*s),ha:3,ms:s>=1?'{G}: ร้านของห้องขายดีที่สุดในตลาดนัด 💰':null})},
+ {st:['p2','p1'],t:'🌾 แปลงผักโรงเรียน',d:'ช่วยเก็บผักที่สุกแล้ว ระวังหนอน!',g:{tpl:'whack',good:'🍅',bad:'🐛',label:'เก็บมะเขือเทศ 🍅 อย่าโดนหนอน 🐛'},r:s=>({sk:{wo:Math.round(8*s+1),sc:2},he:2})},
+ {st:['p2','m1'],t:'🌏 English Day',d:'ทักทายและตอบคำถามภาษาอังกฤษกับครูต่างชาติ',g:{tpl:'quiz',pool:'fl',n:4},r:s=>({sk:{fl:Math.round(10*s+1)},ha:2})},
+ {st:['p2','p1'],t:'🧹 เวรทำความสะอาด: แยกขยะ',d:'แยกขยะให้ถูกถัง',g:{tpl:'sort',bank:'trash'},r:s=>({sk:{wo:Math.round(5*s+1),so:Math.round(4*s)},re:2})},
+ {st:['p2','p1','m1','m2'],t:'📝 สอบปลายภาค',d:'ข้อสอบรวม 8 กลุ่มสาระ อ่านหนังสือมาหรือยัง?',g:{tpl:'quiz',pool:'mix',n:5},r:s=>({kn:Math.round(6*s+(P.kn>60?2:0)),st:s<.5?6:2,ha:s>=.8?5:0})},
+ {st:['p1'],t:'✖️ ท่องสูตรคูณ',d:'ครูให้ท่องสูตรคูณหน้าห้อง',g:{tpl:'quiz',pool:'ma',n:3,sec:10},r:s=>({sk:{ma:Math.round(8*s+1)}})},
+ {st:['m2'],t:'📚 ค่ายติวสอบ',d:'ทบทวนเนื้อหาก่อนสอบเข้ามหาวิทยาลัย',g:{tpl:'quiz',pool:'mix',n:5},r:s=>({kn:Math.round(8*s+2),st:4})},
+ {st:['m1','m2'],t:'⚽ แข่งกีฬาโรงเรียน',d:'ยิงจุดโทษตัดสิน!',g:{tpl:'timing',label:'ยิง!',icon:'🥅',rounds:3},r:s=>({sk:{pe:Math.round(8*s+2)},he:3,re:4,ms:s>=1?'{G}: ยิงจุดโทษลูกชัยให้ทีมโรงเรียน ⚽':null})},
+ {st:['higher'],t:'🏢 สัมภาษณ์ฝึกงาน',d:'ตอบคำถามสัมภาษณ์ให้ดี',g:{tpl:'quiz',pool:'mix',n:4},r:s=>({kn:3,sk:{th:2,fl:2},ms:s>=.75?'ได้ฝึกงานในที่ที่อยากไป 🏢':null})}
+];
+/* regular cards */
+const CARDS=[
+ // child
+ {st:['child'],t:'🏺 แก้วแตก!',d:'{N} เล่นซนจนแก้วของแม่ตกแตก',o:[{t:'ยอมรับผิด ขอโทษแม่',e:{re:4,sa:1},m:'แม่กอด แล้วชมว่ากล้ายอมรับผิด'},{t:'บอกว่าแมวทำ',e:{re:-4,st:3},m:'แม่รู้ความจริงทีหลัง เสียใจที่ {N} โกหก'}]},
+ {st:['child'],t:'🛕 ไปวัดกับยาย',d:'ยายชวนไปทำบุญตักบาตรตอนเช้า',o:[{t:'ไปกับยาย',e:{re:5,sk:{so:3},ha:2}},{t:'ขอนอนต่อ',e:{he:2,re:-1}}]},
+ {st:['child'],t:'📺 การ์ตูนอาชีพ',d:'{N} ดูการ์ตูนเรื่องหนึ่ง แล้วตาเป็นประกาย',o:[{t:'อยากเป็นหมอแบบในการ์ตูน!',e:{sk:{sc:3},ha:2}},{t:'อยากเป็นนักฟุตบอล!',e:{sk:{pe:3},ha:2}},{t:'อยากเป็นศิลปิน!',e:{sk:{ar:3},ha:2}},{t:'อยากเป็นเกษตรกรแบบคุณตา!',e:{sk:{wo:3},ha:2}}]},
+ {st:['child'],t:'🧧 ได้อั่งเปา',d:'ญาติให้อั่งเปาวันตรุษจีน 200 บาท',o:[{t:'หยอดกระปุกทั้งหมด',e:{sv:200,sa:1},m:'กระปุกหนักขึ้นแล้ว 🐷'},{t:'ซื้อขนมครึ่งหนึ่ง ออมครึ่งหนึ่ง',e:{sv:100,mo:100,ha:2}},{t:'ซื้อของเล่นทันที',e:{ha:4,mo:0}}]},
+ // p1
+ {st:['p1'],t:'📓 ลืมการบ้าน',d:'เช้านี้ {N} นึกได้ว่าลืมทำการบ้านคณิต',o:[{t:'บอกครูตามจริง ขอส่งพรุ่งนี้',e:{re:2,sa:1},m:'ครูให้โอกาส และชมว่าซื่อสัตย์'},{t:'ลอกเพื่อน',e:{kn:-2,st:3},m:'ครูจับได้ เพราะคำตอบผิดเหมือนกันเป๊ะ'}]},
+ {st:['p1','p2'],t:'😤 ทะเลาะกับเพื่อนสนิท',d:'เพื่อนสนิทแย่งดินสอแล้วทำหัก',o:[{t:'บอกความรู้สึกดี ๆ แล้วคืนดีกัน',e:{re:5,st:-2,sa:1}},{t:'งอนไม่พูดด้วยทั้งสัปดาห์',e:{re:-5,ha:-3,st:3}}]},
+ {st:['p1','p2'],t:'💵 เจอเงินตกที่สนาม',d:'{N} เจอเงิน 100 บาทตกอยู่ใต้ต้นไม้',o:[{t:'นำไปให้ครูประกาศหาเจ้าของ',e:{re:6,sa:1,ms:'เก็บเงินได้แล้วคืนเจ้าของ ได้รับคำชมหน้าเสาธง 🌟'},m:'น้อง ป.2 ร้องไห้ดีใจที่ได้เงินค่าข้าวคืน'},{t:'เก็บไว้เอง',e:{mo:100,st:4},m:'ได้เงิน แต่ใจไม่สบายเลย'}]},
+ {st:['p1'],t:'🏕️ ลูกเสือสำรอง',d:'วันนี้มีกิจกรรมลูกเสือ/เนตรนารีครั้งแรก',o:[{t:'ตั้งใจเรียนผูกเงื่อน',e:{sk:{wo:4},re:3}},{t:'แอบคุยกับเพื่อน',e:{re:3,kn:-1}}]},
+ // p2
+ {st:['p2','m1'],t:'📋 เพื่อนชวนลอกการบ้าน',d:'"เอาการบ้านมาให้ลอกหน่อย เดี๋ยวเลี้ยงขนม"',o:[{t:'ไม่ให้ลอก แต่ชวนมาทำด้วยกัน',e:{re:3,kn:2,sa:1}},{t:'ให้ลอก แลกขนม',e:{ha:2,kn:-1,re:1}}]},
+ {st:['p2','m1','m2'],t:'🏠 ที่บ้านเงินขาดมือ',d:'เดือนนี้พ่อแม่ไม่ค่อยมีเงิน ค่าขนมอาจลดลง',o:[{t:'ช่วยประหยัด และช่วยงานบ้านเพิ่ม',e:{re:6,ha:-2,sk:{wo:3},sa:1}},{t:'ขอเงินเท่าเดิม',e:{re:-4,st:2}},{t:'เอาเงินออมไปช่วยที่บ้าน',e:()=>{const g=Math.min(P.save,500);P.save-=g;return{re:8,ha:2}},m:'พ่อแม่ซึ้งใจมาก'}]},
+ {st:['p2'],t:'👏 ครูชมหน้าห้อง',d:'ครูชมว่า {N} ตั้งใจเรียนขึ้นมาก',o:[{t:'ดีใจ ตั้งใจต่อไป',e:{ha:5,kn:2}}]},
+ {st:['p2','m1'],t:'🍭 ร้านหน้าโรงเรียนลดราคา',d:'ของเล่นสุ่มลดราคาเหลือ 60 บาท',o:[{t:'ซื้อ!',e:()=>({mo:-60,ha:3}),m:'ได้ตัวซ้ำกับที่มีแล้ว 😅'},{t:'ไม่ซื้อ เก็บเงินไว้ซื้อของที่อยากได้',e:{sa:1,st:-1},m:'ใกล้ของในฝันขึ้นอีกนิด'}]},
+ {st:['p2','m1','m2'],t:'🎰 กล่องสุ่มในเกม',d:'เกมที่เล่นอยู่มีกล่องสุ่ม 99 บาท อาจได้ตัวละครหายาก',o:[{t:'เติมเงินลองเสี่ยง',e:()=>{const lucky=Math.random()<.15;return{mo:-99,ha:lucky?6:-2}},m:'กล่องสุ่มคือการพนันแบบหนึ่ง โอกาสได้ของหายากน้อยมาก'},{t:'ไม่เติม',e:{sa:1}}]},
+ // m1
+ {st:['m1','m2'],t:'🚪 เพื่อนชวนโดดเรียน',d:'"คาบบ่ายไปร้านเกมกัน ครูไม่เช็กชื่อหรอก"',o:[{t:'ไม่ไป ชวนเพื่อนกลับเข้าห้อง',e:{kn:2,re:1,sa:1}},{t:'ไปด้วย',e:{ha:4,kn:-4,re:2,st:2},m:'ครูโทรบอกผู้ปกครอง…'}]},
+ {st:['m1','m2'],t:'🎮 ติดเกม',d:'ช่วงนี้ {N} เล่นเกมถึงตีสองทุกคืน',o:[{t:'ตั้งเวลาเล่นวันละ 1 ชั่วโมง',e:{he:4,kn:2,st:-2,sa:1}},{t:'เล่นต่อ สนุกดี',e:{ha:3,he:-6,kn:-4,st:4}}]},
+ {st:['m1','m2'],t:'📸 โซเชียลทำให้รู้สึกด้อย',d:'เห็นเพื่อนโพสต์ไปเที่ยว มีของใหม่ทุกวัน {N} รู้สึกว่าชีวิตตัวเองไม่ดีพอ',o:[{t:'เตือนตัวเองว่าโซเชียลคือแค่ส่วนที่ดีที่สุดของคนอื่น แล้วพักจอ',e:{st:-4,ha:3,sa:1}},{t:'เลื่อนดูต่อทั้งคืน',e:{st:6,ha:-5,he:-2}},{t:'คุยกับเพื่อนสนิทเรื่องนี้',e:{re:4,st:-3}}]},
+ {st:['m1'],t:'🎭 เลือกชมรม',d:'ปีนี้ต้องเลือกชมรม 1 ชมรม',o:[{t:'ชมรมหุ่นยนต์',e:{sk:{sc:5,ma:3}}},{t:'ชมรมดนตรีไทย',e:{sk:{ar:6}}},{t:'ชมรมฟุตบอล',e:{sk:{pe:6},he:2}},{t:'ชมรมภาษาอังกฤษ',e:{sk:{fl:6}}},{t:'ชมรมจิตอาสา',e:{sk:{so:5},re:3}}]},
+ {st:['m1','m2'],t:'💨 เพื่อนชวนสูบบุหรี่ไฟฟ้า',d:'"ลองสิ กลิ่นผลไม้ ไม่อันตรายหรอก"',o:[{t:'ปฏิเสธชัดเจน',e:{he:2,sa:1},m:'บุหรี่ไฟฟ้ามีนิโคตินที่ทำให้เสพติดและทำร้ายปอด'},{t:'ลองดูนิดเดียว',e:{he:-8,st:3,mo:-200},m:'เริ่มติดแล้ว และผิดกฎหมายสำหรับเยาวชน'}]},
+ {st:['m1','m2','higher'],t:'💸 เพื่อนขอยืมเงิน',d:'เพื่อนขอยืม 300 บาท บอกว่าจะคืนสัปดาห์หน้า',o:[{t:'ให้ยืม',e:()=>{const back=Math.random()<.6;return back?{re:3}:{mo:-300,re:-2}},m:'ให้ยืมเท่าที่เสียได้ และตกลงวันคืนให้ชัด'},{t:'ปฏิเสธอย่างสุภาพ',e:{re:-1}}]},
+ {st:['m1','m2'],t:'📱 อยากได้มือถือรุ่นใหม่ตามเพื่อน',d:'เพื่อนทั้งกลุ่มมีมือถือรุ่นใหม่ ราคา 25,000 บาท',o:[{t:'ใช้เครื่องเดิมต่อ ยังใช้ได้ดี',e:{sa:1,st:-1}},{t:'ขอให้พ่อแม่ผ่อนให้',e:{ha:6,re:-5},m:'พ่อแม่ต้องทำงานหนักขึ้นเพื่อผ่อน'},{t:'ตั้งเป้าออมเอง',e:{sa:1,ha:1}}]},
+ {st:['m1','m2','higher'],t:'💬 คนแปลกหน้าในแชต',d:'คนที่ไม่รู้จักทักมาชมว่าน่ารัก แล้วขอรูปส่วนตัว',o:[{t:'ไม่ส่ง บล็อก และบอกผู้ใหญ่ที่ไว้ใจ',e:{sa:1,st:-1},m:'ถูกต้อง! ห้ามส่งรูปส่วนตัวให้ใคร โดยเฉพาะคนแปลกหน้า'},{t:'คุยต่อ แต่ไม่ส่งรูป',e:{st:4},m:'อันตราย คนแปลกหน้าอาจหลอกลวง ควรบล็อกและบอกผู้ใหญ่'}]},
+ // m2
+ {st:['m2'],t:'👨‍👩‍👧 พ่อแม่คาดหวัง',d:'พ่อแม่อยากให้ {N} เรียนหมอ แต่ {N} อาจมีความฝันอื่น',o:[{t:'คุยกับพ่อแม่ตรง ๆ เรื่องความฝันของตัวเอง',e:{re:4,st:-3,sa:1},m:'พ่อแม่รับฟัง และบอกว่าขอแค่ลูกมีความสุข'},{t:'เก็บไว้ ทำตามที่พ่อแม่บอก',e:{st:6,ha:-3}},{t:'ทะเลาะกัน',e:{re:-6,st:5}}]},
+ {st:['m2'],t:'🏛️ สมัครสภานักเรียน',d:'เพื่อนเชียร์ให้ {N} ลงสมัครประธานนักเรียน',o:[{t:'ลงสมัคร!',go:async()=>{const s=await play({tpl:'choice',bank:'vote'},'หาเสียงประธานนักเรียน');const win=s>=.67;const ch=apply({sk:{so:Math.round(8*s)},re:win?6:1,ms:win?'{G}: ได้เป็นประธานนักเรียน 🏛️':null,imp:win});return{m:win?'ชนะการเลือกตั้ง!':'แพ้ไปนิดเดียว แต่ได้ประสบการณ์',ch};}},{t:'ช่วยเพื่อนหาเสียงแทน',e:{re:4,sk:{so:3}}}]},
+ {st:['m2'],t:'📁 ยื่นพอร์ตโฟลิโอ',d:'ต้องรวบรวมผลงานเพื่อยื่นเข้ามหาวิทยาลัย',o:[{t:'รวบรวมผลงานจริงอย่างตั้งใจ',e:{kn:3,st:3,sa:1}},{t:'จ้างคนทำพอร์ตให้',e:{mo:-2000,st:-1},m:'กรรมการถามเรื่องผลงาน แต่ตอบไม่ได้…'}]},
+ // higher
+ {st:['higher'],t:'🏠 อยู่หอครั้งแรก',d:'ต้องจัดการเงินค่ากินอยู่เองทั้งเดือน',o:[{t:'ทำบัญชีรายรับรายจ่าย',e:{sk:{ma:3,wo:2},st:-2,sa:1}},{t:'ใช้ไปเรื่อย ๆ',e:{mo:-1500,st:4},m:'ปลายเดือนต้องกินมาม่าทุกมื้อ 🍜'}]},
+ {st:['higher'],cond:()=>!P.seen.tuition,t:'🎓 กู้ กยศ. หรือหาทุน',d:'ค่าเทอมสูง ต้องตัดสินใจ',o:[{t:'กู้ กยศ. และตั้งใจจะใช้คืน',e:{mo:15000,fl:'loan'},m:'ได้เรียนต่อ แต่ต้องใช้คืนตอนทำงาน'},{t:'สอบชิงทุน',go:async()=>{const s=await play({tpl:'quiz',pool:'mix',n:4},'สอบชิงทุนการศึกษา');const ok=s>=.75;return{m:ok?'ได้ทุนเรียนฟรี! 🎉':'ไม่ได้ทุน ต้องทำงานพิเศษเพิ่ม',ch:apply(ok?{mo:20000,ms:'ได้ทุนการศึกษาเรียนฟรี 🎓',imp:true}:{st:3})};}},{t:'ทำงานพิเศษส่งตัวเอง',e:{mo:8000,st:6,he:-2,sk:{wo:3}}}]},
+ {st:['higher'],t:'🏕️ ค่ายอาสา',d:'ชมรมชวนไปสร้างห้องสมุดให้โรงเรียนบนดอย',o:[{t:'ไปด้วย',e:{re:6,ha:6,sk:{so:4,wo:3},ms:'ไปค่ายอาสาสร้างห้องสมุดให้น้อง ๆ บนดอย 📚'}},{t:'อยู่อ่านหนังสือ',e:{kn:3}}]},
+ {st:['higher','work'],t:'🤑 ชวนลงทุนรวยเร็ว',d:'รุ่นพี่ชวนลงทุน "ได้กำไร 30% ทุกเดือน แค่หาสมาชิกเพิ่ม"',o:[{t:'ไม่ลงทุน ผลตอบแทนสูงเกินจริงคือสัญญาณแชร์ลูกโซ่',e:{sa:1},m:'ฉลาดมาก! อีกไม่นานรุ่นพี่ก็โดนโกง'},{t:'ลงทุน 10,000 บาท',e:()=>({mo:-10000,st:8,ha:-4}),m:'เงินหายหมด เป็นแชร์ลูกโซ่ 😢 บทเรียนราคาแพง'}]},
+ // work
+ {st:['work','adult'],t:'🎁 ได้โบนัส!',d:'บริษัทให้โบนัสเพราะทำงานดี',o:[{t:'ออมทั้งหมด',e:()=>({sv:Math.round(salary()*.15)}),m:'เงินออมงอกเงย'},{t:'ออมครึ่ง ใช้ครึ่ง',e:()=>({sv:Math.round(salary()*.075),mo:Math.round(salary()*.075),ha:4})},{t:'ใช้ฉลองทั้งหมด',e:()=>({mo:Math.round(salary()*.15),ha:6})}]},
+ {st:['work','adult'],t:'😩 งานหนักจนหมดไฟ',d:'ช่วงนี้ทำงานหนักมาก กลับบ้านก็ยังคิดเรื่องงาน',o:[{t:'ลาพักร้อน ไปเที่ยวกับคนที่รัก',e:{st:-12,ha:6,re:3,mo:-8000}},{t:'คุยกับหัวหน้าขอปรับงาน',e:{st:-8,sa:1}},{t:'ฝืนทำต่อ',e:{st:10,he:-5,_p:.1}}]},
+ {st:['work','adult'],t:'🌊 น้ำท่วมชุมชน',d:'ฝนตกหนัก น้ำท่วมบ้านหลายหลังในชุมชน',o:[{t:'ไปช่วยขนของ แจกอาหาร',e:{re:8,he:-2,sk:{so:3},ms:'ช่วยชาวบ้านช่วงน้ำท่วมใหญ่ 🌊'}},{t:'บริจาคเงิน',e:{re:4,mo:-3000}},{t:'อยู่บ้าน',e:{}}]},
+ {st:['work','adult'],t:'🤒 พ่อแม่ป่วย',d:'คุณแม่ต้องนอนโรงพยาบาล',o:[{t:'ลางานไปดูแล',e:{re:8,st:4,_p:-.05}},{t:'จ่ายค่ารักษาและจ้างคนดูแล',e:()=>({mo:-30000,re:3,st:2})},{t:'ให้พี่น้องดูแล',e:{re:-5}}]},
+ {st:['work'],t:'💳 บัตรเครดิต',d:'ธนาคารเสนอบัตรเครดิตวงเงิน 100,000 บาท',o:[{t:'ใช้เท่าที่จ่ายคืนได้ทุกเดือน',e:{sa:1}},{t:'รูดซื้อของที่อยากได้เต็มวงเงิน',e:()=>{P.debt+=100000;return{ha:6}},m:'ดอกเบี้ยบัตรเครดิตสูงมาก หนี้จะงอกทุกปี!'}]},
+ {st:['work','adult'],t:'📈 ลงทุนระยะยาว',d:'เพื่อนแนะนำกองทุนรวม ลงทุนต่อเนื่องระยะยาว',o:[{t:'ลงทุน 10% ของเงินออม',e:()=>{const x=Math.round(P.save*.1);const g=Math.round(x*(Math.random()<.75?R(5,25):-R(5,15))/100);P.save+=g;return{}},m:'การลงทุนมีความเสี่ยง ควรศึกษาก่อน และกระจายความเสี่ยง'},{t:'ยังไม่ลงทุน เก็บเงินฉุกเฉินก่อน',e:{sa:1}}]},
+ {st:['adult'],t:'🩺 ตรวจสุขภาพประจำปี',d:'หมอบอกว่าความดันเริ่มสูง',o:[{t:'ออกกำลังกาย ลดเค็ม ลดหวาน',e:{he:8,ha:-1,sa:1}},{t:'ช่างมัน',e:{he:-8}}]},
+ {st:['adult'],t:'🎒 ลูกเข้าโรงเรียน',d:'ลูกของ {N} ถึงวัยเข้าเรียนแล้ว',cond:()=>P.kids>0,o:[{t:'สอนลูกตามที่ตัวเองเคยเรียนรู้',e:{re:6,ha:5,mo:-20000}},{t:'ส่งเรียนพิเศษทุกวิชา',e:{mo:-60000,st:4}}]},
+ // retire
+ {st:['retire'],t:'🎣 ตกปลากับหลาน',d:'หลานชวนไปตกปลาที่ริมคลอง',o:[{t:'ไปด้วยกัน',go:async()=>{const s=await play({tpl:'timing',label:'ดึงเบ็ด!',icon:'🐟',rounds:3},'ตกปลากับหลาน');return{ch:apply({ha:6+Math.round(6*s),re:5}),m:s>=.67?'ได้ปลาตัวใหญ่! หลานดีใจมาก 🐟':'ปลาหลุดไป แต่หัวเราะกันทั้งวัน'};}},{t:'เล่านิทานให้หลานฟังแทน',e:{re:5,ha:4}}]},
+ {st:['retire'],t:'🕯️ เพื่อนเก่าจากไป',d:'เพื่อนสนิทตั้งแต่สมัยเรียนจากไปอย่างสงบ',o:[{t:'ไปร่วมงาน แล้วระลึกถึงความทรงจำดี ๆ',e:{ha:-4,re:4,st:2,sa:1},m:'ความเศร้าเป็นเรื่องธรรมชาติ การได้พูดถึงความทรงจำช่วยให้ใจเบาลง'},{t:'คุยกับลูกหลานถึงความรู้สึก',e:{ha:-2,re:5,st:-2,sa:1}}]},
+ {st:['retire'],t:'🧑‍🏫 สอนเด็กในชุมชน',d:'โรงเรียนชวนมาเล่าประสบการณ์อาชีพให้เด็ก ป.5 ฟัง',o:[{t:'ไปเล่าด้วยความยินดี',e:{ha:8,re:6,ms:'กลับไปเล่าเรื่องอาชีพให้น้อง ๆ ป.5 ฟังที่โรงเรียนเก่า 🧑‍🏫'}},{t:'ปฏิเสธ',e:{}}]}
+];
+/* romance chain (teen) */
+const ROM_NAMES=['ฟ้า','ภูมิ','มายด์','ต้นน้ำ','ปาล์ม','เจได','ขิม','นภ','ใบเตย','กันต์'];
+function romanceCard(){const r=P.rom;
+ if(r.s===0){r.who=pick(ROM_NAMES);return{t:'💓 แอบชอบ',tag:'ความรักวัยรุ่น',d:`ช่วงนี้ {N} ใจเต้นทุกครั้งที่เจอ <b>${r.who}</b> เพื่อนต่างห้อง`,o:[{t:'เก็บไว้ในใจก่อน โฟกัสการเรียน',e:{kn:1,st:1},m:'ความรู้สึกแบบนี้เป็นเรื่องปกติของวัยรุ่น ไม่ต้องรีบก็ได้',go:async()=>{r.cool=4;return null;}},{t:'เข้าไปทำความรู้จักแบบเพื่อน',e:{re:3,ha:4},go:async()=>{r.s=1;return null;}},{t:'ปรึกษาเพื่อนสนิท',e:{re:4,ha:2},go:async()=>{r.s=1;return null;}}]};}
+ if(r.s===1)return{t:'💌 บอกความรู้สึก?',tag:'ความรักวัยรุ่น',d:`{N} กับ ${r.who} สนิทกันมากขึ้น จะบอกความรู้สึกดีไหม`,o:[{t:'บอกตรง ๆ อย่างสุภาพ',go:async()=>{const yes=Math.random()<.55;if(yes){r.s=2;r.together=true;return{m:`💚 ${r.who} บอกว่ารู้สึกเหมือนกัน! ได้เป็นแฟนกันแล้ว`,ch:apply({ha:10,re:4,ms:`อายุ ${P.age}: มีแฟนคนแรกชื่อ ${r.who} 💚`})};}r.s=4;r.rej=true;return{m:`💔 ${r.who} ขอเป็นเพื่อนกันเหมือนเดิม<br><br>การถูกปฏิเสธเจ็บ แต่คำว่า "ไม่" ต้องเคารพ ไม่ตื๊อ ไม่โกรธแค้น`,ch:apply({ha:-8,st:6})};}},{t:'ยังไม่พร้อม เป็นเพื่อนกันต่อไป',e:{re:3},go:async()=>{r.s=0;r.cool=5;return null;}}]};
+ if(r.s===2)return{t:'⏰ แบ่งเวลา',tag:'ความรักวัยรุ่น',d:`${r.who} อยากเจอ {N} ทุกวันหลังเลิกเรียน แต่ใกล้สอบแล้ว`,o:[{t:'ชวนติวหนังสือด้วยกัน',e:{kn:3,ha:4,re:2,sa:1},m:'ความรักที่ดีช่วยให้ทั้งคู่เก่งขึ้น',go:async()=>{r.s=3;return null;}},{t:'ไปเที่ยวทุกวัน ไม่อ่านหนังสือ',e:{ha:5,kn:-5,st:3},go:async()=>{r.s=3;return null;}},{t:'บอกพ่อแม่ให้รู้ว่ามีแฟน',e:{re:4,st:-2},m:'พ่อแม่ขอบคุณที่ไว้ใจ และขอให้แบ่งเวลาให้ดี',go:async()=>{r.s=3;return null;}}]};
+ if(r.s===3)return{t:'🚩 ความหึงหวง',tag:'ความรักวัยรุ่น',d:`${r.who} ขอดูมือถือ {N} ทุกวัน และไม่ให้คุยกับเพื่อนคนอื่น`,o:[{t:'คุยกันตรง ๆ ว่าไม่สบายใจ ความรักต้องเคารพกัน',go:async()=>{const ok=Math.random()<.6;if(ok){r.s=6;return{m:`${r.who} เข้าใจ และขอโทษ ทั้งคู่ตกลงกันได้ 💚`,ch:apply({re:4,st:-3,sa:2})};}r.s=4;return{m:`${r.who} ไม่ยอมเปลี่ยน จึงตัดสินใจเลิกกัน`,ch:apply({ha:-8,st:6,sa:1})};}},{t:'ยอมทำตามทุกอย่าง',e:{ha:-6,st:8,re:-4},m:'🚩 หึงเกินไป ควบคุม ตัดขาดจากเพื่อน คือสัญญาณเตือนของความรักที่ไม่ดี',go:async()=>{r.s=4;return null;}},{t:'ขอเลิก เพราะไม่ใช่ความรักที่ดี',e:{ha:-4,st:3,sa:2},go:async()=>{r.s=4;return null;}}]};
+ if(r.s===4){r.together=false;return{t:'💔 ผิดหวัง',tag:'ความรักวัยรุ่น',d:'{N} เสียใจ นอนไม่หลับ ไม่อยากทำอะไร จะรับมืออย่างไรดี',o:[{t:'ระบายกับเพื่อนสนิท',e:{st:-8,ha:5,re:3},go:async()=>{r.s=5;return null;}},{t:'คุยกับครูแนะแนวหรือพ่อแม่',e:{st:-10,ha:4,re:3,sa:2},m:'การขอความช่วยเหลือคือความเข้มแข็ง ไม่ใช่ความอ่อนแอ',go:async()=>{r.s=5;return null;}},{t:'ออกกำลังกาย ทำสิ่งที่ชอบ',e:{st:-8,he:3,ha:4},go:async()=>{r.s=5;return null;}},{t:'โพสต์ประชดในโซเชียล',e:{re:-6,st:5},m:'โพสต์แล้วรู้สึกแย่กว่าเดิม และลบไม่ทัน',go:async()=>{r.s=5;return null;}},{t:'เก็บตัวคนเดียว',e:{st:10,kn:-3,ha:-4},go:async()=>{r.s=5;return null;}}]};}
+ if(r.s===5)return{t:'🌱 เติบโต',tag:'ความรักวัยรุ่น',d:'เวลาผ่านไป ความเศร้าค่อย ๆ จางลง {N} เข้าใจตัวเองมากขึ้น',o:[{t:'พร้อมเริ่มต้นใหม่',e:{ha:6,st:-4,sa:2},m:'ทุกความผิดหวังทำให้เราเติบโต',go:async()=>{r.s=0;r.cool=4;return null;}}]};
+ if(r.s===6)return{t:'💞 ความรักที่ดี',tag:'ความรักวัยรุ่น',d:`{N} กับ ${r.who} ยังคบกันดี ให้กำลังใจกันเรื่องเรียนและความฝัน`,o:[{t:'ตั้งใจไปสู่ความฝันด้วยกัน',e:{ha:5,re:3,kn:2},go:async()=>{r.cool=6;return null;}}]};
+ return null;}
+/* family/relationship cards in work stage */
+function familyCard(){
+ if(!P.married&&P.age>=26&&P.age<=44&&!P.seen.mar){P.seen.mar=1;const who=P.rom.together?P.rom.who:pick(ROM_NAMES.filter(n=>n!==P.rom.who));
+  return{t:'💍 คนพิเศษ',tag:'ครอบครัว',d:P.rom.together?`{N} กับ ${who} คบกันมาตั้งแต่สมัยเรียน ถึงเวลาตัดสินใจเรื่องอนาคต`:`{N} ได้รู้จัก <b>${who}</b> จากงานจิตอาสา ทั้งคู่เข้ากันได้ดี`,o:[{t:'แต่งงานกัน',e:()=>{P.married=true;P.spouse=who;return{ha:10,re:8,mo:-80000,ms:`อายุ ${P.age}: แต่งงานกับ ${who} 💍`,imp:true}}},{t:'คบกันไปก่อน ยังไม่แต่ง',e:{ha:3}},{t:'ขออยู่เป็นโสด ใช้ชีวิตตามฝัน',e:{ha:2,st:-2},m:'ชีวิตโสดก็มีความสุขได้'}]};}
+ if(P.married&&P.kids<2&&P.age<=42&&!P.seen['kid'+P.kids]&&Math.random()<.6){P.seen['kid'+P.kids]=1;
+  return{t:'👶 มีลูกไหม?',tag:'ครอบครัว',d:'{N} และคู่ชีวิตคุยกันเรื่องการมีลูก ลูกนำความสุข แต่ค่าใช้จ่ายก็เพิ่มขึ้น',o:[{t:'มีลูก',e:()=>{P.kids++;return{ha:10,re:6,st:3,ms:`อายุ ${P.age}: มีลูกคนที่ ${P.kids} 👶`,imp:P.kids===1}}},{t:'ยังไม่พร้อม',e:{}}]};}
+ return null;}
+
+/* ================= TURN FLOW ================= */
+function salary(){const c=careerById(P.career);if(!c)return 0;return c.sal*(1+.18*P.lv)*(P.edu==='m3'?.8:1);}
+function startTurn(){P.anim=null;P.tokens=3;P.acted=[];P.turn++;
+ // income & expenses
+ const ph=P.phase;let msg='';
+ if(ph==='child'){const m=R(50,150);P.wallet+=m;msg=`ได้เงินจากญาติ ${fmt(m)} บาท`;}
+ else if(ph==='school'||ph==='higher'){const fee=schFee();const pk=Math.round(P.fam.pocket*(ph==='higher'?3:P.grade>6?1.5:1)*TM()*(1-fee));const need=Math.round(pk*.55);const left=pk-need;const a=Math.round(left*P.auto/100);P.wallet+=left-a;P.save+=a;
+  msg=`💵 ค่าขนม${PRIM()?'ช่วงนี้ (3 ปี)':TM()>1?`ช่วงนี้ (${TM()} เทอม)`:'เทอมนี้'} ${fmt(pk)} บาท${fee?' (ลดลงเพราะครอบครัวจ่ายค่าเทอม)':''} · จ่ายของจำเป็น (อาหาร ค่ารถ อุปกรณ์เรียน) ${fmt(need)} · ออมอัตโนมัติ ${fmt(a)} · เหลือใช้ ${fmt(left-a)}`;}
+ else if(ph==='work'||ph==='adult'){const y=yearsPerTurn();const inc=salary()*y;const send=P.fam.send*y;const cost=(80000+.33*salary()+P.kids*50000)*y+send;const net=inc-cost;let kys=0;if(P.kys>0){kys=Math.min(P.kys,20000*y);P.kys-=kys;}const a=net>0?Math.round(net*P.auto/100):0;P.wallet+=net-a-kys;P.save+=a;if(send)msg+=`👪 ส่งเงินช่วยพ่อแม่ ${fmt(send)} · `;if(kys)msg+=`🎓 ผ่อน กยศ. ${fmt(kys)}${P.kys<=0?' (ครบแล้ว!)':''} · `;
+  if(P.seen.loan&&!P.seen.loanpaid){P.wallet-=15000;P.seen.loanpaid=1;msg+='ใช้หนี้ กยศ. ครบแล้ว · ';}
+  msg+=`💼 รายได้ ${fmt(inc)} · ค่าครองชีพ ${fmt(cost)} · ออมอัตโนมัติ ${fmt(a)} · เหลือ ${fmt(net-a)} บาท (${y} ปี)`;}
+ else{const y=yearsPerTurn();const pension=careerById(P.career)?.pub?salary()*.4*y:0;const cost=60000*y;P.wallet+=pension-cost;msg=`🌅 ${pension?'บำนาญ '+fmt(pension)+' · ':''}ค่าใช้จ่าย ${fmt(cost)} บาท (${y} ปี)`;}
+ if(P.wallet<0){const need=-P.wallet;const take=Math.min(need,P.save);P.save-=take;P.wallet+=take;if(P.wallet<0){P.debt+=-P.wallet;P.wallet=0;}}
+ if(P.debt>0&&P.fs>=3&&!P.seen.bail&&!kidMoney()){P.seen.bail=1;msg+=` · 👪 ${P.fam.n}ช่วยใช้หนี้ ${fmt(P.debt)} บาทให้ (ครั้งเดียว)`;P.debt=0;}
+ if(P.debt>0){P.debt=Math.round(P.debt*1.12);const pay=Math.min(P.debt,P.wallet);P.debt-=pay;P.wallet-=pay;apply({st:4});msg+=` · 💳 ดอกเบี้ยหนี้ทำให้เครียด`;}
+ if(P.bank&&P.save>0){const i=Math.round(P.save*(.02*Math.max(.5,yearsPerTurn())));P.save+=i;msg+=` · 🏦 ดอกเบี้ยเงินออม +${fmt(i)}`;}
+ if(ph==='school'||ph==='higher'){const m=TM();const o={};SK.forEach(s=>o[s]=.8*m);apply({sk:o,kn:1*m});for(let i=0;i<(SEC()?m:1);i++)schPer();}
+ if(ph==='higher'&&P.selfPay)apply({st:2,sk:{wo:.5}});
+ if(ph==='adult')apply({he:-2});if(ph==='retire')apply({he:-4});ownTick();
+ log(`<b>— ${turnLbl()} —</b> ${msg}`);
+ render();const ss0=subStage();if(P.lastSS!==ss0){P.lastSS=ss0;stagePop(ss0);}}
+async function endTurn(){
+ const ss=subStage();
+ // events queue
+ const q=[];
+ q.push(...scheduled());
+ if(SEC()){const mg=pickMG(ss);if(mg)q.push({mg});const c0=pickCard(ss);if(c0)q.push({c:c0});}
+ else if(PRIM()){for(let i=0;i<2;i++){const mg=pickMG(ss);if(mg)q.push({mg});}const c0=pickCard(ss);if(c0)q.push({c:c0});}
+ else if(ss==='p2'){const mg=pickMG('p2');if(mg)q.push({mg});}
+ else if(['p1','m1','m2','higher'].includes(ss)&&Math.random()<.5){const mg=pickMG(ss);if(mg)q.push({mg});}
+ if(P.phase==='work'||P.phase==='adult'){q.push({job:true});if(Math.random()<.6){const cc=careerCard();if(cc)q.push({c:cc});}}
+ if((P.phase==='child'||P.phase==='school')&&Math.random()<(PRIM()||P.phase==='child'?.4:.12)){const fe=famEcoCard();if(fe)q.push({c:fe});}
+ let romDone=false;
+ if(['m1','m2','higher'].includes(ss)&&P.age>=13){if(P.rom.cool>0)P.rom.cool--;else if(Math.random()<(SEC()?.8:.45)){const rc=romanceCard();if(rc){q.push({c:rc});romDone=true;}}}
+ if(P.phase==='work'||P.phase==='adult'){const fc=familyCard();if(fc)q.push({c:fc});}
+ if(!romDone){const c=pickCard(ss);if(c)q.push({c});}
+ if(P.phase==='retire'&&Math.random()<.6){const c=pickCard(ss);if(c)q.push({c});}
+ if((P.phase==='work'||P.phase==='adult')&&!P.mayor&&!P.mayorTried&&P.age>=35&&P.re>=70&&P.sk.so>=45)q.push({mayor:true});
+ for(const it of q){ if(it.c)await card(it.c); else if(it.mg)await runMG(it.mg); else if(it.job)await jobGame(); else if(it.mayor)await mayorRun(); else if(it.fn)await it.fn(); }
+ // stress & health checks
+ P.hs+=P.he;P.ss+=P.st;P.n++;
+ if(P.st>=75){P.stHigh++;if(P.stHigh>=1&&!P.seen['stw'+P.turn])await stressWarn();}else P.stHigh=0;
+ if(P.he<25)await card({t:'🤒 ป่วย',d:'ร่างกายของ {N} อ่อนแอจนป่วย ต้องพักหลายวัน',o:[{t:'พักผ่อน กินอาหารดี ไปหาหมอ',e:{he:12,st:-4,kn:-2,mo:-(kidMoney()?200:5000)}}]});
+ const press={child:0,school:4,higher:5,work:5,adult:4,retire:0}[P.phase];P.st=clamp(P.st+press-2);P.ha=P.ha+(50-P.ha)*.12;P.re=clamp(P.re-2);P.kn=clamp(P.kn-(P.phase==='work'||P.phase==='adult'||P.phase==='retire'?1.5:0));
+ await advance();}
+function pickCard(ss){const pool=CARDS.filter(c=>c.st.includes(ss)&&!P.seen['c'+CARDS.indexOf(c)]&&(!c.cond||c.cond()));if(!pool.length)return null;const c=pick(pool);P.seen['c'+CARDS.indexOf(c)]=1;return c;}
+function pickMG(ss){const pool=MG_EVENTS.filter(m=>m.st.includes(ss));const fresh=pool.filter(m=>!P.seen['m'+MG_EVENTS.indexOf(m)]);const m=pick(fresh.length?fresh:pool);if(!m)return null;P.seen['m'+MG_EVENTS.indexOf(m)]=1;return m;}
+async function runMG(m){await card({t:m.t,tag:'🎮 เหตุการณ์ + มินิเกม',d:m.d,o:[{t:'เล่นเลย!',go:async()=>{const s=await play(m.g,m.t);const e=m.r(s);if(e.ms)e.ms=e.ms.replace('{G}',gradeLbl(P.grade)||('อายุ '+P.age));return{ch:apply(e),m:s>=.8?'เยี่ยมมาก! 🌟':s>=.5?'ทำได้ดี 👍':'ไม่เป็นไร ได้ประสบการณ์ 💪'};}}]});}
+async function jobGame(){const c=careerById(P.career);if(!c)return;
+ await card({t:`${c.e} งานของ${c.n}`,tag:'🎮 มินิเกมอาชีพ',d:`วันทำงานของ {N} มาถึงแล้ว (ตำแหน่ง: ${ladder(c.id)[P.lv]})`,o:[{t:'เริ่มงาน!',go:async()=>{const s=await play(c.g2&&Math.random()<.5?c.g2:c.g,`${c.e} ${c.n}`);P.perf+=s;let m='';
+  const L=ladder(c.id);if(P.perf>=1.1&&P.lv<L.length-1){setTimeout(()=>sfx('promo'),400);P.lv++;P.perf=0;m=`🎉 เลื่อนตำแหน่งเป็น <b>${L[P.lv]}</b>! เงินเดือนเพิ่มขึ้น`;if(P.lv>=3)addMs(`อายุ ${P.age}: ได้เป็น${L[P.lv]} ${c.e}`,P.lv===L.length-1);}else m=s>=.67?'ทำงานได้ดีมาก':'วันนี้งานยากหน่อย';
+  return{m,ch:apply({sk:{[c.s]:Math.round(4*s)},ha:s>=.67?3:-1,st:s<.5?4:1})};}}]});}
+async function mayorRun(){P.mayorTried=true;await card({t:'🏛️ ชาวบ้านชวนลงสมัครนายกเทศมนตรี',tag:'เส้นทางผู้นำ',d:'คนในชุมชนไว้ใจ {N} มาก อยากให้ลงสมัครนายกเทศมนตรี',o:[{t:'ลงสมัคร!',go:async()=>{const s=await play({tpl:'choice',bank:'mayor'},'หาเสียงนายกเทศมนตรี');const win=s>=.67&&P.re>=65;if(win){P.mayor=true;P.career='mayor';P.lv=0;P.perf=0;addMs(`อายุ ${P.age}: ได้รับเลือกเป็นนายกเทศมนตรี 🏛️`,true);return{m:'🎉 ชนะการเลือกตั้ง! {N} เป็นนายกเทศมนตรีแล้ว',ch:apply({ha:10,re:6})};}return{m:'แพ้การเลือกตั้ง แต่ได้เรียนรู้และชาวบ้านยังรักเหมือนเดิม',ch:apply({st:5,sa:1})};}},{t:'ไม่ลง ขอช่วยชุมชนแบบนี้ต่อไป',e:{re:2}}]});}
+async function stressWarn(){P.seen['stw'+P.turn]=1;
+ await card({t:'⚠️ สัญญาณเตือน: เครียดมากเกินไป',tag:'สุขภาพใจ',d:'ช่วงนี้ {N} นอนไม่หลับ เบื่ออาหาร ไม่อยากทำอะไร และไม่อยากเจอใคร<br><span class="small muted">ความเครียดสูงนาน ๆ ส่งผลต่อสุขภาพกาย ใจ และการเรียน</span>',o:[
+  {t:'😴 พักผ่อน ลดงาน นอนให้พอ',e:{st:-15,he:3}},{t:'👫 คุยกับเพื่อนหรือคนในครอบครัว',e:{st:-18,re:4}},
+  {t:kidMoney()&&P.phase!=='higher'?'🧑‍🏫 ขอคุยกับครูแนะแนว':'🩺 ปรึกษาจิตแพทย์/นักจิตวิทยา',e:{st:-25,ha:5,sa:2},m:'การขอความช่วยเหลือคือความเข้มแข็ง 💚 ถ้าเธอเองรู้สึกแบบนี้ในชีวิตจริง คุยกับครูหรือโทรสายด่วนสุขภาพจิต 1323 ได้ฟรี 24 ชั่วโมง'},
+  {t:'🤐 เก็บไว้คนเดียว',e:{st:5,ha:-6,he:-3},m:'การเก็บไว้คนเดียวทำให้หนักขึ้น ลองบอกใครสักคนนะ'}]});}
+
+/* scheduled events */
+function scheduled(){const L=[];const ph=P.phase;
+ if(ph==='higher'&&!P.seen.tuition)L.push({fn:tuitionCard});
+ if(ph==='adult'&&P.age>=49&&P.fam.inh&&!P.seen.inh){P.seen.inh=1;const v=P.fam.inh;L.push({c:{t:'🏡 พ่อแม่แบ่งมรดก',tag:'🏠 ฐานะครอบครัว',d:`พ่อแม่อายุมากแล้ว แบ่งทรัพย์สินให้ลูก ๆ ส่วนของ {N} ประมาณ ${fmt(v)} บาท`,o:[{t:'เก็บออมและลงทุนอย่างระมัดระวัง',e:()=>{P.save+=v;return{sa:2,ha:4}}},{t:'ซื้อของที่อยากได้ ใช้ให้สนุก',e:()=>{P.wallet+=v;return{ha:8}}},{t:'แบ่งส่วนหนึ่งช่วยการศึกษาเด็กในชุมชน',e:()=>{P.save+=Math.round(v*.8);return{re:10,ha:6,ms:'อายุ '+P.age+': ตั้งทุนการศึกษาให้เด็กในชุมชน 🎓',imp:true}}}]}});}
+ if(ph==='child'&&P.age===6)L.push({c:{t:'🏫 วันแรกที่โรงเรียน',d:'{N} ใส่ชุดนักเรียนครั้งแรก ตื่นเต้นมาก!',o:[{t:'ทักเพื่อนที่นั่งข้าง ๆ',e:{re:6,ha:4,ms:'ป.1: ได้เพื่อนสนิทคนแรกในวันแรกที่โรงเรียน'}},{t:'ร้องไห้หาแม่',e:{st:3,re:1},m:'ไม่เป็นไร เด็กหลายคนก็ร้องไห้ ครูปลอบจนหายกลัว'},{t:'ตั้งใจฟังครู',e:{kn:3,sk:{th:2}}}]}});
+ if(ph==='school'&&P.grade===6&&P.term===2)L.push({fn:entranceM1});
+ if(ph==='school'&&P.grade===9&&P.term===2)L.push({fn:chooseTrack});
+ if(ph==='school'&&P.grade===7&&P.term===1&&!P.bank)L.push({c:{t:'🏦 เปิดบัญชีออมทรัพย์',d:'ขึ้น ม.1 แล้ว! {N} เปิดบัญชีธนาคารได้ เงินออมจะได้ดอกเบี้ยทุกเทอม',o:[{t:'ย้ายเงินจากกระปุกไปธนาคาร',e:()=>{P.bank=true;return{sa:1,ms:'ม.1: เปิดบัญชีออมทรัพย์ครั้งแรก 🏦'}},m:'ดอกเบี้ยทำให้เงินออมโตขึ้นเอง'}]}});
+ return L;}
+async function entranceM1(){await card({t:'🎓 บอสใหญ่ประถม: สอบเข้า ม.1',tag:'🎮 มินิเกม',d:'ข้อสอบรวมทุกวิชาแบบจับเวลา ความรู้ที่สะสมมาจะช่วยได้!',o:[{t:'สู้!',go:async()=>{const s=await play({tpl:'quiz',pool:'mix',n:8,sec:12},'สอบเข้า ม.1');const sc=s*.7+(P.kn/100)*.3;P.m1=sc;
+  return{m:`คะแนนสอบเข้า ม.1 ของ {N}: <b>${Math.round(sc*100)}</b> คะแนน ${sc>=.8?'🌟 ยอดเยี่ยม!':sc>=.6?'👍 ดีมาก':'💪 ไม่เป็นไร ยังมีโรงเรียนดี ๆ ให้เลือกอีกเยอะ'}`,ch:apply({kn:2})};}}]});await chooseSchool();}
+async function chooseTrack(){const dc=careerById(P.dreamCareer);
+ const dreamBox=`<div class="dream">💭 อาชีพในฝันของ {N}${dc?`: ${dc.e} ${dc.n}${dc.tr?' ต้องเรียน'+dc.tr.map(t=>TRACKS[t].n).join('/'):''}${dc.edu==='uni'?' และจบมหาวิทยาลัย':dc.edu==='voc'?' และจบอาชีวะขึ้นไป':''}`:': ยังไม่ได้เลือก'}</div>`;
+ const way=await new Promise(res=>card({t:'🚦 จบ ม.3 แล้ว! จะไปทางไหนต่อ?',tag:'ทางแยกสำคัญ',d:`${dreamBox}<div class="fb small" style="text-align:left">
+ 📚 <b>เรียนต่อ ม.4</b>: เลือกสายวิทย์/ศิลป์/กีฬา แล้วไปต่อมหาวิทยาลัยได้ เปิดทางอาชีพได้มากที่สุด<br>
+ 🛠️ <b>เรียนต่อสายช่าง (ปวช. 3 ปี)</b>: ฝึกทักษะลงมือทำ จบแล้วทำงานช่างได้เลย หรือต่อ ปวส./มหาวิทยาลัยได้<br>
+ 💼 <b>ออกไปทำงาน</b>: มีรายได้เร็ว แต่วุฒิ ม.3 เลือกอาชีพได้น้อย และเงินเดือนเริ่มต้นต่ำกว่า</div>`,
+ o:[{t:'📚 เรียนต่อ ม.4'},{t:'🛠️ เรียนต่อสายช่าง (ปวช.)'},{t:'💼 ออกไปทำงานเลย'}]}).then(res));
+ if(way===0){await card({t:'🛤️ เลือกสายการเรียน ม.4',d:`${dreamBox}<span class="small muted">สายที่เลือกทำให้ทักษะวิชาที่เกี่ยวข้องเพิ่มเร็วขึ้น</span>`,o:['sci','artlang','artmath','sport'].map(k=>({t:`${TRACKS[k].n} (เก่งเร็วขึ้น: ${TRACKS[k].b.map(b=>b==='he'?'สุขภาพ':SUBJ[b].n.split(' ')[0]).join(', ')})`,e:()=>{P.track=k;return{ms:`เรียนต่อ ม.4 ${TRACKS[k].n}`}}}))});}
+ else if(way===1){P.track='voc';await card({t:'🛠️ เลือกสาขาช่าง (ปวช.)',d:'สาขาที่เลือกจะเพิ่มทักษะตั้งแต่วันแรก',o:[
+  {t:'🔧 ช่างยนต์',e:{sk:{wo:8,sc:3},ms:'เรียนต่อ ปวช. สาขาช่างยนต์ 🔧'}},{t:'⚡ ช่างไฟฟ้า',e:{sk:{wo:6,sc:5},ms:'เรียนต่อ ปวช. สาขาช่างไฟฟ้า ⚡'}},
+  {t:'💻 คอมพิวเตอร์ธุรกิจ',e:{sk:{wo:4,ma:5},ms:'เรียนต่อ ปวช. สาขาคอมพิวเตอร์ธุรกิจ 💻'}},{t:'🧾 การบัญชี',e:{sk:{ma:6,so:3},ms:'เรียนต่อ ปวช. สาขาการบัญชี 🧾'}},
+  {t:'🍳 อาหารและโภชนาการ',e:{sk:{wo:6,pe:3},ms:'เรียนต่อ ปวช. สาขาอาหารและโภชนาการ 🍳'}},{t:'🎨 ช่างศิลป์ / แฟชั่น',e:{sk:{ar:8,wo:3},ms:'เรียนต่อ ปวช. สาขาช่างศิลป์ 🎨'}}]});}
+ else{P.dropM3=true;await card({t:'💼 ออกไปทำงานหลังจบ ม.3',d:'{N} ตัดสินใจออกไปทำงานช่วยครอบครัว<br><span class="small muted">วุฒิ ม.3 ทำได้เฉพาะอาชีพที่ไม่ต้องใช้วุฒิสูง และเงินเดือนเริ่มต้นน้อยกว่าคนที่เรียนต่อ แต่ถ้าตั้งใจ ก็ไปได้ไกลเหมือนกัน</span>',o:[{t:'สู้ต่อในโลกการทำงาน!',e:{ms:'จบ ม.3 แล้วออกไปทำงาน 💼',imp:true,sk:{wo:4}}}]});}}
+
+async function afterM6(){const dc=careerById(P.dreamCareer);
+ const choice=await new Promise(res=>card({t:'🚀 จบ ม.6/ปวช. แล้ว จะไปทางไหน?',d:`<div class="dream">💭 อาชีพในฝันของ {N}${dc?`: ${dc.e} ${dc.n} ต้องจบ${dc.edu==='uni'?'มหาวิทยาลัย':dc.edu==='voc'?'อาชีวะ (ปวส.) ขึ้นไป':'วุฒิใดก็ได้'}`:''}</div>`,o:[{t:'🎓 เรียนต่อมหาวิทยาลัย (สอบเข้า · 4 ปี) เปิดทางอาชีพได้มากที่สุด'},{t:'🛠️ เรียนต่อสายช่าง/อาชีวะ ปวส. (2 ปี) ทำงานช่าง-เทคนิคได้'},{t:'💼 ออกไปทำงานเลย มีรายได้เร็ว แต่เลือกอาชีพได้น้อยกว่า'}]}).then(res));
+ if(choice===0){let pass=false;await card({t:'📝 สอบเข้ามหาวิทยาลัย',tag:'🎮 มินิเกม',d:'ข้อสอบรวมทุกวิชา คะแนนรวมกับความรู้ที่สะสมมา',o:[{t:'เริ่มสอบ',go:async()=>{const s=await play({tpl:'quiz',pool:'mix',n:6,sec:12},'สอบเข้ามหาวิทยาลัย');pass=s*.6+(P.kn/100)*.4>=.5;return{m:pass?'🎉 สอบติดมหาวิทยาลัย!':'😢 ยังไม่ติด… แต่ทุกเส้นทางยังไปต่อได้'};}}]});
+  if(pass){P.edu='uni';P.higherTotal=P.higherLeft=8;addMs('สอบติดมหาวิทยาลัย 🎓',true);}
+  else{const c2=await new Promise(res=>card({t:'🔄 ทางเลือกต่อไป',d:'ไม่ติดไม่ใช่จุดจบ เลือกเส้นทางใหม่',o:[{t:'เรียน ปวส. แล้วค่อยต่อยอด'},{t:'ทำงานเลย'}]}).then(res));if(c2===0){P.edu='voc';P.higherTotal=P.higherLeft=4;}else P.edu='none';}}
+ else if(choice===1){P.edu='voc';P.higherTotal=P.higherLeft=4;addMs('เรียนต่อ ปวส. 🛠️');}
+ else{P.edu=P.track==='voc'?'pvc':'none';addMs('เริ่มทำงานหลังเรียนจบ');}
+ if(P.higherLeft>0){P.phase='higher';}else await toWork();}
+function eligible(c){const why=[];if(c.chill)return[true,''];
+ if(P.sk[c.s]<c.m)why.push(`${SUBJ[c.s].n.split(' ')[0]} ${Math.round(P.sk[c.s])}/${c.m}`);
+ if(c.s2&&P.sk[c.s2]<c.m2)why.push(`${SUBJ[c.s2].n.split(' ')[0]} ${Math.round(P.sk[c.s2])}/${c.m2}`);
+ if(c.edu==='uni'&&P.edu!=='uni')why.push('ต้องจบมหาวิทยาลัย');
+ if(c.edu==='voc'&&!['uni','voc','pvc'].includes(P.edu))why.push('ต้องจบอาชีวะ/มหาวิทยาลัย');
+ if(c.tr&&!c.tr.includes(P.track))why.push('ต้องเรียน'+c.tr.map(t=>TRACKS[t].n).join('/'));
+ if(c.hp&&P.he<c.hp)why.push(`สุขภาพ ${Math.round(P.he)}/${c.hp}`);
+ return[!why.length,why.join(', ')];}
+async function chooseCareer(title){for(;;){const id=await pickCareer(title);if(await infoCard(careerById(id)))return id;}}
+async function pickCareer(title){const list=CAREERS.map(c=>({c,el:eligible(c)}));
+ return new Promise(res=>{const byS=SK.map(s=>`<p class="small" style="margin:10px 0 4px"><b>${SUBJ[s].e} ${SUBJ[s].n}</b></p><div class="grid g2">${list.filter(x=>x.c.s===s).map(x=>`<button data-cid="${x.c.id}" ${x.el[0]?'':'style="opacity:.55"'}>${x.c.e} ${x.c.n}${P.dreamCareer===x.c.id?' 💭':''}<br><span class="small muted">${x.el[0]?'เงินเดือนเริ่ม ~'+fmt(x.c.sal/12)+' ฿':x.el[1]}</span></button>`).join('')}</div>`).join('');
+  openM(`<h2>${title||'💼 เลือกอาชีพ'}</h2><p class="small muted">กดที่อาชีพเพื่อ<b>รู้จักอาชีพ</b>ก่อนตัดสินใจ · อาชีพที่จางอยู่ = ทักษะหรือวุฒิยังไม่ถึง (กดดูข้อมูลได้) · 💭 = อาชีพในฝัน · 🏛️ นายกเทศมนตรีปลดล็อกระหว่างทาง (อายุ 35+ และคนในชุมชนไว้ใจ)</p>${byS}`);
+  $('#mbox').querySelectorAll('[data-cid]').forEach(b=>b.onclick=()=>{closeM();res(b.dataset.cid);});});}
+async function toWork(){P.phase='work';const id=await chooseCareer();const c=careerById(id);P.career=id;P.lv=0;P.perf=0;
+ const dreamHit=id===P.dreamCareer;addMs(`อายุ ${P.age}: เริ่มงานเป็น${c.n} ${c.e}${dreamHit?' (ตรงกับความฝัน! 💭)':''}`,true);
+ await card({t:`${c.e} เริ่มต้นชีวิตการทำงาน`,d:`{N} เริ่มงานแรกเป็น<b>${c.n}</b>${dreamHit?'<br>🎉 ตรงกับอาชีพในฝันที่เขียนไว้ตั้งแต่เด็ก!':''}<br><br>ตั้งเป้าออมอัตโนมัติจากเงินเดือนกี่ %?`,o:[0,10,20,30].map(p=>({t:`ออม ${p}%`,e:()=>{P.auto=p;return{sa:p>=10?1:0}}}))});}
+async function advance(){const ph=P.phase;
+ if(ph==='child'){if(P.age<6)P.age=6;else{P.phase='school';P.grade=3;P.term=2;P.age=9;}}
+ else if(ph==='school'&&P.grade<=6){if(P.grade===3){P.grade=6;P.age=12;}else{await selfCheck('จบชั้นประถมศึกษา');P.grade=7;P.term=1;P.age=13;}}
+ else if(ph==='school'&&P.grade>=7){const g=P.grade;
+  if(g===7){P.grade=9;P.term=2;P.age=15;}
+  else if(g===9){await selfCheck('จบชั้นมัธยมต้น');if(P.dropM3){P.edu='m3';P.age=16;await toWork();if(P.phase==='retire')return;startTurn();return;}P.grade=10;P.term=1;P.age=16;}
+  else if(g===10){P.grade=12;P.term=2;P.age=18;}
+  else{await selfCheck('จบชั้นมัธยมปลาย');P.age=19;await afterM6();if(P.phase==='retire')return;startTurn();return;}}
+ else if(ph==='school'){if(P.term===1){P.term=2;}else{P.term=1;
+   const g=P.grade;if(g===6)await selfCheck('จบชั้นประถมศึกษา');if(g===9)await selfCheck('จบชั้นมัธยมต้น');
+   if(g===12){await selfCheck('จบชั้นมัธยมปลาย');P.age=19;await afterM6();if(P.phase==='retire')return;startTurn();return;}
+   P.grade++;P.age++;}}
+ else if(ph==='higher'){P.higherLeft--;if(P.higherLeft%2===0)P.age++;if(P.higherLeft<=0){addMs(`อายุ ${P.age}: เรียนจบ${P.edu==='uni'?'ปริญญาตรี':'ปวส.'} 🎓`,P.edu==='uni');await selfCheck('เรียนจบ');await toWork();}}
+ else if(ph==='work'){P.age+=2;if(P.age>40){P.phase='adult';P.age=41;await selfCheck('เข้าสู่วัยผู้ใหญ่');}}
+ else if(ph==='adult'){P.age+=4;if(P.age>60){P.phase='retire';P.age=61;const ah=P.hs/P.n,as=P.ss/P.n;P.deathAge=Math.round(clamp(74+(ah-55)/4-(as-35)/6+R(-3,4),64,96));addMs(`อายุ 60: เกษียณจากงาน${careerById(P.career).n}`);await card({t:'🌅 เกษียณแล้ว',d:'ถึงเวลาพักจากงาน ใช้ชีวิตช้า ๆ กับคนที่รัก',o:[{t:'เริ่มชีวิตวัยเกษียณ'}]});}}
+ else if(ph==='retire'){P.age+=5;if(P.age>=P.deathAge){P.age=P.deathAge;return endLife();}}
+ startTurn();}
+
+/* ================= SELF-CHECK (real student, not stored) ================= */
+const SC_Q=['ช่วงนี้นอนไม่ค่อยหลับ หรือนอนมากเกินไป','รู้สึกหงุดหงิด ว้าวุ่นใจ','ทำอะไรไม่ค่อยมีสมาธิ','รู้สึกเบื่อ เซ็ง','ไม่อยากพบปะผู้คน'];
+const SC_A=['แทบไม่มี','เป็นบางครั้ง','บ่อยครั้ง','เป็นประจำ'];
+const Q2=['ในช่วง 2 สัปดาห์ที่ผ่านมา รู้สึกหดหู่ เศร้า หรือท้อแท้สิ้นหวัง ไหม','ในช่วง 2 สัปดาห์ที่ผ่านมา รู้สึกเบื่อ ทำอะไรก็ไม่เพลิดเพลิน ไหม'];
+async function selfCheck(when){
+ const go=await new Promise(res=>{openM(`<span class="tag">💚 เช็กใจตัวเอง</span><h2>${when}แล้ว! แล้วตัวเธอเองช่วงนี้เป็นยังไงบ้าง?</h2><p>นี่คือคำถามถึง<b>ตัวเธอในชีวิตจริง</b> ไม่ใช่ตัวละครในเกม ช่วยให้รู้จักใจตัวเองมากขึ้น</p><p class="small muted">🔒 คำตอบไม่ถูกบันทึกไว้ที่ไหนเลย ครูและเพื่อนไม่เห็น · ทำหรือข้ามก็ได้ · นี่ไม่ใช่การวินิจฉัยโรค</p><div class="opts"><button class="pri" id="sy">ลองเช็กใจ (1 นาที)</button><button id="sn">ข้ามไปก่อน</button></div>`);$('#sy').onclick=()=>res(true);$('#sn').onclick=()=>res(false);});
+ if(!go){closeM();return;}
+ let sum=0;for(let i=0;i<SC_Q.length;i++){sum+=await new Promise(res=>{openM(`<span class="tag">${i+1}/${SC_Q.length+2}</span><h2>${SC_Q[i]}</h2><p class="small muted">ในช่วง 2–4 สัปดาห์ที่ผ่านมา</p><div class="opts">${SC_A.map((a,j)=>`<button data-s="${j}">${a}</button>`).join('')}</div>`);$('#mbox').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>res(+b.dataset.s));});}
+ let yes=0;for(let i=0;i<2;i++){yes+=await new Promise(res=>{openM(`<span class="tag">${SC_Q.length+i+1}/${SC_Q.length+2}</span><h2>${Q2[i]}</h2><div class="opts"><button data-y="1">มี</button><button data-y="0">ไม่มี</button></div>`);$('#mbox').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>res(+b.dataset.y));});}
+ const lvl=sum<=4?['🟢','ใจของเธอช่วงนี้ดูสบายดี','ดูแลตัวเองแบบนี้ต่อไป นอนให้พอ ออกกำลังกาย และทำสิ่งที่ชอบ']:sum<=7?['🟡','ช่วงนี้มีความเครียดอยู่บ้าง ซึ่งเป็นเรื่องปกติ','ลองหายใจลึก ๆ ช้า ๆ พักจอ ออกไปเดินเล่น และเล่าให้คนที่ไว้ใจฟัง']:['🟠','ช่วงนี้ใจของเธอแบกเรื่องหนักอยู่มาก','อย่าเก็บไว้คนเดียวนะ ลองคุยกับครูแนะแนว ครูที่ไว้ใจ หรือพ่อแม่ เร็ว ๆ นี้'];
+ const extra=yes?'<p>💬 เธอบอกว่ารู้สึกเศร้าหรือเบื่อมาสักพัก ความรู้สึกนี้สำคัญ ลองบอกผู้ใหญ่ที่ไว้ใจให้รู้ เพื่อให้เขาช่วยดูแลเธอได้</p>':'';
+ await new Promise(res=>{openM(`<span class="tag">💚 ผลเช็กใจ</span><div class="big">${lvl[0]}</div><h2 style="text-align:center">${lvl[1]}</h2><p>${lvl[2]}</p>${extra}<div class="fb"><b>ขอความช่วยเหลือได้เสมอ</b><br>🧑‍🏫 ครูแนะแนว หรือครูที่เธอไว้ใจ<br>📞 สายด่วนสุขภาพจิต <b>1323</b> (ฟรี 24 ชั่วโมง)</div><p class="small muted">🔒 ผลนี้จะหายไปเมื่อกดปิด ไม่ถูกเก็บไว้ที่ไหน · ผลนี้ไม่ใช่การวินิจฉัยโรค</p><div class="opts"><button class="pri" id="sc">ขอบคุณที่ดูแลใจตัวเอง 💚</button></div>`);$('#sc').onclick=()=>{closeM();res();};});
+ sum=0;yes=0;}
+
+/* ================= MONEY MODAL ================= */
+function moneyModal(){const big=!kidMoney();const steps=big?[10000,100000]:[100,500];
+ const HP=1500000;const have=P.wallet+P.save;const hpct=Math.min(100,have/HP*100);
+ const wl=goalList(false)+(!big?'':`<div class="card" style="margin-top:8px"><div class="row" style="justify-content:space-between"><b>🏠 บ้านของตัวเอง</b><span class="small">${P.house?'✅ มีบ้านแล้ว!':fmt(HP)+' ฿'}</span></div>${P.house?'':`<div class="track" style="margin:6px 0"><i style="width:${hpct}%;background:var(--ok)"></i></div><button id="buyH" ${have>=HP?'':'disabled'}>ซื้อบ้าน (${Math.round(hpct)}%)</button>`}</div>`);
+ const wants=big?[['🍽️ กินข้าวนอกบ้านกับครอบครัว',2000,{ha:3,re:3}],['🛍️ ซื้อของใช้ใหม่',5000,{ha:4}],['🏖️ เที่ยวต่างจังหวัด',15000,{ha:7,st:-6}]]:[['🍬 ขนม',30,{ha:1}],['🎮 เติมเกม',200,{ha:3,he:-1}],['👕 เสื้อผ้าใหม่',500,{ha:4}],['🎡 เที่ยวกับเพื่อน',300,{ha:4,re:3}]];
+ openM(`<h2>💰 เงินของ ${N()}</h2>
+ <div class="grid g2"><div class="card"><div class="small muted">กระเป๋า</div><b>${fmt(P.wallet)} ฿</b></div><div class="card"><div class="small muted">${P.bank?'🏦 บัญชีออม (มีดอกเบี้ย)':'🐷 กระปุกออมสิน'}</div><b>${fmt(P.save)} ฿</b></div></div>
+ ${P.debt>0?`<p class="down">💳 หนี้ ${fmt(P.debt)} บาท (ดอกเบี้ย 12% ทุก${kidMoney()?'เทอม':'ช่วงปี'}) <button id="payD">จ่ายหนี้</button></p>`:''}
+ <p class="small" style="margin-top:10px"><b>ออม / ถอน</b></p><div class="row">${steps.map(s=>`<button data-dep="${s}">ฝาก ${fmt(s)}</button>`).join('')}<button data-dep="all">ฝากทั้งหมด</button>${steps.map(s=>`<button data-wd="${s}">ถอน ${fmt(s)}</button>`).join('')}</div>
+ <p class="small" style="margin-top:8px">ออมอัตโนมัติ: <select id="auto" style="width:auto">${[0,10,20,30,50].map(p=>`<option ${P.auto===p?'selected':''} value="${p}">${p}%</option>`).join('')}</select> <span class="muted">ของเงินที่เหลือในแต่ละ${kidMoney()&&P.phase!=='child'?'เทอม':'ปี'}</span></p>
+ <p class="small" style="margin-top:10px"><b>🎯 เป้าหมายชีวิตของฉัน</b> <span class="muted">ผลตัดสินจริงตอนจบชีวิต</span></p>${wl}
+ <p class="small" style="margin-top:10px"><button id="toShop">🛒 ไปร้านค้า${P.own&&P.own.length?` (มีของใช้ได้นาน ${P.own.length} ชิ้น)`:''}</button></p>
+ <p class="small muted" style="margin-top:8px">💡 แยกให้ออก: ของจำเป็น (อาหาร ค่ารถ อุปกรณ์เรียน) จ่ายอัตโนมัติแล้ว · ของที่อยากได้ ควรซื้อเมื่อเงินพอและไม่กระทบเงินออม</p>
+ <div class="opts"><button class="pri" id="mClose">ปิด</button></div>`);
+ const B=$('#mbox');
+ B.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{const v=b.dataset.dep==='all'?P.wallet:Math.min(+b.dataset.dep,P.wallet);P.wallet-=v;P.save+=v;moneyModal();});
+ B.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const v=Math.min(+b.dataset.wd,P.save);P.save-=v;P.wallet+=v;moneyModal();});
+ $('#auto').onchange=e=>{P.auto=+e.target.value;};
+ const bh=$('#buyH');if(bh)bh.onclick=()=>{let need=HP;const fw=Math.min(need,P.wallet);P.wallet-=fw;need-=fw;P.save-=need;P.house=true;const ch=apply({ha:8,st:-4});addMs(`อายุ ${P.age}: ออมเงินซื้อบ้านของตัวเองได้สำเร็จ! 🏠`,true);log(`🏠 มีบ้านของตัวเองแล้ว! ${chText(ch)}`);
+  openM(`<h2>🎉 มีบ้านของตัวเองแล้ว!</h2><p>อดทนออมเงินจนทำได้ เก่งมาก!</p><p class="small">${chText(ch)}</p><div class="opts"><button class="pri" id="ok2">เยี่ยม!</button></div>`);$('#ok2').onclick=()=>{closeM();render();};};
+ $('#toShop').onclick=()=>shopModal();
+ B.querySelectorAll('[data-want]').forEach(b=>b.onclick=()=>{const w=wants[+b.dataset.want];P.wallet-=w[1];const ch=apply(w[2]);log(`🛒 ${w[0]} ${chText(ch)}`);moneyModal();});
+ const pd=$('#payD');if(pd)pd.onclick=()=>{const v=Math.min(P.debt,P.wallet+P.save);let r=v;const a=Math.min(r,P.wallet);P.wallet-=a;r-=a;P.save-=r;P.debt-=v;moneyModal();};
+ $('#mClose').onclick=()=>{closeM();render();};}
+
+/* ================= END: LIFE SUMMARY CARD ================= */
+function endLife(){closeM();setTimeout(()=>statsBump('done'),0);const c=careerById(P.career);
+ const top=['kn','he','ha','re'].sort((a,b)=>P[b]-P[a])[0];const adj={kn:'ผู้รอบรู้',he:'สุขภาพแข็งแรง',ha:'ผู้มีความสุข',re:'ที่ทุกคนรัก'}[top];
+ const title=P.mayor?`นายกเทศมนตรี${adj}แห่งชุมชน`:`${c.n}${adj}แห่งชุมชน`;
+ const wealth=P.save+P.wallet-P.debt;const mScore=clamp(wealth/30000);
+ const parts=[P.kn,P.he,P.ha,P.re,100-P.st,mScore];const avg=parts.reduce((a,b)=>a+b,0)/parts.length;let stars=clamp(Math.round(avg/20),1,5);if(Math.min(...parts)<20)stars=Math.max(1,stars-1);const gDone=P.goals.filter(id=>goalById(id).ok()).length;if(gDone>=2)stars=Math.min(5,stars+1);
+ const dc=careerById(P.dreamCareer);const hit=P.dreamCareer&&(P.dreamCareer===P.career||P.ms.some(m=>m.t.includes(dc?dc.n:'@@')));
+ const ms=P.ms.filter(m=>m.imp).concat(P.ms.filter(m=>!m.imp)).slice(0,5);
+ const path=[P.track?TRACKS[P.track].n:'',P.edu==='uni'?'มหาวิทยาลัย':P.edu==='voc'?'ปวส.':P.edu==='pvc'?'ปวช.':P.edu==='m3'?'วุฒิ ม.3':'',c.n+(P.mayor?' → นายกเทศมนตรี':'')].filter(Boolean).join(' → ');
+ const stat=k=>bar(STAT[k][0],P[k],STAT[k][1]);
+ $('#app').innerHTML=`<div class="hero"><h1>🌟 การ์ดสรุปชีวิต</h1><p class="muted">ชีวิตของ ${N()} เดินทางมาถึงบทสุดท้ายอย่างสงบ ท่ามกลางคนที่รัก</p></div>
+ <div class="life"><div class="av">${avatarSVG({g:P.g,tone:P.tone,hair:P.hair,hst:P.hst,shirt:P.shirt,age:P.age,phase:'retire',id:'e'})}</div><h2>${N()}</h2><p style="text-align:center;margin:2px 0" class="muted">อายุ 0–${P.age} ปี · เกิดใน${esc(FAM[P.fam0??P.fs].n)}${(P.fam0??P.fs)!==P.fs?' → '+esc(P.fam.n):''}</p>
+  <p style="text-align:center"><span class="tag" style="font-size:14px">🏅 ${esc(title)}</span></p>
+  <p class="small"><b>เส้นทางชีวิต:</b> เด็กในชุมชน → ${esc(path)}</p>
+  <div class="grid" style="gap:4px">${['kn','he','ha','re','st'].map(stat).join('')}</div>
+  <p class="small" style="margin:6px 0">💰 ทรัพย์สินตอนท้าย ${fmt(wealth)} บาท · 🎯 เป้าหมาย ${gDone}/3${P.house?' · 🏠 มีบ้าน':''}${P.married?` · 💍 คู่ชีวิต ${esc(P.spouse)}`:''}${P.kids?` · 👶 ลูก ${P.kids} คน`:''}</p>
+  <div class="dream"><b>✉️ ข้อความจาก ${N()} ตอนเด็ก:</b><br>“${esc(P.dream)}”</div>
+  <div class="dream" style="margin-top:6px"><b>💭 อาชีพในฝัน:</b> ${P.dreamCareer&&careerById(P.dreamCareer)?careerById(P.dreamCareer).e+' '+careerById(P.dreamCareer).n:'ยังไม่ได้เลือกไว้'}<br><b>${hit?'🎉 ฝันสำเร็จ!':'🧭 เจอเส้นทางใหม่'}</b> ${hit?'ทำตามความฝันได้จริง':`ชีวิตพาไปเป็น${esc(c.n)}`}</div>
+  <p class="small" style="margin:8px 0 2px"><b>🎯 เป้าหมายชีวิต ${gDone}/3</b>${gDone>=2?' <span class="small">(+1 ดาวพิเศษ ⭐)</span>':''}</p>${goalList(true)}
+  <p class="small" style="margin:8px 0 2px"><b>เหตุการณ์สำคัญ</b></p><ul class="ms">${ms.map(m=>`<li>${esc(m.t)}</li>`).join('')||'<li>ชีวิตที่เรียบง่ายและมีความสุข</li>'}</ul>
+  <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(5-stars)}</div><p class="small muted" style="text-align:center;margin:0">คะแนนชีวิต วัดจากความสมดุล ไม่ใช่เงินอย่างเดียว</p><p class="small muted statsBox" style="text-align:center;white-space:pre-line;margin:6px 0 0"></p>
+  <div class="fb" style="margin-top:10px"><b>🤔 ถ้าย้อนเวลาได้ คุณจะเปลี่ยนการตัดสินใจไหน?</b><textarea rows="3" placeholder="เขียนความคิดของตัวเอง (ไม่ถูกบันทึก)" style="margin-top:6px"></textarea></div>
+ </div>
+ <div class="row" style="justify-content:center;margin:16px 0"><button class="pri" id="again">🔁 เล่นชีวิตใหม่</button></div>`;
+ $('#again').onclick=startScreen;}
+
+startScreen();
+</script>
+</body>
+</html>
